@@ -1,0 +1,818 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>色彩搭配與字體探索_113507009林采璇</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="3e921566-a720-8003-8a22-e2f14ec1d81b" class="page sans"><header><h1 class="page-title" dir="auto">色彩搭配與字體探索_113507009林采璇</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="3e921566-a720-80fc-abbc-fedb995f4a55" style="display:inline-block"><mark class="highlight-pink_background" data-notion-highlight="pink_background"><strong>Y2K 視覺風格與配色研究</strong></mark></h1></summary></details><p id="3e921566-a720-803c-8f39-effd40f3ae65" class="" dir="auto"><a href="https://chatgpt.com/share/6aba5bf1-444c-83ee-864c-3128e4e09bc7">https://chatgpt.com/share/6aba5bf1-444c-83ee-864c-3128e4e09bc7</a></p><h1 id="3e921566-a720-802e-9a39-c605b49f1729" class="" dir="auto"><strong>一、Y2K 是什麼？</strong></h1><p id="3e921566-a720-8066-90d6-e671133a073a" class="" dir="auto"><strong>1. Y2K 的名稱由來</strong></p><p id="3e921566-a720-804f-839a-f5523beef9a5" class="" dir="auto"><strong>Y2K = Year 2000</strong></p><ul id="3e921566-a720-806e-8740-e8b69a44380c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Y = Year</li></ul><ul id="3e921566-a720-80d3-8ed7-e48245438682" class="bulleted-list" dir="auto"><li style="list-style-type:disc">2K = 2000</li></ul><ul id="3e921566-a720-80d2-9b16-f3dab34bace5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">K = kilo，代表 1,000</li></ul><p id="3e921566-a720-80e7-b9ab-c1a33fd26e8e" class="" dir="auto">Y2K 原本並不是一種設計風格，而是指向 <strong>2000 年（千禧年）前後的時代與文化背景</strong>。</p><p id="3e921566-a720-8024-961f-ceb810d80ad9" class="" dir="auto">後來人們回頭整理 1990 年代末～2000 年代初的時尚、科技、音樂、平面設計與流行文化，才逐漸形成今天所說的 <strong>Y2K aesthetic（Y2K 美學）</strong>。</p><p id="3e921566-a720-80d4-9644-ea0a32375ffb" class="" dir="auto">因此：</p><p id="3e921566-a720-8004-a9fc-e55389b5d07b" class="" dir="auto"><strong>Y2K 並不是一套固定的色票，而是一個以千禧年前後流行文化為基礎的復古視覺分類。</strong></p><h1 id="3e921566-a720-80c7-a4f8-e6fdb0cecf1f" class="" dir="auto"><strong>二、Y2K 為什麼常讓人聯想到「科技」？</strong></h1><p id="3e921566-a720-80cc-968c-ceff99927f14" class="" dir="auto">雖然 Y2K 不等於科技風，但<strong>科技／未來感確實是 Y2K 最強烈、最具代表性的視覺支流之一</strong>。</p><p id="3e921566-a720-8026-83de-ef06282a90a5" class="" dir="auto">1990 年代末正處於：</p><ul id="3e921566-a720-8050-be92-c9a1fcf84a94" class="bulleted-list" dir="auto"><li style="list-style-type:disc">網際網路快速發展</li></ul><ul id="3e921566-a720-804d-9b17-f593f919a83a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">個人電腦普及</li></ul><ul id="3e921566-a720-807d-ad53-da587ed527dc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">手機開始進入日常生活</li></ul><ul id="3e921566-a720-807f-b2ce-e75b9fe58adb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">數位娛樂發展</li></ul><ul id="3e921566-a720-80af-bf93-f31acca2b420" class="bulleted-list" dir="auto"><li style="list-style-type:disc">對 2000 年的未來想像</li></ul><p id="3e921566-a720-8029-b96f-c79fed1170ff" class="" dir="auto">因此當時的設計很喜歡想像：</p><p id="3e921566-a720-80af-9fdd-d1c99fb2932a" class="" dir="auto">「未來的世界會是什麼樣子？」</p><p id="3e921566-a720-8038-8f45-c09c910d567f" class="" dir="auto">於是出現大量：</p><ul id="3e921566-a720-809d-93bd-c4ed559505e8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Chrome</li></ul><ul id="3e921566-a720-8084-b421-fd15046e10d6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">銀色金屬</li></ul><ul id="3e921566-a720-80eb-9128-caff1a7c83e0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透明塑膠</li></ul><ul id="3e921566-a720-8064-a128-d7ab9fd3bc4f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">電光藍</li></ul><ul id="3e921566-a720-80bb-9309-c4c76176d3a9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">紫色</li></ul><ul id="3e921566-a720-807b-9927-d76d0094266f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">3D</li></ul><ul id="3e921566-a720-8086-8af8-d735d020d49c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Glow</li></ul><ul id="3e921566-a720-8087-b2c7-c4487ea06ecc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">漸層</li></ul><ul id="3e921566-a720-807e-9032-cd34b996d673" class="bulleted-list" dir="auto"><li style="list-style-type:disc">數位介面</li></ul><ul id="3e921566-a720-80ad-89ed-d3fb871e0975" class="bulleted-list" dir="auto"><li style="list-style-type:disc">液態金屬</li></ul><p id="3e921566-a720-80d0-a7d4-f05fd80064cf" class="" dir="auto">這形成現在非常典型的：</p><p id="3e921566-a720-80af-a7d0-fd9b8ecdb142" class="" dir="auto"><strong>Cyber／Futuristic Y2K</strong></p><h1 id="3e921566-a720-80e4-9348-e7a66775f3b6" class="" dir="auto"><strong>三、Y2K 的主要支流</strong></h1><p id="3e921566-a720-8030-9e4c-ff6817187a3e" class="" dir="auto">Y2K 並不是單一風格，而是一個「大傘」。</p><p id="3e921566-a720-8096-8ecd-ea3b318ac093" class="" dir="auto"><strong>1. Cyber／Futuristic Y2K</strong></p><p id="3e921566-a720-8075-b5d8-e5479e6bf703" class="" dir="auto"><strong>代表元素：</strong></p><ul id="3e921566-a720-80a7-8650-f246ab59560c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Chrome</li></ul><ul id="3e921566-a720-8057-8a4a-d4524f160859" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Silver</li></ul><ul id="3e921566-a720-8072-8518-d1049f6836be" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Electric Blue</li></ul><ul id="3e921566-a720-80bf-80d6-ff7fcefe5822" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Transparent material</li></ul><ul id="3e921566-a720-8075-ac18-cb9c9a542144" class="bulleted-list" dir="auto"><li style="list-style-type:disc">3D</li></ul><ul id="3e921566-a720-804c-b472-ff75c538c340" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Glow</li></ul><ul id="3e921566-a720-8024-b2d5-c06bdd0239a4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Metallic texture</li></ul><ul id="3e921566-a720-803b-8c28-d03dbe695405" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Digital interface</li></ul><p id="3e921566-a720-80a9-b2f0-c0ff0268cf7a" class="" dir="auto"><strong>情緒：</strong></p><p id="3e921566-a720-80d4-8fd5-de4b38bc36aa" class="" dir="auto">科技、未來、速度、冷酷、數位</p><p id="3e921566-a720-8093-8ed1-cd93f74fd834" class="" dir="auto"><strong>2. Gyaru／Japanese Y2K</strong></p><p id="3e921566-a720-8081-ac31-fd066281b7d9" class="" dir="auto">源自 1990 年代末～2000 年代的日本 <strong>ギャル（辣妹）文化</strong>。</p><p id="3e921566-a720-80c6-a08a-d66e5fa7aaa2" class="" dir="auto"><strong>代表元素：</strong></p><ul id="3e921566-a720-8026-92a2-cf3359406517" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Hot Pink</li></ul><ul id="3e921566-a720-808a-ae1e-ed9af99f6612" class="bulleted-list" dir="auto"><li style="list-style-type:disc">水鑽</li></ul><ul id="3e921566-a720-8006-acd5-d2716945ada7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">豹紋</li></ul><ul id="3e921566-a720-80b2-9b06-eb2c75c9b3a4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">亮面材質</li></ul><ul id="3e921566-a720-802c-a403-cb28990f83d7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">厚底</li></ul><ul id="3e921566-a720-80dd-ab11-df4dd3f446b2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">手機吊飾</li></ul><ul id="3e921566-a720-8026-a827-c5bcbe4ae793" class="bulleted-list" dir="auto"><li style="list-style-type:disc">華麗飾品</li></ul><ul id="3e921566-a720-80cd-a289-fbf741d9bf29" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Hello Kitty 等流行角色</li></ul><p id="3e921566-a720-8085-849a-f42eeb72a6ac" class="" dir="auto"><strong>情緒：</strong></p><p id="3e921566-a720-80a9-8fd6-d50347e625de" class="" dir="auto">可愛、華麗、青春、張揚、自我表現</p><p id="3e921566-a720-8017-a4a9-efc92c3d44ff" class="" dir="auto">因此：</p><p id="3e921566-a720-8036-9d3b-f2021f95d717" class="" dir="auto"><strong>桃紅＋Hello Kitty＋水鑽</strong></p><p id="3e921566-a720-8090-b80f-d20acff05eb4" class="" dir="auto">可以被稱為 <strong>Gyaru Y2K</strong>，但它不是 Y2K 唯一的樣子。</p><p id="3e921566-a720-8045-ab49-e49edf218171" class="" dir="auto"><strong>3. Sweet／Girly Y2K</strong></p><p id="3e921566-a720-80f1-943b-d0c02baf1a95" class="" dir="auto"><strong>代表元素：</strong></p><ul id="3e921566-a720-80a7-ba12-f6fd974802f3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Pastel Pink</li></ul><ul id="3e921566-a720-80e1-9de7-d26984493a01" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Pastel Blue</li></ul><ul id="3e921566-a720-8079-9c56-ebb8ddb32c5f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Lavender</li></ul><ul id="3e921566-a720-80f4-ae4a-c1303e8ff18f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">White</li></ul><ul id="3e921566-a720-80be-8efe-e5cf2f8eda71" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Butterfly</li></ul><ul id="3e921566-a720-80d8-ac49-c3e123184895" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Heart</li></ul><ul id="3e921566-a720-802b-bcdb-e77b33a15cc7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Glitter</li></ul><p id="3e921566-a720-8012-b6c3-f40a19007850" class="" dir="auto"><strong>情緒：</strong></p><p id="3e921566-a720-80c6-9ba1-f853f684a511" class="" dir="auto">夢幻、少女、可愛、浪漫、輕盈</p><p id="3e921566-a720-80d0-8fcc-db60289c888a" class="" dir="auto">例如 ILLIT〈Magnetic〉的視覺，就比較接近這種<strong>柔和版 Y2K</strong>。</p><p id="3e921566-a720-80ae-97c8-e97cf653666e" class="" dir="auto"><strong>4. Pop／Digital Y2K</strong></p><p id="3e921566-a720-8052-a9df-f57c7faf6818" class="" dir="auto"><strong>代表元素：</strong></p><ul id="3e921566-a720-8045-a0b0-ef8c11a9d15e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">高彩度撞色</li></ul><ul id="3e921566-a720-80e7-8528-c2a6dd9af093" class="bulleted-list" dir="auto"><li style="list-style-type:disc">像素</li></ul><ul id="3e921566-a720-807b-9bdc-e630e4f940d2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">電腦 UI</li></ul><ul id="3e921566-a720-802b-990e-f52012d01762" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Sticker</li></ul><ul id="3e921566-a720-8074-a8f0-d3ab67bb0036" class="bulleted-list" dir="auto"><li style="list-style-type:disc">粗體字</li></ul><ul id="3e921566-a720-80d9-8c05-d5cea9feaa66" class="bulleted-list" dir="auto"><li style="list-style-type:disc">手寫字</li></ul><ul id="3e921566-a720-800d-ac75-fca4956356c5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">大量裝飾</li></ul><ul id="3e921566-a720-80f8-ba43-fb48455a4912" class="bulleted-list" dir="auto"><li style="list-style-type:disc">漸層</li></ul><p id="3e921566-a720-8088-af42-d5682a14b51c" class="" dir="auto"><strong>情緒：</strong></p><p id="3e921566-a720-804f-abc0-eef6a8fe0ef7" class="" dir="auto">活潑、玩樂、青春、自由</p><h1 id="3e921566-a720-808a-ac06-e6026efb87b3" class="" dir="auto"><strong>四、Y2K 配色的核心</strong></h1><p id="3e921566-a720-800f-816e-eae39e62bd8e" class="" dir="auto"><strong>1. Y2K 一定要高彩度嗎？</strong></p><p id="3e921566-a720-80fa-a0e6-e25be28aa574" class="" dir="auto"><strong>不一定。</strong></p><p id="3e921566-a720-8093-9056-e18dbe141bf6" class="" dir="auto">高彩度與撞色只是 Y2K 很常見、也很容易被辨識的表現方式。</p><p id="3e921566-a720-80cf-b1dc-f258ed0d5cfa" class="" dir="auto">可以分成兩種：</p><p id="3e921566-a720-8028-9035-c44256d0b1b8" class="" dir="auto"><strong>強烈型 Y2K</strong></p><p id="3e921566-a720-802c-ac49-df47356dc261" class="" dir="auto">Hot Pink ＋ Electric Blue ＋ Chrome ＋ Lime Green</p><p id="3e921566-a720-8011-9d5f-d61fd27e5b92" class="" dir="auto">特色：</p><ul id="3e921566-a720-8017-a0d7-c2381a214fbd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">高彩度</li></ul><ul id="3e921566-a720-80c6-af4c-d5aab5a41394" class="bulleted-list" dir="auto"><li style="list-style-type:disc">強烈撞色</li></ul><ul id="3e921566-a720-80f7-af5c-d18ace7160f3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">螢光</li></ul><ul id="3e921566-a720-8056-a786-e77bffb52a31" class="bulleted-list" dir="auto"><li style="list-style-type:disc">金屬</li></ul><ul id="3e921566-a720-8055-862f-cbfb3ecc7c7c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Glow</li></ul><p id="3e921566-a720-8020-92d2-df7167b94ba0" class="" dir="auto">情緒：</p><p id="3e921566-a720-8022-be2e-e1b875f84fa7" class="" dir="auto">興奮、科技、前衛、玩樂</p><p id="3e921566-a720-80a2-ab40-ff0397a199c5" class="" dir="auto"><strong>柔和型 Y2K</strong></p><p id="3e921566-a720-807c-817e-e2842a1e7b8c" class="" dir="auto">Pastel Blue ＋ Pink ＋ White ＋ Mint</p><p id="3e921566-a720-803c-b20f-e5ed30ae337a" class="" dir="auto">特色：</p><ul id="3e921566-a720-80b6-9973-eb0111ded287" class="bulleted-list" dir="auto"><li style="list-style-type:disc">低～中彩度</li></ul><ul id="3e921566-a720-802b-ab69-d31d6c842951" class="bulleted-list" dir="auto"><li style="list-style-type:disc">粉彩色</li></ul><ul id="3e921566-a720-80e2-ab14-fbbc3a096f62" class="bulleted-list" dir="auto"><li style="list-style-type:disc">大量白色</li></ul><ul id="3e921566-a720-801a-a8fb-e0ed3dc1562e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">柔和漸層</li></ul><ul id="3e921566-a720-8029-a6ba-ebe1d7195eac" class="bulleted-list" dir="auto"><li style="list-style-type:disc">少量金屬</li></ul><p id="3e921566-a720-803c-bbe2-c3e17d0f867e" class="" dir="auto">情緒：</p><p id="3e921566-a720-8013-bedd-cde2c77c15cd" class="" dir="auto">夢幻、青春、可愛、輕盈</p><p id="3e921566-a720-8036-aab3-dab936d6d80b" class="" dir="auto">因此：</p><p id="3e921566-a720-8058-be87-ed13ef0fe69a" class="" dir="auto"><strong>高彩度 ≠ Y2K</strong></p><p id="3e921566-a720-8078-a127-c3928faac6d2" class="" dir="auto"><strong>撞色 ≠ Y2K</strong></p><p id="3e921566-a720-80cf-9169-df2774b41261" class="" dir="auto">但高彩度與撞色確實是最容易讓人一眼聯想到 Y2K 的方式。</p><h1 id="3e921566-a720-80d6-8fc5-ecb213f3703d" class="" dir="auto"><strong>五、Y2K 常見色彩名稱與由來</strong></h1><table id="3e921566-a720-80a4-8496-f7aecbba0d25" class="simple-table" dir="ltr"><tbody><tr id="3e921566-a720-80c4-881f-c46150e0da7b" dir="ltr"><td id="Ts^I" class=""><strong>顏色名稱</strong></td><td id="B\?t" class=""><strong>原本的意思</strong></td><td id=":hLr" class=""><strong>Y2K 中的聯想</strong></td></tr><tr id="3e921566-a720-8014-8d63-ea32a7a2be46" dir="ltr"><td id="Ts^I" class=""><strong>Hot Pink</strong></td><td id="B\?t" class="">強烈、鮮豔的粉紅</td><td id=":hLr" class="">流行、少女、華麗</td></tr><tr id="3e921566-a720-80f5-8e34-fc04c1987354" dir="ltr"><td id="Ts^I" class=""><strong>Electric Blue</strong></td><td id="B\?t" class="">像電光一樣的藍</td><td id=":hLr" class="">科技、數位、未來</td></tr><tr id="3e921566-a720-803b-94eb-e2e7fc19520d" dir="ltr"><td id="Ts^I" class=""><strong>Chrome / Silver</strong></td><td id="B\?t" class="">鉻金屬鏡面質感</td><td id=":hLr" class="">未來、機械、科技</td></tr><tr id="3e921566-a720-80d9-90c8-e2159ee4a3cc" dir="ltr"><td id="Ts^I" class=""><strong>Lime Green</strong></td><td id="B\?t" class="">來自萊姆水果的綠</td><td id=":hLr" class="">螢光、電子、活力</td></tr><tr id="3e921566-a720-80c3-b572-cf74ddae9ab4" dir="ltr"><td id="Ts^I" class=""><strong>Baby Blue</strong></td><td id="B\?t" class="">嬰兒藍</td><td id=":hLr" class="">可愛、柔和、夢幻</td></tr><tr id="3e921566-a720-80a8-9e34-e307741b6a8c" dir="ltr"><td id="Ts^I" class=""><strong>Purple</strong></td><td id="B\?t" class="">紫色</td><td id=":hLr" class="">神秘、幻想、數位</td></tr></tbody></table><p id="3e921566-a720-80a6-bfd0-f1dc16e5035a" class="" dir="auto">需要注意：</p><p id="3e921566-a720-8066-b334-e2827a3ece83" class="" dir="auto">這些並不是「Y2K 官方色票」。</p><p id="3e921566-a720-8077-9bb8-f8026dfb9fb7" class="" dir="auto">它們原本都有自己的色彩名稱，只是因為大量出現在千禧年前後的流行文化中，後來成為 Y2K 視覺的重要代表色。</p><h1 id="3e921566-a720-80f7-95c5-d7e4b7b598c1" class="" dir="auto"><strong>六、Y2K 配色的組成方式</strong></h1><p id="3e921566-a720-806d-a140-df83445fd987" class="" dir="auto"><strong>① 主色：高存在感</strong></p><p id="3e921566-a720-8016-a090-dc6e22643da3" class="" dir="auto">常見：</p><ul id="3e921566-a720-8012-b9e3-ffd6543b99fb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Hot Pink</li></ul><ul id="3e921566-a720-807d-b0bc-e4c67d2d6b62" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Electric Blue</li></ul><ul id="3e921566-a720-80d1-a87f-e7ef152bbe8c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Purple</li></ul><ul id="3e921566-a720-8069-938b-e79d4a3fae78" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Lime Green</li></ul><ul id="3e921566-a720-806a-8b62-f39649fca7d9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Orange</li></ul><p id="3e921566-a720-80ee-b31c-f31d2e4e8f2b" class="" dir="auto">作用：</p><p id="3e921566-a720-80bb-a979-d483698993de" class="" dir="auto">建立青春、活潑、醒目的第一印象。</p><p id="3e921566-a720-8044-baca-d076c9b220e6" class="" dir="auto"><strong>② 撞色：製造刺激</strong></p><p id="3e921566-a720-80b7-b774-c55f8fe62870" class="" dir="auto">Y2K 很常故意使用距離較遠的顏色。</p><p id="3e921566-a720-8092-b7b6-e5cc963f83eb" class="" dir="auto">例如：</p><ul id="3e921566-a720-80d6-be8c-d7ebe4e54324" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Pink ＋ Electric Blue</li></ul><ul id="3e921566-a720-8075-8b71-efccb1d84452" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Purple ＋ Lime Green</li></ul><ul id="3e921566-a720-8006-acfa-c835af20e324" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Orange ＋ Blue</li></ul><ul id="3e921566-a720-80da-8e7d-c3e60e443ac7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Pink ＋ Green</li></ul><p id="3e921566-a720-80fb-8473-e7a8904072f7" class="" dir="auto">這種配色比低彩度的和諧配色更有：</p><p id="3e921566-a720-8057-8464-e1702de16fe4" class="" dir="auto"><strong>玩樂、自由、年輕、前衛</strong></p><p id="3e921566-a720-80a5-9f10-fc9796aedec6" class="" dir="auto">的感覺。</p><p id="3e921566-a720-80b3-bfcc-f7c561d78ed7" class="" dir="auto"><strong>③ Chrome／Silver：建立未來感</strong></p><p id="3e921566-a720-8042-a5e3-ef43c3020c8c" class="" dir="auto">Chrome 和普通灰色不同。</p><p id="3e921566-a720-8001-a018-f97a113a523b" class="" dir="auto"><strong>Grey</strong></p><p id="3e921566-a720-8080-9985-ff3f2f4fa5b6" class="" dir="auto">→ 中性、低調</p><p id="3e921566-a720-8079-a6e8-f98f386be784" class="" dir="auto"><strong>Chrome</strong></p><p id="3e921566-a720-8031-acfa-def0edb7e253" class="" dir="auto">→ 鏡面、金屬、液態、未來</p><p id="3e921566-a720-8050-9686-c25e04ae35a8" class="" dir="auto">因此 Chrome 通常用在：</p><ul id="3e921566-a720-80ae-97b8-e37f27703522" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Logo</li></ul><ul id="3e921566-a720-8058-971e-db9ad2f8ceda" class="bulleted-list" dir="auto"><li style="list-style-type:disc">標題</li></ul><ul id="3e921566-a720-80e7-b8a8-f8c6c3552a1f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">邊框</li></ul><ul id="3e921566-a720-8046-9664-d1de1f8c20a2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">3D 物件</li></ul><ul id="3e921566-a720-802e-9e7d-dffccf2c0616" class="bulleted-list" dir="auto"><li style="list-style-type:disc">裝飾</li></ul><p id="3e921566-a720-80d8-ac7b-f699a5a6d356" class="" dir="auto">作為視覺亮點。</p><p id="3e921566-a720-805d-8a5f-c1b8a3406343" class="" dir="auto"><strong>④ White：讓鮮豔色呼吸</strong></p><p id="3e921566-a720-80ee-8680-f8608950e28e" class="" dir="auto">白色可以將高彩度色彩分開。</p><p id="3e921566-a720-800b-bf19-ee4dd74b25ed" class="" dir="auto">例如：</p><p id="3e921566-a720-80c0-825c-fb54a882d357" class="" dir="auto">Pink ＋ Blue ＋ White</p><p id="3e921566-a720-8012-92b0-d124e1dc1713" class="" dir="auto">會比：</p><p id="3e921566-a720-80db-9ed8-e81e3fdfe0f8" class="" dir="auto">Pink ＋ Blue ＋ Purple ＋ Green ＋ Orange</p><p id="3e921566-a720-80dc-90b0-eea94a66cffb" class="" dir="auto">更容易建立清楚的視覺層次。</p><p id="3e921566-a720-8060-ac8e-d29be4db95b9" class="" dir="auto"><strong>⑤ Gradient：建立數位與流動感</strong></p><p id="3e921566-a720-800e-af6a-f4471a5250ab" class="" dir="auto">常見：</p><p id="3e921566-a720-8065-aa1b-c493550fa8b6" class="" dir="auto">Pink → Purple → Blue</p><p id="3e921566-a720-8090-91d3-c7b0b0271726" class="" dir="auto">或：</p><p id="3e921566-a720-8079-861a-cca803383fbf" class="" dir="auto">Blue → Cyan → Purple</p><p id="3e921566-a720-8077-9687-fed9531e8129" class="" dir="auto">搭配 Glow、Chrome、透明效果後，會產生：</p><p id="3e921566-a720-8063-891f-c75ce55c005b" class="" dir="auto">數位 × 液體 × 光線 × 3D</p><p id="3e921566-a720-8053-969e-d23561cb2e7c" class="" dir="auto">的感覺。</p><h1 id="3e921566-a720-8046-9315-e8d5fb6b8164" class="" dir="auto"><strong>七、Y2K 配色比例</strong></h1><p id="3e921566-a720-8095-a646-c5792f371a38" class="" dir="auto">如果要實際運用，可以使用：</p><p id="3e921566-a720-80e0-b6ff-cf77a457d4f1" class="" dir="auto"><strong>60／30／10 法則</strong></p><p id="3e921566-a720-80ab-a2ff-e3953fad17ff" class="" dir="auto"><strong>60% 主色</strong></p><p id="3e921566-a720-8063-bc0c-efd7459a247f" class="" dir="auto"><strong>30% 輔助色</strong></p><p id="3e921566-a720-80f8-9f7c-e30a0a922423" class="" dir="auto"><strong>10% 強調色</strong></p><p id="3e921566-a720-80df-bbd3-c4be3f630273" class="" dir="auto">例如：</p><p id="3e921566-a720-80f5-a475-da78070c1982" class="" dir="auto">60% White<br/>30% Electric Blue<br/>10% Hot Pink</p><p id="3e921566-a720-8029-a4eb-ff7f397fa9f2" class="" dir="auto">比較清爽。</p><p id="3e921566-a720-80e1-96f4-d57e3f454546" class="" dir="auto">或：</p><p id="3e921566-a720-800d-bd0b-ff8a62ac7136" class="" dir="auto">60% Hot Pink<br/>30% Electric Blue<br/>10% Chrome</p><p id="3e921566-a720-80f8-a49f-fb0983dbcb48" class="" dir="auto">則會更加強烈。</p><h1 id="3e921566-a720-80a0-9167-dccbb9ba5df4" class="" dir="auto"><strong>八、不同 Y2K 配色帶來的情緒</strong></h1><table id="3e921566-a720-80bb-b76b-c97c1e33bd9a" class="simple-table" dir="ltr"><tbody><tr id="3e921566-a720-80cc-ad0c-d78521b35517" dir="ltr"><td id="yV]V" class=""><strong>配色</strong></td><td id="PL==" class=""><strong>情緒</strong></td></tr><tr id="3e921566-a720-809d-b319-deaf3dc872f9" dir="ltr"><td id="yV]V" class="">Hot Pink ＋ Chrome</td><td id="PL==" class="">興奮、時髦、自信、華麗</td></tr><tr id="3e921566-a720-806c-8046-f1b886959a32" dir="ltr"><td id="yV]V" class="">Electric Blue ＋ Silver</td><td id="PL==" class="">未來、科技、冷酷、速度</td></tr><tr id="3e921566-a720-80cb-810a-cea4ce120cfb" dir="ltr"><td id="yV]V" class="">Purple ＋ Pink</td><td id="PL==" class="">夢幻、浪漫、幻想</td></tr><tr id="3e921566-a720-807c-9222-de3c297a4319" dir="ltr"><td id="yV]V" class="">Lime Green ＋ Black</td><td id="PL==" class="">叛逆、刺激、Cyber</td></tr><tr id="3e921566-a720-80c4-97aa-e78592a394ed" dir="ltr"><td id="yV]V" class="">Baby Blue ＋ White ＋ Silver</td><td id="PL==" class="">輕盈、純真、夢幻</td></tr><tr id="3e921566-a720-804f-9d24-ddbe63798275" dir="ltr"><td id="yV]V" class="">Orange ＋ Pink ＋ Purple</td><td id="PL==" class="">快樂、活力、青春</td></tr><tr id="3e921566-a720-8064-90dd-ce366de9b05a" dir="ltr"><td id="yV]V" class="">多色漸層</td><td id="PL==" class="">自由、興奮、數位、娛樂</td></tr></tbody></table><p id="3e921566-a720-8049-bd21-fb65fd3a8a60" class="" dir="auto"><strong>Y2K 情緒可以概括成兩個方向：</strong></p><p id="3e921566-a720-80ee-a396-e1295467c35e" class="" dir="auto"><strong>高彩度色彩</strong></p><p id="3e921566-a720-80fc-a3a0-c6581d5b80a0" class="" dir="auto">→ 青春、活力、興奮、玩樂</p><p id="3e921566-a720-8015-b0b7-dad145933f0b" class="" dir="auto"><strong>金屬／漸層／Chrome</strong></p><p id="3e921566-a720-80b3-9a09-c0302458cbbe" class="" dir="auto">→ 科技、未來、夢幻、速度</p><p id="3e921566-a720-80b5-bd4d-ed5267af6786" class="" dir="auto">兩者結合後形成：</p><p id="3e921566-a720-8002-802b-c832adb4d9a2" class="" dir="auto"><strong>「對未來的興奮與期待」</strong></p><h1 id="3e921566-a720-802c-8a5a-db0ed76c2496" class="" dir="auto"><strong>九、為什麼 Y2K 最近又重新流行？</strong></h1><p id="3e921566-a720-80c6-b639-ccc36952c803" class="" dir="auto"><strong>1. 復古循環</strong></p><p id="3e921566-a720-800a-bdb7-fd192eaab5e0" class="" dir="auto">2000 年代對現在的年輕世代來說，已經從「現在」變成了「復古」。</p><p id="3e921566-a720-80f6-b0d4-ed4595603003" class="" dir="auto">因此：</p><ul id="3e921566-a720-805b-8763-d28b102f76f5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">翻蓋手機</li></ul><ul id="3e921566-a720-80d2-b874-f6bfc404d37d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">MP3</li></ul><ul id="3e921566-a720-8047-88f8-de94f8e4dbde" class="bulleted-list" dir="auto"><li style="list-style-type:disc">CD</li></ul><ul id="3e921566-a720-8089-8522-d36734984d04" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透明塑膠</li></ul><ul id="3e921566-a720-808e-88ac-c65d1ef670bc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">彩色電子產品</li></ul><p id="3e921566-a720-8017-a608-fcf5c99261b6" class="" dir="auto">重新成為復古元素。</p><p id="3e921566-a720-801d-b67d-ec3107d432c9" class="" dir="auto"><strong>2. 對極簡主義的反動</strong></p><p id="3e921566-a720-800d-bc45-c2405c7b5e14" class="" dir="auto">過去的商業設計常見：</p><p id="3e921566-a720-804b-85d0-c585872f1dee" class="" dir="auto">米色＋黑＋白<br/>大量留白<br/>細字體<br/>低彩度<br/>簡單 Logo</p><p id="3e921566-a720-8007-989a-d7fa149debb6" class="" dir="auto">Y2K 則相反：</p><p id="3e921566-a720-8065-91cb-c4f600239e9f" class="" dir="auto">鮮豔＋閃亮＋漸層＋3D＋裝飾＋撞色</p><p id="3e921566-a720-80d2-aade-f5c4b532064e" class="" dir="auto">因此在極簡風格大量出現後，Y2K 的高個性視覺反而變得新鮮。</p><p id="3e921566-a720-8048-ac6b-e5b39fff70f2" class="" dir="auto"><strong>3. 社群媒體需要高辨識度</strong></p><p id="3e921566-a720-805c-bdab-c4e21d681234" class="" dir="auto">在 Instagram、TikTok 等平台中，大量內容同時出現。</p><p id="3e921566-a720-807f-934c-e427a90d5a96" class="" dir="auto">Y2K 的：</p><ul id="3e921566-a720-80fa-843c-f734662104af" class="bulleted-list" dir="auto"><li style="list-style-type:disc">高彩度</li></ul><ul id="3e921566-a720-8005-a60e-d81968cad01a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Chrome</li></ul><ul id="3e921566-a720-8017-a87a-e7ad852f627f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Glow</li></ul><ul id="3e921566-a720-808c-87ed-ded33dbaa1d3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">撞色</li></ul><p id="3e921566-a720-80ec-a362-fd7e0f61a731" class="" dir="auto">可以讓作品在縮圖中快速被辨識。</p><p id="3e921566-a720-8077-b490-f7604c7a5001" class="" dir="auto">因此很適合：</p><ul id="3e921566-a720-80c9-8a86-c46354311a1f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">社群廣告</li></ul><ul id="3e921566-a720-8020-abab-e22bb7c23526" class="bulleted-list" dir="auto"><li style="list-style-type:disc">MV</li></ul><ul id="3e921566-a720-8070-9f53-cf3b30643566" class="bulleted-list" dir="auto"><li style="list-style-type:disc">活動視覺</li></ul><ul id="3e921566-a720-8084-91b3-d26e15d68b10" class="bulleted-list" dir="auto"><li style="list-style-type:disc">專輯</li></ul><ul id="3e921566-a720-80e0-bac2-c7f228fee39b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">K-pop</li></ul><ul id="3e921566-a720-806d-923e-db9f71cf6ec6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">時尚品牌</li></ul><p id="3e921566-a720-806f-a132-f3063a87d8e1" class="" dir="auto"><strong>4. 「早期科技」重新變成復古</strong></p><p id="3e921566-a720-80a1-b80e-ceceaf4579ab" class="" dir="auto">2000 年前後的人想像未來：</p><p id="3e921566-a720-80ce-92d5-e93e1366d244" class="" dir="auto">銀色電腦、藍色光線、透明塑膠、金屬材質</p><p id="3e921566-a720-808d-a8ed-f0b0dd700d70" class="" dir="auto">而我們現在真的生活在：</p><p id="3e921566-a720-80c8-a8d1-fbfad8f17361" class="" dir="auto">AI、VR、智慧手機、數位科技</p><p id="3e921566-a720-8066-95bd-c9a6cafe4730" class="" dir="auto">的時代。</p><p id="3e921566-a720-80dc-8f9e-d4c68ebdc107" class="" dir="auto">因此回頭看以前的「未來想像」，反而變成一種復古文化。</p><p id="3e921566-a720-80ae-8019-cd811d8522d3" class="" dir="auto">形成：</p><p id="3e921566-a720-80bf-9dde-e524a6189532" class="" dir="auto"><strong>Retro ＋ Futuristic</strong></p><p id="3e921566-a720-80e4-a558-f9e78d32cf3d" class="" dir="auto">的矛盾感。</p><h1 id="3e921566-a720-807a-867e-fd2d19d187ae" class="" dir="auto"><strong>十、Y2K 與日本雜誌設計</strong></h1><p id="3e921566-a720-8024-87cb-fb54dde1976d" class="" dir="auto">以前的日本流行雜誌，尤其是：</p><ul id="3e921566-a720-80c8-be69-d4f71d4f5146" class="bulleted-list" dir="auto"><li style="list-style-type:disc">ギャル</li></ul><ul id="3e921566-a720-8007-a6c3-fe6406bc0262" class="bulleted-list" dir="auto"><li style="list-style-type:disc">時尚</li></ul><ul id="3e921566-a720-80d4-8872-eacbaeccb956" class="bulleted-list" dir="auto"><li style="list-style-type:disc">音樂</li></ul><ul id="3e921566-a720-8057-a67c-e992841fdd99" class="bulleted-list" dir="auto"><li style="list-style-type:disc">年輕人文化</li></ul><p id="3e921566-a720-80f5-a3cf-ccfbc546b1db" class="" dir="auto">常出現：</p><ul id="3e921566-a720-80cc-84e7-ee6cf3c37b3c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">鮮豔色彩</li></ul><ul id="3e921566-a720-805e-8a8b-ff9bd00f5ddc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">粉紅、紫、藍、黃</li></ul><ul id="3e921566-a720-8017-a0f1-f03bd58996f6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">多種字體</li></ul><ul id="3e921566-a720-80b8-8046-cfbb1d77af04" class="bulleted-list" dir="auto"><li style="list-style-type:disc">手寫字</li></ul><ul id="3e921566-a720-808b-ade7-e2feec19d2c5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">大量裝飾</li></ul><ul id="3e921566-a720-8065-91e7-fa4dc7bc8425" class="bulleted-list" dir="auto"><li style="list-style-type:disc">星星、愛心、蝴蝶</li></ul><ul id="3e921566-a720-8034-8e9b-e916458564da" class="bulleted-list" dir="auto"><li style="list-style-type:disc">漸層</li></ul><ul id="3e921566-a720-8099-a001-c818430dda5f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Glow</li></ul><ul id="3e921566-a720-80f4-86b1-f11dc18704f6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圖片與文字重疊</li></ul><ul id="3e921566-a720-808d-9265-e3afea56fdd0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">高資訊密度</li></ul><p id="3e921566-a720-804d-982d-d3668e919127" class="" dir="auto">因此和現在的 Y2K 有很大的重疊。</p><p id="3e921566-a720-80e5-b43c-cbfd1f984766" class="" dir="auto">但：</p><p id="3e921566-a720-8070-813d-ce8ea11de088" class="" dir="auto"><strong>日本 2000 年代雜誌 ≠ Y2K</strong></p><p id="3e921566-a720-80e6-8720-f5c03bfba923" class="" dir="auto">更準確的說法是：</p><p id="3e921566-a720-801d-92a1-e1a4d7c88909" class="" dir="auto"><strong>2000 年代日本流行文化是 Y2K 的重要支流之一。</strong></p><h1 id="3e921566-a720-802f-965e-d8ac172580f4" class="" dir="auto"><strong>十一、日本辣妹、桃紅、Hello Kitty、水鑽為什麼會被叫 Y2K？</strong></h1><p id="3e921566-a720-80b3-b3f8-c15ff2b706b8" class="" dir="auto">這些元素比較接近：</p><p id="3e921566-a720-8023-af34-e717795a7f1e" class="" dir="auto"><strong>Gyaru Y2K／Japanese Y2K</strong></p><p id="3e921566-a720-802f-b06c-cb888b3d4eff" class="" dir="auto">它們共同的視覺語言是：</p><ul id="3e921566-a720-80ec-984d-d6e74ea4aa22" class="bulleted-list" dir="auto"><li style="list-style-type:disc">桃紅</li></ul><ul id="3e921566-a720-802b-bf94-f16b50fd3802" class="bulleted-list" dir="auto"><li style="list-style-type:disc">水鑽</li></ul><ul id="3e921566-a720-800f-bc4f-d9822c58971a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">豹紋</li></ul><ul id="3e921566-a720-8075-8042-cba3674971d5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">亮面</li></ul><ul id="3e921566-a720-8010-b465-d302aafde2e2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Hello Kitty</li></ul><ul id="3e921566-a720-8073-8364-d7f0634d02a3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">手機吊飾</li></ul><ul id="3e921566-a720-80b7-9cc4-e78b01cca9a8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">華麗飾品</li></ul><p id="3e921566-a720-80b6-8bdd-f22e53423516" class="" dir="auto">傳達：</p><p id="3e921566-a720-804f-af06-ca9b57e9e3e0" class="" dir="auto"><strong>可愛＋華麗＋高調＋玩樂</strong></p><p id="3e921566-a720-8024-8b77-fe46bb40f161" class="" dir="auto">它與 Cyber Y2K 的情緒不同。</p><p id="3e921566-a720-8045-8235-e4271d321527" class="" dir="auto"><strong>Cyber Y2K</strong></p><p id="3e921566-a720-80af-83d3-f6595a21f2ec" class="" dir="auto">Chrome ＋ Electric Blue</p><p id="3e921566-a720-8050-aeb6-fbbed25e7e7b" class="" dir="auto">→ 科技、未來</p><p id="3e921566-a720-8011-bf1b-f377a114ff97" class="" dir="auto"><strong>Gyaru Y2K</strong></p><p id="3e921566-a720-80a0-be11-e0cc622ada2c" class="" dir="auto">Hot Pink ＋ Rhinestone ＋ Hello Kitty</p><p id="3e921566-a720-80e3-82ba-efb3327f47da" class="" dir="auto">→ 可愛、華麗、青春、張揚</p><p id="3e921566-a720-8016-83ae-c33d1a439d81" class="" dir="auto">因此兩者雖然外觀差很多，都可能被歸入 Y2K。</p><h1 id="3e921566-a720-8088-a9ef-f70e17e8f794" class="" dir="auto"><strong>十二、ILLIT〈Magnetic〉算 Y2K 嗎？</strong></h1><p id="3e921566-a720-801b-9fa2-c8ceaacea80e" class="" dir="auto">可以說：</p><p id="3e921566-a720-80a7-bd40-e8187880b25c" class="" dir="auto"><strong>有 Y2K 的影子，但不是典型的 Cyber Y2K。</strong></p><p id="3e921566-a720-80a2-8b11-eb0c5bd9aa59" class="" dir="auto">〈Magnetic〉比較接近：</p><p id="3e921566-a720-8071-ba5f-fbc930b70fb2" class="" dir="auto"><strong>Sweet／Dreamy Y2K</strong></p><p id="3e921566-a720-8014-9ee0-e6efdc1e6044" class="" dir="auto">常見的視覺方向：</p><ul id="3e921566-a720-8080-a6a7-cd9da738749c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Pastel Blue</li></ul><ul id="3e921566-a720-8070-9d67-e9b3b2c65489" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Pink</li></ul><ul id="3e921566-a720-80c3-9ba4-e42ef532e5f8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">White</li></ul><ul id="3e921566-a720-8099-b4c1-f70ef55231b6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Mint</li></ul><ul id="3e921566-a720-80bb-aa26-f3951760facf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">少量 Silver</li></ul><p id="3e921566-a720-8053-ae09-cb66ee6d147e" class="" dir="auto">因此它傳達：</p><p id="3e921566-a720-8078-9be8-fbe48fd7f2e7" class="" dir="auto">青春、夢幻、可愛、輕盈</p><p id="3e921566-a720-802b-8aa1-d4ed17bdf293" class="" dir="auto">而不是：</p><p id="3e921566-a720-8085-8b21-e9e0133e20a7" class="" dir="auto">Chrome、電光藍、科技、冷酷</p><p id="3e921566-a720-809b-9206-e49781e185d6" class="" dir="auto">所以可以把它視為：</p><p id="3e921566-a720-8077-a753-f111f3afe5fb" class="" dir="auto"><strong>「被柔化的 Y2K」</strong></p><h1 id="3e921566-a720-8090-8831-f6d06a76d29a" class="" dir="auto"><strong>十三、Y2K 為什麼明明很多種，卻有一個「既定印象」？</strong></h1><p id="3e921566-a720-80e7-bb8d-de3b22c5d488" class="" dir="auto">這是理解 Y2K 最重要的一點。</p><p id="3e921566-a720-8017-9783-e1c3c932a0be" class="" dir="auto"><strong>Y2K 是「大傘」</strong></p><p id="3e921566-a720-80f3-87bd-ffc3064fc6f0" class="" dir="auto">下面可以有：</p><p id="3e921566-a720-80ae-be7b-d88ce0b61f9a" class="" dir="auto">Y2K</p><p id="3e921566-a720-8034-b2e6-ff9024378876" class="" dir="auto">│</p><p id="3e921566-a720-8010-a15a-c250ec2daba0" class="" dir="auto">┌───────────┼───────────┐</p><p id="3e921566-a720-80fb-9194-f711d0426b10" class="" dir="auto">↓           ↓           ↓</p><p id="3e921566-a720-8019-861d-e6b3f25484c8" class="" dir="auto">Cyber Y2K   Gyaru Y2K   Sweet Y2K</p><p id="3e921566-a720-8074-96fd-e7928bc06b27" class="" dir="auto">│           │           │</p><p id="3e921566-a720-8014-927a-e469769839ee" class="" dir="auto">Chrome／銀色    桃紅／水鑽   粉藍／粉紅</p><p id="3e921566-a720-80ee-bdf1-c1079573a923" class="" dir="auto">電光藍／透明    Hello Kitty  蝴蝶／愛心</p><p id="3e921566-a720-80c9-a6b0-cf291e178893" class="" dir="auto">3D／未來感     豹紋／華麗    夢幻／少女</p><p id="3e921566-a720-80e3-b70c-d30e70d1a35d" class="" dir="auto">│           │           │</p><p id="3e921566-a720-803d-97ab-e9f17e743a60" class="" dir="auto">未來感        華麗感       夢幻感</p><p id="3e921566-a720-80ed-a220-ea61fc3a19a9" class="" dir="auto">但是如果只說：</p><p id="3e921566-a720-8051-be5b-c219c0aec3ef" class="" dir="auto"><strong>「請你想像 Y2K。」</strong></p><p id="3e921566-a720-808c-a7fc-ca039b8c5f70" class="" dir="auto">很多人第一個想到的仍然可能是：</p><p id="3e921566-a720-80ec-9e33-e21ed66f87c0" class="" dir="auto"><strong>Chrome／銀色＋電光藍＋金屬光澤＋漸層＋3D＋未來科技</strong></p><p id="3e921566-a720-803b-90f4-e72c2b1b9d91" class="" dir="auto">這就是 Y2K 的<strong>主流既定印象</strong>。</p><h1 id="3e921566-a720-8066-ab5f-d4f1dbae06c7" class="" dir="auto"><strong>十四、為什麼科技感會成為 Y2K 的主要印象？</strong></h1><p id="3e921566-a720-805f-956d-df017b799b1b" class="" dir="auto">因為 2000 年前後的時代背景本身就有很強的「未來想像」。</p><p id="3e921566-a720-806b-9539-ef76c9f46045" class="" dir="auto">當時人們面對：</p><ul id="3e921566-a720-80ff-a1eb-f83c8abc77ea" class="bulleted-list" dir="auto"><li style="list-style-type:disc">網路</li></ul><ul id="3e921566-a720-80f4-adc0-fa488903f780" class="bulleted-list" dir="auto"><li style="list-style-type:disc">電腦</li></ul><ul id="3e921566-a720-80d8-93ad-e2d6b383a738" class="bulleted-list" dir="auto"><li style="list-style-type:disc">手機</li></ul><ul id="3e921566-a720-8064-b416-ff0a5d93f4bf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">數位娛樂</li></ul><ul id="3e921566-a720-8008-81d9-d49d122e7da9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">千禧年</li></ul><p id="3e921566-a720-80a0-a38b-e8d6a0940051" class="" dir="auto">因此「未來」成為非常強烈的文化想像。</p><p id="3e921566-a720-8088-ac01-ee00650f1be2" class="" dir="auto">後來設計師回頭整理這個年代時：</p><p id="3e921566-a720-80a5-8eb4-e8075a3d9ade" class="" dir="auto"><strong>Chrome＋Metallic＋Gradient＋Glow＋3D</strong></p><p id="3e921566-a720-80c6-b17a-c52c6b299d20" class="" dir="auto">非常容易被辨認為「千禧年代的未來想像」。</p><p id="3e921566-a720-809b-87ea-d6c78257dc8e" class="" dir="auto">因此它逐漸成為今天 Y2K 最具代表性的視覺符號。</p><h1 id="3e921566-a720-8027-ac3c-cb0a21f6e22c" class="" dir="auto"><strong>十五、所以 Y2K 到底是什麼？</strong></h1><p id="3e921566-a720-8089-96cc-fd5c982df027" class="" dir="auto">可以用三個層次理解：</p><p id="3e921566-a720-8053-9c2d-dca80aeedf66" class="" dir="auto"><strong>第一層：時代</strong></p><p id="3e921566-a720-809e-bc2f-ff84a680783d" class="" dir="auto"><strong>1990 年代末～2000 年代初</strong></p><p id="3e921566-a720-80fa-b4f3-e65ff03eb6f5" class="" dir="auto">↓</p><p id="3e921566-a720-8024-89f0-fac941256a66" class="" dir="auto"><strong>第二層：文化</strong></p><p id="3e921566-a720-8058-8e5f-e53f24656799" class="" dir="auto"><strong>科技、網路、時尚、音樂、少女文化、辣妹文化、流行娛樂</strong></p><p id="3e921566-a720-807f-8648-ee5eee568b79" class="" dir="auto">↓</p><p id="3e921566-a720-809f-b7da-e909d4117634" class="" dir="auto"><strong>第三層：現在的復古視覺</strong></p><p id="3e921566-a720-8065-8af8-f30ba8149e6a" class="" dir="auto"><strong>Y2K aesthetic</strong></p><p id="3e921566-a720-804e-80a6-f567c39ce31e" class="" dir="auto">包含：</p><p id="3e921566-a720-80f4-88e5-c368553b6de5" class="" dir="auto">Cyber、Gyaru、Sweet、Pop、Digital 等不同支流。</p><p id="3e921566-a720-806e-9fb7-f591fe71fc4f" class="" dir="auto">因此：</p><p id="3e921566-a720-8095-b542-cbcf8995fdb9" class="" dir="auto"><strong>Y2K 不是固定配色，也不是單純科技風。</strong></p><p id="3e921566-a720-80ff-a0e0-e0701899ea0b" class="" dir="auto">但：</p><p id="3e921566-a720-8027-a5dd-cf3c1edecfee" class="" dir="auto"><strong>「科技未來感」確實是現在最強烈、最具代表性的 Y2K 既定印象之一。</strong></p><h1 id="3e921566-a720-80b2-8474-c51f384747d0" class="" dir="auto"><strong>十六、一句話總結</strong></h1><p id="3e921566-a720-80b5-b4da-c8af20c592e2" class="" dir="auto"><strong>Y2K 是對 1990 年代末至 2000 年代初文化的當代復古再詮釋；Chrome、金屬、電光色代表當時對科技未來的想像，而桃紅、辣妹、Hello Kitty、水鑽等則代表同一時期的日本少女與流行文化。它們雖然視覺不同，卻共同構成今天所稱的 Y2K 美學。</strong></p><p id="3e921566-a720-80df-b006-c78de9b1b277" class="" dir="auto"><strong>設計研究時可以記住：</strong></p><p id="3e921566-a720-8098-bc53-e0bb6ccaa013" class="" dir="auto"><strong>Y2K ≠ 高彩度</strong></p><p id="3e921566-a720-80bb-b82c-fcd7d73cc985" class="" dir="auto"><strong>Y2K ≠ 撞色</strong></p><p id="3e921566-a720-8041-98f4-dbb95aba6009" class="" dir="auto"><strong>Y2K ≠ 科技風</strong></p><p id="3e921566-a720-8040-83e9-e237e4b6f31b" class="" dir="auto">而是：</p><p id="3e921566-a720-8052-b924-d0e5cd884f67" class="" dir="auto"><strong>時代背景 × 流行文化 × 視覺再詮釋</strong></p><p id="3e921566-a720-80e0-8f68-ca98544e0ab1" class="" dir="auto">其中最具代表性的視覺印象，則是：</p><p id="3e921566-a720-8050-a1ef-c3d9c80dc66f" class="" dir="auto"><strong>Retro-Futurism（復古未來感）＋鮮豔色彩＋金屬／光澤材質。</strong></p><figure id="3e921566-a720-8032-9de4-e5e11b15339b" class="image" data-notion-image="09842B70-97B8-4178-888D-73879A20A474.png" dir="ltr"><a href="09842B70-97B8-4178-888D-73879A20A474.png"><img style="width:400px" src="09842B70-97B8-4178-888D-73879A20A474.png"/></a></figure><p id="3e921566-a720-8014-bde0-ea97e667fd89" class="" dir="auto">
+</p><h1 id="3e921566-a720-8017-8f4c-d2240dd6d2d6" class="" dir="auto"><mark class="highlight-red_background" data-notion-highlight="red_background"><strong>ラグラン × 激燃體｜字體研究整理</strong></mark></h1><p id="3e921566-a720-80e5-8e65-cb54984f7a3d" class="" dir="auto"><a href="https://chatgpt.com/share/6aba5bc9-bcb4-83ee-8c09-905552a4768c">https://chatgpt.com/share/6aba5bc9-bcb4-83ee-8c09-905552a4768c</a></p><h1 id="3e921566-a720-80b7-bc71-cabbc8e9b3d1" class="" dir="auto"><strong>一、為什麼ラグラン是什麼？</strong></h1><p id="3e921566-a720-8020-b25b-c1c4e41e3cf3" class="" dir="auto"><strong>ラグラン（Raglan）</strong>是一款日本的超粗展示字體，主要特色是：</p><ul id="3e921566-a720-806a-82f0-da383822424b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>極粗字重</strong></li></ul><ul id="3e921566-a720-80ab-a53b-f885d6247e6a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>高字面率</strong></li></ul><ul id="3e921566-a720-80c6-8b1c-d72e0b8a1b86" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>方正、厚實</strong></li></ul><ul id="3e921566-a720-80cb-be36-d75790cb4396" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>幾何感強</strong></li></ul><ul id="3e921566-a720-807d-8a77-f1aa35ce775c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">帶有 <strong>POP、復古、青春</strong> 的氣質</li></ul><ul id="3e921566-a720-8094-924c-d03295c0855c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">非常適合大標題與視覺主體</li></ul><ul id="3e921566-a720-8022-b7f9-f0cb314a3409" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不適合長篇內文</li></ul><p id="3e921566-a720-80da-8b59-fe13fba990d1" class="" dir="auto">它的特色不是單純「把字變粗」，而是讓<strong>文字本身成為圖形</strong>。</p><p id="3e921566-a720-8063-9f6a-d749eca219eb" class="" dir="auto">例如：</p><p id="3e921566-a720-80f6-90e6-fdc019840da0" class="" dir="auto">一般黑體：「名牌設計大賽」是一行標題<br/>ラグラン：「名牌設計大賽」本身就像一個大型視覺圖形</p><p id="3e921566-a720-80e9-894b-d577c34a9c09" class="" dir="auto"><strong>ラグラン的視覺關鍵字</strong></p><p id="3e921566-a720-806d-945e-ef712a2bfcf8" class="" dir="auto">超粗｜高字面率｜幾何｜POP｜復古｜可愛｜青春</p><h1 id="3e921566-a720-80a3-ba32-fa3d8fbc3767" class="" dir="auto"><strong>二、為什麼ラグラン很適合海報？</strong></h1><p id="3e921566-a720-807b-af0e-cd5611298e92" class="" dir="auto">ラグラン的字體重量很強，因此特別適合：</p><ul id="3e921566-a720-805c-93bc-f6c6280603f1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">K-pop／偶像海報</li></ul><ul id="3e921566-a720-80eb-b6be-f28eedc80864" class="bulleted-list" dir="auto"><li style="list-style-type:disc">校園活動</li></ul><ul id="3e921566-a720-8097-8dde-c8716996fcca" class="bulleted-list" dir="auto"><li style="list-style-type:disc">韓文營</li></ul><ul id="3e921566-a720-8014-962a-fd58f33b3a05" class="bulleted-list" dir="auto"><li style="list-style-type:disc">音樂祭</li></ul><ul id="3e921566-a720-80a4-98b9-c651cafa7515" class="bulleted-list" dir="auto"><li style="list-style-type:disc">演唱會</li></ul><ul id="3e921566-a720-807d-b7e5-f3288ef6fa17" class="bulleted-list" dir="auto"><li style="list-style-type:disc">青春系品牌</li></ul><ul id="3e921566-a720-8079-8c1b-d6a4b597485b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">飲料店／新品宣傳</li></ul><ul id="3e921566-a720-80f4-b71a-fba02e7a0aa7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">日系復古設計</li></ul><ul id="3e921566-a720-8094-96e6-f8bd48599aa0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">遊戲、動漫相關視覺</li></ul><p id="3e921566-a720-805b-8115-dd6624126a1f" class="" dir="auto">例如：</p><p id="3e921566-a720-807c-93f1-c3e94c0bc076" class="" dir="auto"><strong>粉紅色＋ラグラン＋星星＋留白</strong></p><p id="3e921566-a720-8013-b4da-cc217c79a6ad" class="" dir="auto">會產生很明顯的：</p><p id="3e921566-a720-80e1-b642-ec37a3e227fd" class="" dir="auto"><strong>青春 × 活潑 × 復古 × 校園活動</strong></p><p id="3e921566-a720-807b-a876-f274378b2e03" class="" dir="auto">的感覺。</p><h1 id="3e921566-a720-8093-a17d-e91514e057c7" class="" dir="auto"><strong>三、ラグラン的字體名稱由來</strong></h1><p id="3e921566-a720-8000-9157-efc3a150d999" class="" dir="auto">「ラグラン」是英文 <strong>Raglan</strong> 的日文片假名寫法。</p><p id="3e921566-a720-80f1-8476-f7dd7a8ad4d5" class="" dir="auto">目前可確認的是，Fontworks 的 <strong>ラグラン-UB</strong> 約於 <strong>1995 年推出</strong>，是一款以極粗字重為特色的展示字體。</p><p id="3e921566-a720-80d4-893e-c16756564dce" class="" dir="auto">不過目前能查到的 Fontworks 官方資料，<strong>沒有明確說明「為什麼命名為ラグラン」</strong>，因此不能確定它是取自某個人名、地名或特定設計概念。</p><p id="3e921566-a720-80dd-87f4-fdc21a71979f" class="" dir="auto"><strong>ラグランパンチ</strong></p><p id="3e921566-a720-8076-b9b7-eef41e3521ab" class="" dir="auto">另外還有一款：</p><p id="3e921566-a720-808d-a7e1-ecb4f0beb1e0" class="" dir="auto"><strong>ラグランパンチ</strong></p><p id="3e921566-a720-8007-92fe-cbe40c7e9147" class="" dir="auto">可以拆成：</p><p id="3e921566-a720-80d0-8cef-dbf7a2f627c1" class="" dir="auto"><strong>ラグラン＋パンチ（Punch）</strong></p><p id="3e921566-a720-8064-9a83-c61edd1c61bd" class="" dir="auto">「ラグランパンチ」是在原本的ラグラン基礎上，重新調整字體中的<strong>白色空間／負空間</strong>，讓極粗的文字更加容易辨識。</p><p id="3e921566-a720-803c-83c8-c36cfddbb6b4" class="" dir="auto">因此「パンチ」可以聯想到<strong>打孔、挖洞</strong>的概念。</p><h1 id="3e921566-a720-802c-8c22-de55b7234cdc" class="" dir="auto"><strong>四、生活中可以在哪裡看到ラグラン？</strong></h1><p id="3e921566-a720-8014-a208-fb827d59c2ab" class="" dir="auto">ラグラン以及相關的「ラグランパンチ」常出現在日本的娛樂與出版視覺。</p><p id="3e921566-a720-8034-8301-ebc339c41e07" class="" dir="auto"><strong>📺 電視／YouTube</strong></p><p id="3e921566-a720-8052-b8fe-ce7f4384618a" class="" dir="auto">尤其是ラグランパンチ，適合：</p><ul id="3e921566-a720-801b-ab46-dc6d845f371d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">綜藝節目字幕</li></ul><ul id="3e921566-a720-80b4-b383-f0d4da6f3199" class="bulleted-list" dir="auto"><li style="list-style-type:disc">YouTube 字幕</li></ul><ul id="3e921566-a720-80be-b604-e5b264168ed9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">情緒強調文字</li></ul><ul id="3e921566-a720-80e3-bcc5-c06800a69ab9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">商品介紹</li></ul><ul id="3e921566-a720-8003-a29e-fd0ecea7e5af" class="bulleted-list" dir="auto"><li style="list-style-type:disc">大型字卡</li></ul><p id="3e921566-a720-803c-812f-e058ad439ab7" class="" dir="auto">常見特徵是：</p><p id="3e921566-a720-8030-8efc-de0b706460ae" class="" dir="auto"><strong>超大的粗體文字＋強烈情緒</strong></p><p id="3e921566-a720-80d8-a450-f88d7343a32a" class="" dir="auto"><strong>🎮 遊戲／動漫</strong></p><p id="3e921566-a720-80b0-a3da-cf80c50ae036" class="" dir="auto">相關字體曾被使用於一些：</p><ul id="3e921566-a720-8092-b66a-ed7969a300a5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">遊戲</li></ul><ul id="3e921566-a720-8040-af16-dcf2d18e9a43" class="bulleted-list" dir="auto"><li style="list-style-type:disc">動畫</li></ul><ul id="3e921566-a720-8099-86d6-d193c9832009" class="bulleted-list" dir="auto"><li style="list-style-type:disc">漫畫</li></ul><ul id="3e921566-a720-8070-ba86-c8c8a8a72835" class="bulleted-list" dir="auto"><li style="list-style-type:disc">宣傳視覺</li></ul><ul id="3e921566-a720-8025-b57a-df27d5cb7cf0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">遊戲 UI</li></ul><ul id="3e921566-a720-805a-a7ff-ea524188554a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">角色台詞</li></ul><p id="3e921566-a720-80be-b72b-d1bbb1670247" class="" dir="auto">例如 Fontworks 公開的使用案例包含：</p><ul id="3e921566-a720-80d3-bc4e-dee331c3e952" class="bulleted-list" dir="auto"><li style="list-style-type:disc">《女神異聞錄5 戰略版》</li></ul><ul id="3e921566-a720-8063-a717-c66406391cc8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">《ハコヅメ～交番女子の逆襲～》</li></ul><ul id="3e921566-a720-8007-ad84-e242cc73e3a2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">《キルラキル》</li></ul><ul id="3e921566-a720-804f-b05b-c41213469c39" class="bulleted-list" dir="auto"><li style="list-style-type:disc">《SHIROBAKO》</li></ul><ul id="3e921566-a720-80ee-bcd0-e6d9626dbd7e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">《キン肉マン マッスルショット》</li></ul><p id="3e921566-a720-8049-bf59-e051e3d712c8" class="" dir="auto"><strong>📕 雜誌／出版</strong></p><p id="3e921566-a720-808d-b1c2-f734470a5858" class="" dir="auto">ラグラン也被使用於日本出版物，例如：</p><p id="3e921566-a720-8037-91ec-da4d0d838ee8" class="" dir="auto">《Ultra Jump》2014 年 7 月號</p><p id="3e921566-a720-808e-a707-dec40c179717" class="" dir="auto">因此它並不是單純的「可愛日文字體」，而是具有實際商業與出版應用的 Display Font。</p><h1 id="3e921566-a720-808e-a500-f64e815669ee" class="" dir="auto"><strong>五、激燃體是什麼？</strong></h1><p id="3e921566-a720-80ee-aa1e-cb5612894d98" class="" dir="auto"><strong>激燃體</strong>是台灣設計師 <strong>林芳平</strong>所設計的超粗中文字體。</p><p id="3e921566-a720-80b3-8c83-ce763bc8c472" class="" dir="auto">它與ラグラン有非常高的相似性：</p><ul id="3e921566-a720-80c0-abb9-ec746624bcb0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">超粗</li></ul><ul id="3e921566-a720-808e-88a7-e35f4fded035" class="bulleted-list" dir="auto"><li style="list-style-type:disc">高字面率</li></ul><ul id="3e921566-a720-80bb-9141-f91610137219" class="bulleted-list" dir="auto"><li style="list-style-type:disc">幾何化</li></ul><ul id="3e921566-a720-806d-a071-d6c6120cd5f5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">留白少</li></ul><ul id="3e921566-a720-808b-a4a5-e49d84dfb59c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">筆畫對比低</li></ul><ul id="3e921566-a720-8029-a18f-f1129f9933a4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">視覺重量很強</li></ul><ul id="3e921566-a720-80f3-aba5-d05ce46a50b1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">適合大型標題</li></ul><p id="3e921566-a720-801c-9d9e-f48413f0ae66" class="" dir="auto">但兩者的情緒不太一樣。</p><p id="3e921566-a720-805e-9835-f844b80616ac" class="" dir="auto"><strong>激燃體的視覺關鍵字</strong></p><p id="3e921566-a720-8033-9271-f1a191e6caa5" class="" dir="auto">超粗｜滿框｜幾何｜速度｜衝撞｜力量｜爆發</p><h1 id="3e921566-a720-802a-bb93-fd9aeeac3e9a" class="" dir="auto"><strong>六、ラグラン與激燃體的共同點</strong></h1><table id="3e921566-a720-80bf-afe6-fe7cb35f7af2" class="simple-table" dir="ltr"><tbody><tr id="3e921566-a720-80f3-886b-c4d4d142c530" dir="ltr"><td id="OT~P" class=""><strong>特徵</strong></td><td id="S}Qj" class=""><strong>ラグラン</strong></td><td id="Pi{=" class=""><strong>激燃體</strong></td></tr><tr id="3e921566-a720-8085-828d-da09e9d9b12a" dir="ltr"><td id="OT~P" class="">筆畫</td><td id="S}Qj" class="">非常粗</td><td id="Pi{=" class="">非常粗</td></tr><tr id="3e921566-a720-8025-8bdf-ed4f62c269a5" dir="ltr"><td id="OT~P" class="">字面率</td><td id="S}Qj" class="">很高</td><td id="Pi{=" class="">極高</td></tr><tr id="3e921566-a720-807d-832f-dbd443e0497a" dir="ltr"><td id="OT~P" class="">幾何感</td><td id="S}Qj" class="">★★★★★</td><td id="Pi{=" class="">★★★★★</td></tr><tr id="3e921566-a720-8007-9c1f-d4b478b58d35" dir="ltr"><td id="OT~P" class="">留白</td><td id="S}Qj" class="">少</td><td id="Pi{=" class="">少</td></tr><tr id="3e921566-a720-803d-ad65-d6de49577fc5" dir="ltr"><td id="OT~P" class="">筆畫對比</td><td id="S}Qj" class="">低</td><td id="Pi{=" class="">低</td></tr><tr id="3e921566-a720-8033-a03c-e0372f0c0837" dir="ltr"><td id="OT~P" class="">視覺重量</td><td id="S}Qj" class="">很重</td><td id="Pi{=" class="">很重</td></tr><tr id="3e921566-a720-801f-b710-d242c2ef079b" dir="ltr"><td id="OT~P" class="">適合用途</td><td id="S}Qj" class="">大標題、海報</td><td id="Pi{=" class="">大標題、海報</td></tr><tr id="3e921566-a720-809d-b5e8-d789bc4ad286" dir="ltr"><td id="OT~P" class="">核心效果</td><td id="S}Qj" class="">文字圖形化</td><td id="Pi{=" class="">文字圖形化</td></tr></tbody></table><p id="3e921566-a720-803b-a912-eb29cf723f8f" class="" dir="auto">兩者最大的共同點是：</p><p id="3e921566-a720-80c8-81cc-c269ec959311" class="" dir="auto"><strong>文字本身就是圖形。</strong></p><p id="3e921566-a720-802f-aa22-e61ca1e8e350" class="" dir="auto">不是單純把文字「加粗」，而是讓漢字／假名本身成為主視覺。</p><h1 id="3e921566-a720-8050-a2e8-de233ed2d908" class="" dir="auto"><strong>七、ラグラン與激燃體最大的差異</strong></h1><p id="3e921566-a720-8009-b73f-c73cae5c17d0" class="" dir="auto"><strong>① 情緒不同</strong></p><p id="3e921566-a720-80a6-b742-cba692089293" class="" dir="auto"><strong>ラグラン</strong></p><p id="3e921566-a720-80d7-8c78-c9826d718014" class="" dir="auto"><strong>厚重 → 可愛 → POP → 復古 → 青春</strong></p><p id="3e921566-a720-80cb-abff-ec6a41298654" class="" dir="auto">比較像：</p><p id="3e921566-a720-8085-9044-d61c8d5ff1ec" class="" dir="auto">「這個字很大、很胖、很有趣！」</p><p id="3e921566-a720-803d-8156-fc4b667883c9" class="" dir="auto">適合：</p><ul id="3e921566-a720-80bd-8375-d9954327c696" class="bulleted-list" dir="auto"><li style="list-style-type:disc">K-pop</li></ul><ul id="3e921566-a720-806c-831d-e3aa0d2e5fa3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">校園活動</li></ul><ul id="3e921566-a720-8061-938f-f65e41d1b13c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">青春海報</li></ul><ul id="3e921566-a720-809a-84df-fde11aa90763" class="bulleted-list" dir="auto"><li style="list-style-type:disc">可愛品牌</li></ul><ul id="3e921566-a720-808a-be42-d8fba5cf6966" class="bulleted-list" dir="auto"><li style="list-style-type:disc">日系設計</li></ul><p id="3e921566-a720-803c-9ffc-e09e31c24b3c" class="" dir="auto"><strong>激燃體</strong></p><p id="3e921566-a720-8065-9d21-ff16a0aed283" class="" dir="auto"><strong>厚重 → 強烈 → 速度 → 衝撞 → 力量</strong></p><p id="3e921566-a720-8052-9aa0-cd5f19b82a8a" class="" dir="auto">比較像：</p><p id="3e921566-a720-8032-b0ef-fd12b45dad1b" class="" dir="auto">「直接把訊息喊出來！」</p><p id="3e921566-a720-802a-a6e3-ea9307ba2e43" class="" dir="auto">適合：</p><ul id="3e921566-a720-8019-b6fd-d02051c5d9ad" class="bulleted-list" dir="auto"><li style="list-style-type:disc">活動宣傳</li></ul><ul id="3e921566-a720-807b-965b-c42440dc696a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">競賽</li></ul><ul id="3e921566-a720-8004-bf03-e22abd3648ce" class="bulleted-list" dir="auto"><li style="list-style-type:disc">廣告</li></ul><ul id="3e921566-a720-8075-a956-f9f6f837e890" class="bulleted-list" dir="auto"><li style="list-style-type:disc">促銷</li></ul><ul id="3e921566-a720-8047-8ae0-f9e6cc2c00de" class="bulleted-list" dir="auto"><li style="list-style-type:disc">街頭視覺</li></ul><ul id="3e921566-a720-8005-985e-d5e2fcc7fea8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">公共倡議</li></ul><h1 id="3e921566-a720-80b6-8d65-d468d10acc10" class="" dir="auto"><strong>八、激燃體的「斜」是重要特色</strong></h1><p id="3e921566-a720-8015-84f8-ed39813f6513" class="" dir="auto">激燃體有：</p><ul id="3e921566-a720-8002-a1ad-d7c4d323fd74" class="bulleted-list" dir="auto"><li style="list-style-type:disc">正體</li></ul><ul id="3e921566-a720-8063-bda2-db91882f23a7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">斜體</li></ul><p id="3e921566-a720-80dd-99b2-cd84badc5250" class="" dir="auto">而且「斜」並不是單純把字體傾斜，而是設計的一部分。</p><p id="3e921566-a720-8099-addc-f26a942dfd02" class="" dir="auto">斜向結構主要用來產生：</p><p id="3e921566-a720-80f5-8672-e1eb06802844" class="" dir="auto"><strong>速度感＋衝撞感</strong></p><p id="3e921566-a720-8037-b5e9-e749f9c40103" class="" dir="auto">因此激燃體斜體會很容易讓人聯想到：</p><p id="3e921566-a720-80f1-b965-c8df5c8ca857" class="" dir="auto">💥 爆發<br/>💨 速度<br/>📣 大聲喊<br/>🔥 能量</p><p id="3e921566-a720-8078-bf9d-e8d5b29dc5a3" class="" dir="auto">而ラグラン的核心並不是速度，而是：</p><p id="3e921566-a720-80f6-bbcd-e00b2396f1f3" class="" dir="auto"><strong>厚重＋POP＋存在感</strong></p><h1 id="3e921566-a720-8074-a311-e777adebea0d" class="" dir="auto"><strong>九、激燃體比ラグラン更強烈的「方正感」</strong></h1><p id="3e921566-a720-807e-b767-e4f862fb57b5" class="" dir="auto">激燃體的設計非常重視：</p><p id="3e921566-a720-80b3-9cb5-c89fa6f9fc44" class="" dir="auto"><strong>滿框、粗筆畫、幾何構成</strong></p><p id="3e921566-a720-804e-a122-f9de6ce13e24" class="" dir="auto">它甚至可以把文字想像成由不同形狀組成的「積木」。</p><p id="3e921566-a720-80dc-a5e6-f9178646ba33" class="" dir="auto">因此視覺上比較容易感受到：</p><p id="3e921566-a720-80f8-8069-d3e483253b54" class="" dir="auto"><strong>直線＋直角＋幾何切割</strong></p><p id="3e921566-a720-8024-a1a9-ea5c132ec3d7" class="" dir="auto">相較之下，ラグラン雖然同樣很粗、很幾何，但整體比較有：</p><p id="3e921566-a720-8043-8174-dcbc3f97a218" class="" dir="auto"><strong>POP 字體的柔軟感</strong></p><p id="3e921566-a720-8049-8707-ec790ede9714" class="" dir="auto">所以不會像激燃體那麼「硬」。</p><h1 id="3e921566-a720-80d1-9611-e9e2470a5a8c" class="" dir="auto"><strong>十、兩款字體對「負空間」的處理</strong></h1><p id="3e921566-a720-8074-aad2-cf7b87a1f5dc" class="" dir="auto"><strong>激燃體</strong></p><p id="3e921566-a720-8072-936f-fd94529d2555" class="" dir="auto">激燃體因為筆畫非常粗，所以：</p><p id="3e921566-a720-80d5-aefd-c9d156172d5b" class="" dir="auto"><strong>白色空間本身也是設計的一部分。</strong></p><p id="3e921566-a720-8080-b454-da26e5602815" class="" dir="auto">林芳平在設計時甚至會先處理文字裡的<strong>白色空間</strong>，再決定黑色筆畫如何包覆。</p><p id="3e921566-a720-8090-be51-d47ee05ba9fd" class="" dir="auto">因此：</p><p id="3e921566-a720-8020-981a-dafdb11749e2" class="" dir="auto">黑色筆畫 ↔ 白色空間</p><p id="3e921566-a720-8038-905a-f4ec49cd490f" class="" dir="auto">之間的比例會直接影響文字的辨識度。</p><p id="3e921566-a720-80fa-bd0f-d0f1b4da9b80" class="" dir="auto"><strong>ラグラン</strong></p><p id="3e921566-a720-8033-a1b0-f338962e0c6a" class="" dir="auto">ラグラン同樣具有很高的字面率，但視覺焦點比較偏向：</p><p id="3e921566-a720-803b-bb38-e0376654986f" class="" dir="auto"><strong>胖、厚、可愛、POP 的字形輪廓</strong></p><p id="3e921566-a720-8094-9e31-e7b95699a96e" class="" dir="auto">而不是像激燃體一樣，把負空間本身當成非常強烈的設計概念。</p><h1 id="3e921566-a720-80f7-af37-c325560ac411" class="" dir="auto"><strong>十一、激燃體名稱的由來</strong></h1><p id="3e921566-a720-80a5-9fdd-d41444a1f4a3" class="" dir="auto">激燃體的命名就非常直接。</p><p id="3e921566-a720-80d7-bc9d-fed9453e260e" class="" dir="auto">「激燃」取自：</p><p id="3e921566-a720-8038-b53f-e4a5701cbe93" class="" dir="auto"><strong>「激烈燃燒的小宇宙」</strong></p><p id="3e921566-a720-8068-9340-ccf93478ee3f" class="" dir="auto">英文名稱則是：</p><p id="3e921566-a720-80ec-a19a-c57695def840" class="" dir="auto"><strong>BURN</strong></p><p id="3e921566-a720-80f8-8dde-dc4edf00ffb8" class="" dir="auto">它希望透過：</p><ul id="3e921566-a720-8016-b033-d30e096d2eab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">極粗筆畫</li></ul><ul id="3e921566-a720-8058-8fb5-f8f9a919c03d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">滿框結構</li></ul><ul id="3e921566-a720-806b-a21b-f7eea7d8c497" class="bulleted-list" dir="auto"><li style="list-style-type:disc">斜向造型</li></ul><ul id="3e921566-a720-8094-bed5-f724457062e6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">強烈的視覺重量</li></ul><p id="3e921566-a720-8026-9882-dbc7771575dc" class="" dir="auto">讓中文字產生更大的：</p><p id="3e921566-a720-8043-9820-fb396f873794" class="" dir="auto"><strong>「聲量」</strong></p><p id="3e921566-a720-80a6-8f30-f4997d224dad" class="" dir="auto">因此「激燃」其實就是在描述這款字體想帶來的<strong>能量與情緒</strong>。</p><h1 id="3e921566-a720-80d8-b946-fe49aea9d68d" class="" dir="auto"><strong>十二、激燃體的生活應用</strong></h1><p id="3e921566-a720-8058-a16a-cc7abda44244" class="" dir="auto"><strong>🛍️ 促銷／商業廣告</strong></p><p id="3e921566-a720-8074-83ad-d6af1af31ead" class="" dir="auto">例如：</p><p id="3e921566-a720-80a4-a7a9-f7e8cfb98c07" class="" dir="auto"><strong>限時特賣！</strong></p><p id="3e921566-a720-80d1-a8c9-f7bf4f962627" class="" dir="auto"><strong>全館優惠！</strong></p><p id="3e921566-a720-8045-a1a0-ca2d3b18195f" class="" dir="auto"><strong>新品上市！</strong></p><p id="3e921566-a720-80a3-b1cc-dbecfd046804" class="" dir="auto">因為字面積非常大，即使遠距離也容易被注意。</p><p id="3e921566-a720-8022-b688-cd2f7f87edfc" class="" dir="auto"><strong>🏪 店家／活動宣傳</strong></p><p id="3e921566-a720-80da-9abc-f96ee373dfb7" class="" dir="auto">例如：</p><p id="3e921566-a720-8032-aed9-dc6cc53febb1" class="" dir="auto"><strong>全新開幕</strong></p><p id="3e921566-a720-8027-bd4e-d84108dadc20" class="" dir="auto"><strong>歡迎光臨</strong></p><p id="3e921566-a720-809e-91f3-ceb8dbc3c51b" class="" dir="auto"><strong>期間限定</strong></p><p id="3e921566-a720-80ad-bd23-e04927bf951f" class="" dir="auto">適合：</p><ul id="3e921566-a720-8059-99c6-cf41ceb63c1f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">海報</li></ul><ul id="3e921566-a720-80ea-b3ec-fd1822864970" class="bulleted-list" dir="auto"><li style="list-style-type:disc">櫥窗</li></ul><ul id="3e921566-a720-8070-ab82-e0e874788a9f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">招牌</li></ul><ul id="3e921566-a720-8023-8429-d3087ab569ee" class="bulleted-list" dir="auto"><li style="list-style-type:disc">社群宣傳圖</li></ul><p id="3e921566-a720-8036-92b6-e33d46097f7a" class="" dir="auto"><strong>📢 公共議題／街頭視覺</strong></p><p id="3e921566-a720-80a4-961d-cfe67f81c73b" class="" dir="auto">激燃體也適合：</p><ul id="3e921566-a720-80f9-b979-f50214b82153" class="bulleted-list" dir="auto"><li style="list-style-type:disc">街頭倡議</li></ul><ul id="3e921566-a720-8003-9021-defbc0b4ddbf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">公共訊息</li></ul><ul id="3e921566-a720-80bb-bcae-cd0562ac613e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">活動口號</li></ul><ul id="3e921566-a720-8086-a15b-e1301c59a228" class="bulleted-list" dir="auto"><li style="list-style-type:disc">需要強烈傳達的視覺</li></ul><p id="3e921566-a720-808a-9290-fcacd560a0a0" class="" dir="auto">因為它本身的設計概念就是：</p><p id="3e921566-a720-805c-9104-e62b85479f57" class="" dir="auto"><strong>讓中文字「大聲說話」。</strong></p><h1 id="3e921566-a720-807b-943d-c945e4f46389" class="" dir="auto"><strong>十三、兩款字體的生活應用比較</strong></h1><table id="3e921566-a720-809f-8361-c29274340d68" class="simple-table" dir="ltr"><tbody><tr id="3e921566-a720-80db-afd4-e770ad9914a1" dir="ltr"><td id="e`{G" class=""></td><td id="yx\P" class=""><strong>🇯🇵 ラグラン</strong></td><td id="^;{r" class=""><strong>🇹🇼 激燃體</strong></td></tr><tr id="3e921566-a720-807a-a332-c1312bac3685" dir="ltr"><td id="e`{G" class="">常見領域</td><td id="yx\P" class="">動漫、遊戲、綜藝、字幕、出版</td><td id="^;{r" class="">廣告、促銷、活動、街頭視覺</td></tr><tr id="3e921566-a720-80cd-b233-c87bfe617b28" dir="ltr"><td id="e`{G" class="">視覺目的</td><td id="yx\P" class="">讓畫面有趣、醒目</td><td id="^;{r" class="">讓訊息有聲量</td></tr><tr id="3e921566-a720-8067-a305-d6398d5f9b54" dir="ltr"><td id="e`{G" class="">情緒</td><td id="yx\P" class="">POP、活潑、強烈</td><td id="^;{r" class="">熱烈、直接、衝撞</td></tr><tr id="3e921566-a720-8096-a60f-f8583eb67045" dir="ltr"><td id="e`{G" class="">適合文字</td><td id="yx\P" class="">標題、台詞、情緒字</td><td id="^;{r" class="">標題、口號、促銷訊息</td></tr><tr id="3e921566-a720-8029-a80b-f846ddbc7032" dir="ltr"><td id="e`{G" class="">觀看情境</td><td id="yx\P" class="">螢幕、海報、出版品</td><td id="^;{r" class="">海報、招牌、街頭</td></tr><tr id="3e921566-a720-801b-bc1b-c9fbed8202c2" dir="ltr"><td id="e`{G" class="">整體印象</td><td id="yx\P" class=""><strong>視覺角色</strong></td><td id="^;{r" class=""><strong>視覺聲音</strong></td></tr></tbody></table><h1 id="3e921566-a720-80e7-9aac-ff3515562337" class="" dir="auto"><strong>十四、兩款字體的名字比較</strong></h1><table id="3e921566-a720-806f-9ac5-ef8c1d7b9268" class="simple-table" dir="ltr"><tbody><tr id="3e921566-a720-8074-98aa-fb7af11604f1" dir="ltr"><td id="e`[|" class=""></td><td id="Hz|p" class=""><strong>ラグラン</strong></td><td id="bl{o" class=""><strong>激燃體</strong></td></tr><tr id="3e921566-a720-80fe-9bee-cc802ff31276" dir="ltr"><td id="e`[|" class="">語言</td><td id="Hz|p" class="">日文片假名</td><td id="bl{o" class="">中文</td></tr><tr id="3e921566-a720-8045-87b0-d5eafd86a072" dir="ltr"><td id="e`[|" class="">英文</td><td id="Hz|p" class="">Raglan</td><td id="bl{o" class="">BURN</td></tr><tr id="3e921566-a720-80d8-81c1-e28dbc2be95d" dir="ltr"><td id="e`[|" class="">名稱意義</td><td id="Hz|p" class="">官方未明確公開特定由來</td><td id="bl{o" class="">「激烈燃燒的小宇宙」</td></tr><tr id="3e921566-a720-80ac-9be9-dd673c5f77f2" dir="ltr"><td id="e`[|" class="">命名方向</td><td id="Hz|p" class="">比較像字體／品牌名稱</td><td id="bl{o" class="">直接反映設計理念</td></tr><tr id="3e921566-a720-80ca-99d8-fac353ee262d" dir="ltr"><td id="e`[|" class="">核心概念</td><td id="Hz|p" class="">超粗、強烈的 Display Font</td><td id="bl{o" class="">滿框、粗重、斜向、爆發</td></tr><tr id="3e921566-a720-801e-9c0b-c7dd6808cb73" dir="ltr"><td id="e`[|" class="">名稱帶來的感受</td><td id="Hz|p" class="">中性、具有品牌感</td><td id="bl{o" class="">強烈、充滿能量</td></tr></tbody></table><h1 id="3e921566-a720-8031-aca7-e62435af31e3" class="" dir="auto"><strong>十五、如果把兩個字體想像成人</strong></h1><p id="3e921566-a720-803a-b524-e1dfaef86edf" class="" dir="auto"><strong>ラグラン 🎀</strong></p><p id="3e921566-a720-80c2-ba66-d4ac619591ab" class="" dir="auto">穿著粉紅色衣服、拿著星星氣球的日本高中生<br/>「大家快來參加活動～！」</p><p id="3e921566-a720-80da-9901-c28551804bdb" class="" dir="auto">→ <strong>青春、可愛、POP</strong></p><p id="3e921566-a720-8070-b1aa-ca9705ae0483" class="" dir="auto"><strong>激燃體 🔥</strong></p><p id="3e921566-a720-8082-a340-edc87fa7fb1e" class="" dir="auto">拿著大型標語往前衝的人<br/>「現在就要讓你看到！」</p><p id="3e921566-a720-80f0-8782-cb7315b42c9e" class="" dir="auto">→ <strong>力量、速度、衝撞</strong></p><h1 id="3e921566-a720-8027-a3eb-df7faa91d612" class="" dir="auto"><strong>十六、兩款字體最核心的差異</strong></h1><p id="3e921566-a720-8090-b804-f19e83d8a606" class="" dir="auto"><strong>ラグラン：把「厚重」變成可愛與 POP。</strong></p><p id="3e921566-a720-801b-beef-c6290394b392" class="" dir="auto"><strong>激燃體：把「厚重」變成力量與速度。</strong></p><p id="3e921566-a720-80e4-9f6b-f8450629520a" class="" dir="auto">兩者雖然都屬於<strong>超粗、圖形化的 Display Font</strong>，但使用時所傳達的情緒不同。</p><h1 id="3e921566-a720-8077-a68f-e8895ef19e12" class="" dir="auto"><strong>十七、放到你的設計裡</strong></h1><p id="3e921566-a720-8057-a812-fc3c7e00b315" class="" dir="auto">例如你做一張<strong>韓文營／校園活動海報</strong>：</p><p id="3e921566-a720-8093-aaef-c52f012998d3" class="" dir="auto"><strong>使用ラグラン</strong></p><p id="3e921566-a720-80a3-82a9-f77091ffb9a9" class="" dir="auto"><strong>STAR PLANET K</strong></p><p id="3e921566-a720-806f-9f0f-ef55b3c1d917" class="" dir="auto"><strong>韓文營開始！</strong></p><p id="3e921566-a720-8094-b4d0-d75419b8383b" class="" dir="auto">搭配：</p><ul id="3e921566-a720-8056-8e6e-e78387ed5031" class="bulleted-list" dir="auto"><li style="list-style-type:disc">粉紅</li></ul><ul id="3e921566-a720-8068-ab08-cc793b3b826e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">星星</li></ul><ul id="3e921566-a720-80db-b9a1-de168c796485" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圓點</li></ul><ul id="3e921566-a720-80e7-a89d-e34e8bd3ce4a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">插圖</li></ul><ul id="3e921566-a720-8061-917b-f2d0774ecf4c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">留白</li></ul><p id="3e921566-a720-80cd-b091-e0f14388de7c" class="" dir="auto">→ <strong>日本青春／偶像活動海報感</strong></p><p id="3e921566-a720-8014-a5b8-f77582bc63d4" class="" dir="auto"><strong>使用激燃體</strong></p><p id="3e921566-a720-80f7-b37e-d910c9e7eeba" class="" dir="auto"><strong>STAR PLANET K</strong></p><p id="3e921566-a720-80a6-9faf-f10edb2cd9da" class="" dir="auto"><strong>現在開始！</strong></p><p id="3e921566-a720-8044-b435-efabb75afaad" class="" dir="auto">搭配：</p><ul id="3e921566-a720-808d-ad1d-fa38370241cb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">大字</li></ul><ul id="3e921566-a720-80a0-ac0c-e15c5c9b9934" class="bulleted-list" dir="auto"><li style="list-style-type:disc">斜體</li></ul><ul id="3e921566-a720-80d5-b187-dcbd58c592ed" class="bulleted-list" dir="auto"><li style="list-style-type:disc">強烈色塊</li></ul><ul id="3e921566-a720-80da-8808-e2beeae6cdce" class="bulleted-list" dir="auto"><li style="list-style-type:disc">高對比</li></ul><p id="3e921566-a720-8034-8208-daf39a76a474" class="" dir="auto">→ <strong>活動宣傳／競賽／大型企劃視覺</strong></p><p id="3e921566-a720-803e-8b32-fb5e363b4e37" class="" dir="auto"><strong>最後的設計定位</strong></p><p id="3e921566-a720-8050-99cf-f6b1d7226307" class="" dir="auto">可以用一句非常簡單的方式記：</p><p id="3e921566-a720-80bd-957a-d8bb3ad4558f" class="" dir="auto">ラグラン</p><p id="3e921566-a720-80f6-b304-c045d15a6de4" class="" dir="auto">↓</p><p id="3e921566-a720-8008-b1c2-decbcca6a7c7" class="" dir="auto">「大而可愛」</p><p id="3e921566-a720-8091-93d9-d905f4457854" class="" dir="auto">POP・青春・復古・娛樂</p><p id="3e921566-a720-802e-94c4-d769373a04a0" class="" dir="auto">激燃體</p><p id="3e921566-a720-8048-902d-da1c3e8bf920" class="" dir="auto">↓</p><p id="3e921566-a720-8021-a782-d77fb533c7d2" class="" dir="auto">「大而有力」</p><p id="3e921566-a720-80ac-808b-fe64982ab6b6" class="" dir="auto">速度・力量・衝撞・宣傳</p><p id="3e921566-a720-807e-a548-fd0614a37ec8" class="" dir="auto">所以雖然它們第一眼很像，但真正比較時，<strong>不是「哪一個比較粗」的問題，而是「同樣的粗度要拿來表達什麼情緒」</strong>。</p><figure id="3e921566-a720-80d0-9f64-d94a4b47ff34" class="image" data-notion-image="27A8E9C3-FAC5-47C3-BE7E-5422660E11E4.png" dir="ltr"><a href="27A8E9C3-FAC5-47C3-BE7E-5422660E11E4.png"><img style="width:400px" src="27A8E9C3-FAC5-47C3-BE7E-5422660E11E4.png"/></a></figure><figure id="3e921566-a720-8040-856a-e2ec2d99e455" class="image" data-notion-image="D3D67271-AA90-4C00-8776-4766E3E473B5.png" dir="ltr"><a href="D3D67271-AA90-4C00-8776-4766E3E473B5.png"><img style="width:400px" src="D3D67271-AA90-4C00-8776-4766E3E473B5.png"/></a></figure><p id="3e921566-a720-806f-bff4-e8fc5d42783d" class="" dir="auto">
+</p><h1 id="3e921566-a720-8082-ae1b-f63dc63675a8" class="" dir="auto"><mark class="highlight-blue_background" data-notion-highlight="blue_background">心得</mark></h1><p id="3e921566-a720-801c-a66a-f2107210563f" class="" dir="auto">這次的配色我找了最近再次流行起來的y2k千禧復古配色，因為我平常就很喜歡這種風格，但我自己在設計時常常抓不到y2k的精髓，因此挑了這個跟AI討論。我覺得在討論配色時很重要的是要直接能看見顏色本人，但AI常常只給色票，也因為我用的是免費版所以生成圖片用量有限，因此在討論配色上我覺得沒有很方便。</p><p id="3e921566-a720-806d-ac98-f22e7a3a4373" class="" dir="auto">這次的字體我找了一個我在canva上非常喜歡用的日文字體，這次透過和AI討論更了解了這個字體的風格與使用情境，還有字體設計師的理念。它幫我分析完風格和視覺效果之後，我才發現為什麼我之前這麼喜歡用，因為之前都是全靠感覺在選字體，但討論完之後完全理解使用情境了。但我覺得AI在幫我找類似字體的時候，找了幾個完全不一樣的字體，我覺得沒有很貼切我的需求，這部分可能要再多跟它討論。此外因為我不會日文所以我覺得AI能幫我找到、翻譯設計這個字體的設計師團隊的理念還有想法，真的非常方便快速。最後我在網路上找到一個和我選的字體很類似的繁體中文字體，AI也有統整出兩者不管設計理念還是視覺效果上的相異點，讓我更了解兩個字體本身。</p><p id="3e921566-a720-8033-929a-d55fb1595224" class="" dir="auto">
+</p><p id="3e921566-a720-804b-942e-d8c938c7453d" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
