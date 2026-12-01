@@ -1,0 +1,815 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>其他手搖飲在「介紹一杯飲料」，發發在「創造一個喝飲料的世界」_113507009林采璇</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="3df21566-a720-801a-baf6-f95b410205d1" class="page sans"><header><h1 class="page-title" dir="auto">其他手搖飲在「介紹一杯飲料」，發發在「創造一個喝飲料的世界」_113507009林采璇</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h2 id="3df21566-a720-80c0-935f-f6b0513d54de" class="" dir="auto"><mark class="highlight-yellow" data-notion-highlight="yellow">案例介紹_發發牧場</mark></h2><figure id="3df21566-a720-80da-b2e6-e4125f3f7902" class="image" data-notion-image="AA942AD4-C9A3-4AE2-B115-B573C20EA335.webp" dir="ltr"><a href="AA942AD4-C9A3-4AE2-B115-B573C20EA335.webp"><img style="width:400px" src="AA942AD4-C9A3-4AE2-B115-B573C20EA335.webp"/></a></figure><p id="3df21566-a720-80cc-90a3-e4e2d1f69edd" class="" dir="auto">發發牧場是台灣近年很有特色的一家手搖飲品牌，它跟一般主打茶飲、奶茶的手搖店不太一樣，<strong>「優格飲」是它最鮮明的招牌</strong>，整體風格比較偏濃郁、奶香、酸甜水果系。</p><p id="3e021566-a720-8077-ac9f-cdac0abf8299" class="" dir="auto">發發的品牌核心不只是「發發」兩個字，而是那隻 <strong>奇異鳥角色「發發」</strong>。品牌設計方也有明確提到，他們是以「代表大自然的奇異鳥」、「千里迢迢把遠方牧場的精華帶到眼前」作為品牌核心，再延伸出柔和奶茶色、圓潤空間整套視覺元素，並且把奇異鳥發發描述成品牌吉祥物，用它建立品牌形象並建整體辨識。</p><p id="3e021566-a720-80ad-84f6-d367423d0df0" class="" dir="auto">發發不只著重飲品本身，也透過角色、廣告、周邊商品及跨界聯名，將品牌延伸至消費者的日常生活。它販售的不只是「飲料」，而是一種生活風格。</p><h2 id="3e021566-a720-8037-a381-ccdd5b5cfe39" class="" dir="auto"><mark class="highlight-yellow" data-notion-highlight="yellow">發發必喝飲品前三名</mark></h2><p id="3e021566-a720-80e3-a9ba-c4d5f53d3ce7" class="" dir="auto">第一名🥇莓果派對優格<br/>以莓果風味搭配優格的酸甜口感。<br/>適合喜歡水果風味與優格酸甜感的消費者。</p><p id="3e021566-a720-8091-a780-c424b215205b" class="" dir="auto">第二名🥈梅子芭樂優格<br/>結合芭樂的香甜與梅子的酸鹹風味。<br/>口味層次較豐富，適合喜歡水果飲品的人。</p><p id="3e021566-a720-80bf-90e0-c156f691451c" class="" dir="auto">第三名🥉焦糖海鹽優格<br/>結合焦糖甜味、海鹽風味與優格的酸感。<br/>甜味與鹹味形成對比，風味較有特色。</p><h2 id="3e021566-a720-8032-b612-c915ea969bf3" class="" dir="auto"><mark class="highlight-yellow" data-notion-highlight="yellow">與AI對話重點整理</mark></h2><h3 id="3e121566-a720-803b-a17f-d46a3df3aaa9" class="" dir="auto">重點一</h3><p id="3e021566-a720-800d-8089-c524e79fd66f" class="" dir="auto">我：為什麼發發要創造一個吉祥物</p><p id="3e021566-a720-801b-bcfa-c2f858de2d05" class="" dir="auto">AI：<mark class="highlight-yellow_background" data-notion-highlight="yellow_background"><strong>1. 讓「發發牧場」變得有角色、有故事</strong></mark></p><p id="3e121566-a720-8096-95c2-c58208012c0b" class="" dir="auto">如果沒有吉祥物，「發發牧場」可能只是：</p><p id="3e121566-a720-8059-90ce-fcba04c5989d" class="" dir="auto">一家賣優格飲的飲料店</p><p id="3e121566-a720-80de-97c1-e1619365ddc4" class="" dir="auto">但有了奇異鳥之後，就可以變成：</p><p id="3e121566-a720-8025-ba47-c81995c87b39" class="" dir="auto"><strong>「發發」是一隻住在遠方牧場、喜歡尋找好食材的奇異鳥。</strong></p><p id="3e121566-a720-8062-b073-dc8ed002c0ed" class="" dir="auto">品牌甚至設定發發是「慵懶、害羞、呆萌無害，但又熱愛冒險」的角色，還把牠設定成會為了尋找符合條件的食材而到處探索。</p><p id="3e121566-a720-8019-ad98-e188c51c0d72" class="" dir="auto">所以消費者記住的不只是「飲料」，而是<strong>一個角色＋一個世界觀</strong>。</p><p id="3e121566-a720-806f-81b3-e2143b27f0bd" class="" dir="auto"><mark class="highlight-yellow_background" data-notion-highlight="yellow_background"><strong>2. 解決「牧場」這個概念很抽象的問題</strong></mark></p><p id="3e121566-a720-80e0-8689-da6290d1d962" class="" dir="auto">這點我覺得是發發做得滿漂亮的地方。</p><p id="3e121566-a720-8054-a91a-d28fd4595249" class="" dir="auto">品牌叫：</p><p id="3e121566-a720-8047-9f88-eec4213c46fd" class="" dir="auto"><strong>THE FAR FAR FARM</strong><br/>遙遠的牧場</p><p id="3e121566-a720-80b5-8fae-d389d47ef100" class="" dir="auto">但「遠方牧場」其實是一個很抽象的概念。</p><p id="3e121566-a720-8040-b20b-fa4cc3503acb" class="" dir="auto">那到底要怎麼「畫出一個牧場」？</p><p id="3e121566-a720-8072-a9f8-c64d03004e67" class="" dir="auto">他們沒有直接畫牛、草地、乳牛，而是選了一個<strong>奇異鳥</strong>。</p><p id="3e121566-a720-809e-9e5b-d0ecf9bd51c9" class="" dir="auto">奇異鳥本身具有：</p><ul id="3e121566-a720-801f-b44f-c7f8cb41e5b9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">自然</li></ul><ul id="3e121566-a720-805a-949a-cc3dc5b3cee8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">動物</li></ul><ul id="3e121566-a720-807b-99d7-c559b56ce327" class="bulleted-list" dir="auto"><li style="list-style-type:disc">紐澳</li></ul><ul id="3e121566-a720-8042-a4c5-d1c98864740f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">戶外</li></ul><ul id="3e121566-a720-80fd-86d8-c31d74496458" class="bulleted-list" dir="auto"><li style="list-style-type:disc">冒險</li></ul><p id="3e121566-a720-80eb-88bb-d1d69926feff" class="" dir="auto">等聯想。</p><p id="3e121566-a720-80ae-8d85-e6fd37da0390" class="" dir="auto">而發發的主理人本身就是<strong>自紐澳返台</strong>，所以奇異鳥也能和品牌的背景產生連結。</p><p id="3e121566-a720-8075-a638-e592cdc41fb4" class="" dir="auto">也就是：</p><p id="3e121566-a720-80a8-be25-f59dfd8aa290" class="" dir="auto"><strong>紐澳背景 → 自然 → 奇異鳥 → 遠方牧場 → 發發</strong></p><p id="3e121566-a720-80e5-a95a-cb0a3c7312ba" class="" dir="auto">這樣品牌故事就串起來了。</p><p id="3e121566-a720-803d-b77e-d85932b73158" class="" dir="auto"><mark class="highlight-yellow_background" data-notion-highlight="yellow_background"><strong>3. 讓品牌更容易被「認出來」</strong></mark></p><p id="3e121566-a720-80a0-babe-d64e93c2ed56" class="" dir="auto">這是最直接的品牌識別功能。</p><p id="3e121566-a720-8052-95b3-f6ce5a3ce791" class="" dir="auto">如果只寫：</p><p id="3e121566-a720-80d5-bc5c-f4580387e51d" class="" dir="auto">發發<br/>THE FAR FAR FARM</p><p id="3e121566-a720-8072-9df7-eefea7449060" class="" dir="auto">消費者看到文字，可能要讀完才知道是哪一家。</p><p id="3e121566-a720-807c-91e1-f322c571f53a" class="" dir="auto">但看到那隻<strong>圓圓的、橘黃色的奇異鳥</strong>，就可以快速聯想到發發。</p><p id="3e121566-a720-808b-85a5-f4199104bf9f" class="" dir="auto">所以奇異鳥其實已經不只是 Logo 的一部分，而是逐漸變成<strong>品牌識別資產</strong>。</p><p id="3e121566-a720-804a-8380-ec3640c82252" class="" dir="auto">這也符合設計公司所說的目的——以奇異鳥為核心發展一系列視覺元素，讓品牌具有更高的辨識度。</p><p id="3e121566-a720-8075-a70f-ef71866dd5c4" class="" dir="auto"><mark class="highlight-yellow_background" data-notion-highlight="yellow_background"><strong>4. 最重要的是：可以延伸成「角色 IP」</strong></mark></p><p id="3e121566-a720-8087-ad63-f9aaa8c62de7" class="" dir="auto">這可能是你如果在做<strong>品牌分析／廣告分析</strong>時最值得寫的一點。</p><p id="3e121566-a720-8070-8eb2-fc15e7f53127" class="" dir="auto">有了「發發」這個角色之後，品牌就不必每次都只能出現 Logo。</p><p id="3e121566-a720-80d3-bcf0-ea5fc5478b2c" class="" dir="auto">例如現在官方已經把奇異鳥延伸到：</p><ul id="3e121566-a720-80e7-8be9-f5a8737284fb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">公仔</li></ul><ul id="3e121566-a720-8096-a587-fb5629706a4d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">吊飾</li></ul><ul id="3e121566-a720-8022-99de-fbc74746c3e8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">抱枕</li></ul><ul id="3e121566-a720-80f9-8340-c76daf0b3522" class="bulleted-list" dir="auto"><li style="list-style-type:disc">隨行杯</li></ul><ul id="3e121566-a720-808c-8a48-d7dee68b6f44" class="bulleted-list" dir="auto"><li style="list-style-type:disc">杯套</li></ul><ul id="3e121566-a720-8098-b021-c914219edbcc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保冷袋</li></ul><ul id="3e121566-a720-80cd-9c44-f78dc0325350" class="bulleted-list" dir="auto"><li style="list-style-type:disc">悠遊卡收納包</li></ul><ul id="3e121566-a720-802b-b2b0-c216d205268b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">聯名服飾</li></ul><p id="3e121566-a720-8021-8e88-c8e4bffe2684" class="" dir="auto">等等。</p><p id="3e121566-a720-802d-a3cd-ecfa4d797f9a" class="" dir="auto">甚至現在還有另一個角色<strong>鴨嘴獸</strong>加入品牌世界。</p><p id="3e121566-a720-802d-a065-e0d07d8bfcb8" class="" dir="auto">所以它的發展路徑其實是：</p><p id="3e121566-a720-80b2-97bb-ebe7429b8c7e" class="" dir="auto"><strong>Logo</strong><br/>↓<strong>奇異鳥角色</strong><br/>↓<strong>品牌吉祥物</strong><br/>↓<strong>品牌故事</strong><br/>↓<strong>周邊／聯名</strong><br/>↓<strong>IP 化</strong></p><p id="3e121566-a720-805b-ad12-f9e738c904d7" class="" dir="auto">這就比單純「畫一隻可愛的鳥當 Logo」更有策略性。</p><p id="3e121566-a720-8050-b5d0-c7caffe57bdc" class="" dir="auto"><mark class="highlight-yellow_background" data-notion-highlight="yellow_background"><strong>發發以奇異鳥「發發」作為品牌吉祥物，將抽象的「遠方牧場」概念具象化，同時透過角色故事建立品牌個性與情感連結，並藉由角色的高辨識度延伸至包裝、空間、周邊與聯名，形成完整的品牌識別。</strong></mark></p><h3 id="3e121566-a720-806c-be8b-cfbe4f2ec1e2" class="" dir="auto">重點二</h3><p id="3e121566-a720-804b-9ffe-dd264e7413d9" class="" dir="auto">我：發發的logo設計和我之前問過的日本好logo研究室的關聯</p><p id="3e121566-a720-80ac-aeb9-cb16fc7727b1" class="" dir="auto">AI：前面我們將發發的品牌識別，與《日本好LOGO研究室》及先前討論過的 ZAZAZA Logo 研究放在一起比較。<br/>可以從以下方向理解：</p><ol type="1" id="3e121566-a720-80c9-9e61-fcf91315e96f" class="numbered-list" start="1" dir="auto"><li><strong>Logo 不只是圖像，而是品牌個性的表達</strong><br/>Logo 不一定要直接描繪產品，也可以透過字體、符號、造型與視覺組合，傳達品牌的個性與印象。</li></ol><ol type="1" id="3e121566-a720-8090-a38f-c100f22b1295" class="numbered-list" start="2" dir="auto"><li><strong>品牌識別可以延伸到整體視覺系統</strong><br/>品牌識別不只存在於 Logo 本身，也會出現在包裝、廣告、門市與其他應用情境。</li></ol><ol type="1" id="3e121566-a720-802a-951c-d6a168238a12" class="numbered-list" start="3" dir="auto"><li><strong>發發的特色在於角色與品牌世界的延伸</strong><br/>發發除了文字標誌，也使用奇異鳥與鴨嘴獸等角色，讓品牌識別有機會發展成角色故事與內容。<br/>因此，分析發發時，可以從 Logo 本身延伸到整體品牌識別、角色設定與應用方式。<br/>這裡是以 Logo 設計與品牌識別的角度進行分析，並非對書中個別案例或作者觀點的逐字引用。</li></ol><h2 id="3e021566-a720-80be-b20a-db87b91b3a95" class="" dir="auto"><mark class="highlight-yellow" data-notion-highlight="yellow">與AI對話連結</mark></h2><p id="3e021566-a720-804d-bc24-fc6e7f106b2a" class="" dir="auto"><a href="https://chatgpt.com/share/6ab13cf8-a1cc-83e8-a00d-0d6305339cae">https://chatgpt.com/share/6ab13cf8-a1cc-83e8-a00d-0d6305339cae</a></p><h2 id="3e021566-a720-807c-886c-cb301e08f016" class="" dir="auto"><mark class="highlight-yellow" data-notion-highlight="yellow">生成圖卡</mark></h2><figure id="3e221566-a720-8028-a86e-e6f4dfe7a3bc" class="image" data-notion-image="01F18CC0-CAA6-4EB6-92DD-2AF08FFB7CBB.png" dir="ltr"><a href="01F18CC0-CAA6-4EB6-92DD-2AF08FFB7CBB.png"><img style="width:400px" src="01F18CC0-CAA6-4EB6-92DD-2AF08FFB7CBB.png"/></a></figure><h2 id="3e021566-a720-809b-b253-d463386c6b3f" class="" dir="auto"><mark class="highlight-yellow" data-notion-highlight="yellow">實際現場照片</mark></h2><figure id="3e221566-a720-804a-bd2c-e76132002fdc" class="image" data-notion-image="0CB1B3E0-C7CA-4664-9A54-89525D3481C6.jpeg" dir="ltr"><a href="0CB1B3E0-C7CA-4664-9A54-89525D3481C6.jpeg"><img style="width:400px" src="0CB1B3E0-C7CA-4664-9A54-89525D3481C6.jpeg"/></a></figure><figure id="3e221566-a720-80b9-bdeb-d59de25124bb" class="image" data-notion-image="D7B139D0-632B-4D49-9B36-6FAF05B9FD2C.jpeg" dir="ltr"><a href="D7B139D0-632B-4D49-9B36-6FAF05B9FD2C.jpeg"><img style="width:400px" src="D7B139D0-632B-4D49-9B36-6FAF05B9FD2C.jpeg"/></a></figure><figure id="3e221566-a720-8042-bc40-ffa06fa3f2db" class="image" data-notion-image="B37321BF-B12C-42A8-AA32-DC97F2AD637E.jpeg" dir="ltr"><a href="B37321BF-B12C-42A8-AA32-DC97F2AD637E.jpeg"><img style="width:400px" src="B37321BF-B12C-42A8-AA32-DC97F2AD637E.jpeg"/></a></figure><p id="3e221566-a720-80dc-8426-ebe25e435d95" class="" dir="auto">
+</p><h2 id="3e221566-a720-80d0-aebe-c89359a84d44" class="" dir="auto"><mark class="highlight-yellow" data-notion-highlight="yellow">心得</mark></h2><p id="3e221566-a720-8071-a9a6-c4a03a7eed05" class="" dir="auto">我覺得這次與AI討論手搖飲店比起上次更有共鳴和接近日常生活！因為手搖飲幾乎可以說是台灣人的日常了和記憶了，平常買飲料的時候其實比起品牌我更注重飲料好不好喝，像這次我要研究發發的logo的時候，我有跟家人分享，他們一致都說：「是那個奇異鳥嗎？優格很有名的那個嗎？」，後來我也有跟AI討論到發發的吉祥物奇異鳥，才了解到這隻可愛的奇異鳥背後的意涵以及可以為品牌帶來什麼，原來會選用奇異鳥是因為發發主打的理念是「千里迢迢把遠方牧場的精華帶到眼前」，因此為了將牧場的概念具體化，再加上主理人是紐澳返台。至於能帶給品牌的好處也不少，增加品牌記憶點、區分與其他飲料店的差異等。和AI討論的時候，這次發現的優點是，之前和它討論的日本好logo研究室，它會保留對話重點和記憶，所以假設這次想跟上一次討論過的東西連結的話，非常快速方便。再來是A5活頁本封面的圖像生成，其實我之前一直很排斥AI的圖，覺得很AI感不好看，但這次出來的圖片比我想像中好很多！我自己是覺得之前生成圖片的時候是一個聊天室披頭直接跟他說幫我生成一張什麼什麼圖片，但這次前面有經過跟它的對話與討論，我覺得它好像有更了解我想要的圖片風格等等，所以下次生成圖片的時候可以先試著跟它討論後再下圖片指令。</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
