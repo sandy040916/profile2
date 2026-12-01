@@ -1,0 +1,819 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>canva設計演練_113507009林采璇</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="40c21566-a720-806a-8735-ea891626f747" class="page sans"><header><h1 class="page-title" dir="auto"><strong>canva設計演練_</strong>113507009林采璇</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h2 id="40c21566-a720-805e-85ec-d55273140de9" class="" dir="auto"><strong>設計1 </strong></h2><figure id="40c21566-a720-809c-b330-e4c65becfa38" class="image" data-notion-image="Pink_and_Green_Handdrawn_Playful_Typography_Birthday_Poster.png" dir="ltr"><a href="Pink_and_Green_Handdrawn_Playful_Typography_Birthday_Poster.png"><img style="width:144px" src="Pink_and_Green_Handdrawn_Playful_Typography_Birthday_Poster.png"/></a></figure><h2 id="40c21566-a720-8010-8846-e89aa869a2fa" class="" dir="auto"><strong>設計2</strong></h2><figure id="40c21566-a720-806e-bba6-e054d8d6b3fd" class="image" data-notion-image="Winter_Special_s.png" dir="ltr"><a href="Winter_Special_s.png"><img style="width:144px" src="Winter_Special_s.png"/></a></figure><h2 id="40c21566-a720-80b1-9b8c-f240b5a37a45" class="" dir="auto"><strong>canva連結</strong>（前面是自行設計作品、後面是範本）</h2><ol type="1" id="40c21566-a720-8019-b7c6-e5e858c54577" class="numbered-list" start="1" dir="auto"><li><a href="https://canva.link/s4jlk56mifphsg8">https://canva.link/s4jlk56mifphsg8</a></li></ol><ol type="1" id="40c21566-a720-809f-8c33-e00724d09e11" class="numbered-list" start="2" dir="auto"><li><a href="https://canva.link/3nipy3njoets03o">https://canva.link/3nipy3njoets03o</a></li></ol><p id="40c21566-a720-80a4-ad83-c3f35cdedf2c" class="" dir="auto">
+</p><h2 id="40c21566-a720-80ac-8b6a-ca98ad96749e" class="" dir="auto"><strong>AI對話整理</strong></h2><p id="40c21566-a720-80d9-9e67-f061e791c97f" class="" dir="auto"><em><strong>PROJECT 01｜SUNDAY SLOW MARKET</strong></em></p><p id="40c21566-a720-8033-813b-c7c9963e66b1" class="" dir="auto"><strong>專案總結（Project Summary）</strong></p><p id="40c21566-a720-80dd-af07-db5958bc208d" class="" dir="auto"><strong>設計主題：</strong> 週末慢活市集海報</p><p id="40c21566-a720-8076-8e83-e56758303af3" class="" dir="auto"><strong>活動設定：</strong></p><ul id="40c21566-a720-80db-b447-e21a18f5eb56" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Event：SUNDAY SLOW MARKET</li></ul><ul id="40c21566-a720-8015-841f-c5c3f61fd705" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Date：12.12 SAT. – 12.13 SUN.</li></ul><ul id="40c21566-a720-80e4-880c-e1e575bf92fe" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Time：12 PM – 8 PM</li></ul><ul id="40c21566-a720-8024-93fc-efa8e401a429" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Location：大安森林公園</li></ul><ul id="40c21566-a720-80f4-b083-e13b8c2b090c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Products：Fresh Produce / Artisan Bread / Handmade Goods / Flowers &amp; Plants</li></ul><ul id="40c21566-a720-80e1-92ed-dddfac03f199" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Admission：Free Admission</li></ul><p id="40c21566-a720-8097-831c-f693d8e64b75" class="" dir="auto"><strong>設計概念：</strong></p><p id="40c21566-a720-805a-8f46-cf7f97020463" class="" dir="auto">以週末市集為主題，營造輕鬆、活潑且具有生活感的視覺氛圍。透過大膽的粉紅色標題、深綠色背景及手繪插畫，呈現具有個性的市集形象。</p><p id="40c21566-a720-80ac-9bc2-dc137466455a" class="" dir="auto"><strong>視覺設計特色：</strong></p><ul id="40c21566-a720-801e-9005-f9633fc3c3a3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用粉紅色與深綠色形成強烈對比。</li></ul><ul id="40c21566-a720-8088-8841-edefac636b0a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以大型、不規則粗體字作為主要視覺。</li></ul><ul id="40c21566-a720-8082-a7b6-fcef1d8dd975" class="bulleted-list" dir="auto"><li style="list-style-type:disc">加入花朵、星星及波浪線等手繪裝飾。</li></ul><ul id="40c21566-a720-80c0-949c-f49809eb1abd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">日期、時間、地點及商品資訊採取不同字體層級。</li></ul><ul id="40c21566-a720-80cc-ac21-d266567de81b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用手寫風格字體，增加親切感與隨性感。</li></ul><p id="40c21566-a720-800a-b58c-c5e0290bbd7e" class="" dir="auto"><strong>改善空間（Areas for Improvement）</strong></p><ol type="1" id="40c21566-a720-8028-af55-e36e5e7ac771" class="numbered-list" start="1" dir="auto"><li><strong>Typography 字體排版</strong><ul id="40c21566-a720-807d-b1bd-d29246d276e2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">注意字母之間的間距，避免過度擁擠。</li></ul><ul id="40c21566-a720-8035-89b7-e71ea8648c98" class="bulleted-list" dir="auto"><li style="list-style-type:disc">日期與時間的英文格式應符合英文排版習慣。</li></ul><ul id="40c21566-a720-80a3-94fa-d5b94117712e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不同字體之間需要維持清楚的視覺層級。</li></ul></li></ol><ol type="1" id="40c21566-a720-8049-af43-d08f9bab8b60" class="numbered-list" start="2" dir="auto"><li><strong>Information Hierarchy 資訊層級</strong><ul id="40c21566-a720-8093-82ab-f2d11be17353" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓日期、時間與地點更容易被快速辨識。</li></ul><ul id="40c21566-a720-80e9-8358-c0721e5a2f77" class="bulleted-list" dir="auto"><li style="list-style-type:disc">注意各項活動資訊的排列與間距。</li></ul></li></ol><ol type="1" id="40c21566-a720-80ff-ad7d-dd8efc83a1d0" class="numbered-list" start="3" dir="auto"><li><strong>Composition 構圖</strong><ul id="40c21566-a720-8095-a8a5-f3de52d00754" class="bulleted-list" dir="auto"><li style="list-style-type:disc">留意畫面上下區域的視覺平衡。</li></ul><ul id="40c21566-a720-802a-8479-fce21b3efc75" class="bulleted-list" dir="auto"><li style="list-style-type:disc">裝飾元素應輔助主視覺，而不是分散注意力。</li></ul></li></ol><ol type="1" id="40c21566-a720-801f-b6ba-f4865a1ff1d2" class="numbered-list" start="4" dir="auto"><li><strong>Visual Consistency 視覺一致性</strong><ul id="40c21566-a720-8078-b676-fed12aa5c49b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保持手繪元素、字體及色彩風格的一致。</li></ul><ul id="40c21566-a720-80b1-aed8-dde3435cab10" class="bulleted-list" dir="auto"><li style="list-style-type:disc">避免為了填補留白而加入過多裝飾。</li></ul></li></ol><p id="40c21566-a720-8086-a7c1-f906412eb739" class="" dir="auto"><em><strong>PROJECT 02｜MORROW CAFÉ — WINTER SPECIALS</strong></em></p><p id="40c21566-a720-806b-92fe-d86773930e24" class="" dir="auto"><strong>專案總結（Project Summary）</strong></p><p id="40c21566-a720-8084-8bd0-d8d10d9d7e5a" class="" dir="auto"><strong>設計主題：</strong> 咖啡廳冬季限定飲品菜單</p><p id="40c21566-a720-80e0-a704-eeefa51f5e56" class="" dir="auto"><strong>品牌設定：</strong></p><ul id="40c21566-a720-80af-930b-f53589a8a0fe" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Brand Name：MORROW CAFÉ</li></ul><ul id="40c21566-a720-806d-bbdb-e56909b842d3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Slogan：A LITTLE PLACE FOR YOUR EVERYDAY.</li></ul><ul id="40c21566-a720-8005-bfc5-db4aad927148" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Target Audience：18–35 歲喜歡咖啡、閱讀及生活風格的年輕族群。</li></ul><ul id="40c21566-a720-8051-9910-e87528b0c7ae" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Brand Concept：提供顧客一個放慢腳步、享受日常的小空間。</li></ul><p id="40c21566-a720-80d6-87c0-e299c5fd92cf" class="" dir="auto"><strong>商品設定：</strong></p><ol type="1" id="40c21566-a720-8057-95ab-dcd6665d7c6a" class="numbered-list" start="1" dir="auto"><li>MAPLE CINNAMON LATTE — NT$150</li></ol><ol type="1" id="40c21566-a720-8087-b404-fbe094831f16" class="numbered-list" start="2" dir="auto"><li>BLACK SESAME CREAM LATTE — NT$160</li></ol><ol type="1" id="40c21566-a720-800c-907d-e19b4e7aeac6" class="numbered-list" start="3" dir="auto"><li>WINTER BERRY TEA — NT$140</li></ol><p id="40c21566-a720-809e-a4d4-e38587b03f38" class="" dir="auto"><strong>設計概念：</strong></p><p id="40c21566-a720-8093-8151-c1d2361785af" class="" dir="auto">以冬季限定飲品為主題，透過酒紅色背景、奶油白文字及飲品去背照片，營造溫暖、復古且具有質感的咖啡廳氛圍。</p><p id="40c21566-a720-8093-bd26-cc0c2de11292" class="" dir="auto"><strong>視覺設計特色：</strong></p><ul id="40c21566-a720-800c-974f-f0ffb29f5391" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用酒紅色與奶油白作為主要配色。</li></ul><ul id="40c21566-a720-808e-a4b1-cb389ead01a1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">設計咖啡壺造型 Logo，建立品牌辨識度。</li></ul><ul id="40c21566-a720-8005-90b7-d83695d095ff" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用手寫風格字體呈現 WINTER SPECIALS。</li></ul><ul id="40c21566-a720-801e-986c-dc766fe739fc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">商品圖片採用左右交錯的排列方式。</li></ul><ul id="40c21566-a720-809f-ad10-da9bab043630" class="bulleted-list" dir="auto"><li style="list-style-type:disc">搭配商品名稱、英文介紹、價格及 HOT / ICED 標示。</li></ul><ul id="40c21566-a720-80ff-af43-cc9beac4aae1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">底部加入營業時間、品牌標語及 Instagram 帳號。</li></ul><p id="40c21566-a720-80a4-8d2a-cad05d153617" class="" dir="auto"><strong>改善空間（Areas for Improvement）</strong></p><ol type="1" id="40c21566-a720-808e-bfe8-d33f367e3a1e" class="numbered-list" start="1" dir="auto"><li><strong>Typography 字體排版</strong><ul id="40c21566-a720-80d0-9a0f-c6de7b955b1e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">注意手寫字體的粗細及印刷後的可讀性。</li></ul><ul id="40c21566-a720-80cb-8231-fdf5ee95f8af" class="bulleted-list" dir="auto"><li style="list-style-type:disc">商品名稱、英文介紹及價格需要有更明確的字體層級。</li></ul><ul id="40c21566-a720-8034-979e-d8a0b0ab6e2f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">統一英文標點、大小寫及字距。</li></ul></li></ol><ol type="1" id="40c21566-a720-8035-b66d-d5645c8d399a" class="numbered-list" start="2" dir="auto"><li><strong>Layout 版面配置</strong><ul id="40c21566-a720-8084-ac0e-d9b57408a4f5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">商品價格的位置應建立一致的對齊規則。</li></ul><ul id="40c21566-a720-8002-8dc3-f91d361f81aa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保留圖片交錯排列的特色，同時維持資訊整齊。</li></ul><ul id="40c21566-a720-8014-835a-c22755e3bb9f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">注意 Logo 與主標題之間的距離。</li></ul></li></ol><ol type="1" id="40c21566-a720-80e9-96d2-cee733ecee02" class="numbered-list" start="3" dir="auto"><li><strong>Image Treatment 圖片處理</strong><ul id="40c21566-a720-80b8-8c7b-ebf110f0322b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">三款飲品的視覺面積應盡量接近。</li></ul><ul id="40c21566-a720-800a-9f2b-e5dd2bf65d92" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不只考慮圖片尺寸，也要考慮商品本身的形狀與視覺重量。</li></ul><ul id="40c21566-a720-80f0-8efd-cd183bfacc3b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">注意去背圖片與背景的融合程度。</li></ul></li></ol><ol type="1" id="40c21566-a720-8056-92b3-d5993113bcca" class="numbered-list" start="4" dir="auto"><li><strong>Information Design 資訊設計</strong><ul id="40c21566-a720-80c1-b2ec-d48c822a89a5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">HOT / ICED 標示應統一使用英文。</li></ul><ul id="40c21566-a720-807c-bfe9-caec6b8cf7f2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">底部營業資訊可以適度放大。</li></ul><ul id="40c21566-a720-804a-88aa-effdb65cad3c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">確保顧客能快速找到商品價格及重要資訊。</li></ul></li></ol><ol type="1" id="40c21566-a720-802a-ac85-d13e100b3406" class="numbered-list" start="5" dir="auto"><li><strong>Brand Consistency 品牌一致性</strong><ul id="40c21566-a720-803d-bc05-f5e60ac975e3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Logo、色彩、字體與裝飾元素應維持統一。</li></ul><ul id="40c21566-a720-80bf-a9d7-d8bc29451479" class="bulleted-list" dir="auto"><li style="list-style-type:disc">延伸至其他媒介時，也要保留原本的品牌特色。</li></ul></li></ol><p id="40c21566-a720-8037-8a31-eb4aac548923" class="" dir="auto"><em><strong>Overall Learning Reflection｜整體學習心得</strong></em></p><table id="40c21566-a720-80cb-a2b9-df56d3f58214" class="simple-table" dir="ltr"><tbody><tr id="40c21566-a720-805b-ad77-ff66ecfd1877" dir="ltr"><td id="P|dQ" class=""><strong>專案</strong></td><td id="_Eq[" class=""><strong>主要訓練能力</strong></td></tr><tr id="40c21566-a720-807d-ad86-e2877a3f7170" dir="ltr"><td id="P|dQ" class="">SUNDAY SLOW MARKET</td><td id="_Eq[" class="">色彩搭配、字體設計、主視覺構圖、資訊編排</td></tr><tr id="40c21566-a720-806a-a47d-d8ab79475081" dir="ltr"><td id="P|dQ" class="">MORROW CAFÉ</td><td id="_Eq[" class="">品牌識別、商品排版、圖片整合、商業資訊設計</td></tr></tbody></table><p id="40c21566-a720-806f-93aa-eb8dd749a633" class="" dir="auto"><strong>下一階段希望加強的能力</strong></p><ul id="40c21566-a720-80c3-803f-cbe85b0f9c26" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Typography：提升字體搭配與字距調整能力。</li></ul><ul id="40c21566-a720-8090-8fcb-f11b38e7c1f5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Layout：建立更成熟的版面配置與視覺層級。</li></ul><ul id="40c21566-a720-80db-8e1a-dd407fa957f9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Visual Hierarchy：讓重要資訊更容易被辨識。</li></ul><ul id="40c21566-a720-80af-b298-d453fd7b876b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Image Treatment：加強圖片去背、裁切與背景融合。</li></ul><ul id="40c21566-a720-80d1-a89c-f4104897cef6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Branding：思考如何讓不同設計媒介維持品牌一致性。</li></ul><p id="40c21566-a720-805c-8708-f600b91ac9c6" class="" dir="auto"><strong>學習目標：從單張海報設計，逐漸培養完整的商業視覺設計能力。</strong></p><p id="40c21566-a720-80b3-b6a6-e3f45179f46c" class="" dir="auto">
+</p><h2 id="40c21566-a720-800a-b93c-df278d79bb35" class="" dir="auto"><strong>與AI共學心得</strong></h2><p id="40c21566-a720-80f8-a5ec-e780c3f2b85c" class="" dir="auto">這次實際設計完一張海報之後，與AI討論的過程我覺得很特別也很新鮮，因為過去我設計一張海報的時候，過程中一定會有遇到困難和問題的時候，例如：這個東西擺在這裡整個視覺中心好像有點奇怪，但試了試之後還是不知道可以放在哪裡，這種情況非常多，然而這次因為有AI的輔助與提供建議，讓我在設計過程中減輕許多困擾，因為當我遇到上述問題時，可以問問看AI的想法，他覺得這個元素可以擺在哪裡最適合，因此我覺得這次與AI共學收穫不少。還有一點是，這次我選擇的設計主題比起視覺效果，資訊是否讓觀者清楚的看見與接受這點更重要，例如：第一張海報我是想設計一個市集的海報，雖然主視覺帶給人的感受也很重要，但它欲傳達的資訊更重要，因為我對資訊傳達這塊比較不熟悉，因此AI提供了我許多有關「資訊階級」的相關說明，也告訴我一張市集海報不可缺少的資訊，不可以因為覺得這個放進去影響排版就不放；再來，第二張我是設計一個咖啡廳的菜單，而菜單的排版也沒有我想像中容易，因為要讓消費者一眼快速的看到商品與其價格，進而吸引他們消費，我覺得這也是需要多練習的一點，AI也有跟我說我一開始的菜單，三個商品名稱與價錢的排版有一點小不同，容易看不清楚因此建議我修改，它也有告訴我有一些資訊其實沒那麼重要字可以小一點等等。還有我覺得現在AI很厲害的一點是，我丟給它我做的海報之後，它都會先稱讚我哪裡做的不錯，排版配色等等，再給我可以修改的部分，也增加了我不少的自信心。總結來說，在設計的過程中與AI共學，能增加我的設計效率、幫我解決困難、提供我另一個思考角度，因此我覺得很棒。</p><p id="40c21566-a720-8020-8cd7-e564e2460dbe" class="" dir="auto">
+</p><h2 id="40c21566-a720-80b5-bbff-e6ebb76558e7" class="" dir="auto"><strong>AI對話連結</strong></h2><p id="40c21566-a720-8098-ad06-f1be11c58ea9" class="" dir="auto"><a href="https://chatgpt.com/share/6ae889b0-9cfc-83ee-8295-dd81eb2c203f?ogimg=plain">https://chatgpt.com/share/6ae889b0-9cfc-83ee-8295-dd81eb2c203f?ogimg=plain</a></p><p id="40c21566-a720-807b-a497-c7db55fb2339" class="" dir="auto">
+</p><p id="40c21566-a720-80a2-9279-f7606b9fffa3" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
