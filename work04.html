@@ -1,0 +1,816 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>2026 桃園設計展觀展心得：A7「好市有戲」</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="3fa21566-a720-802d-91a1-dac3fd4080da" class="page sans"><header><h1 class="page-title" dir="auto"><strong>2026 桃園設計展觀展心得：A7「好市有戲」</strong></h1><p class="page-description" dir="auto"></p></header><div class="page-body"><figure id="3fe21566-a720-80be-8cef-ee2f5fd10f3f" class="image" data-notion-image="F2D5CAF2-29F9-40A3-BD1D-0F5EC09D727E.jpeg" dir="ltr"><a href="F2D5CAF2-29F9-40A3-BD1D-0F5EC09D727E.jpeg"><img style="width:708px" src="F2D5CAF2-29F9-40A3-BD1D-0F5EC09D727E.jpeg"/></a></figure><h1 id="3fa21566-a720-80db-90e0-e4925a4ec934" class="" dir="auto"><strong>一、展覽介紹</strong></h1><p id="3fa21566-a720-8074-acf3-e9416aea90b0" class="" dir="auto">「好市有戲」是 2026 台灣設計展「桃園流」中的展區之一，以傳統市場與商圈為主題，透過設計的角度，重新探索市場在城市生活中的角色與價值。</p><p id="3fa21566-a720-8032-ad85-d667666cbc96" class="" dir="auto">展覽將市場視為一座每天都在上演不同故事的城市舞台。從早晨攤商準備營業、白天人們採買，到傍晚市場逐漸熱鬧起來，每個時刻都呈現出不同的人物、互動與生活樣貌。</p><p id="3fa21566-a720-803e-bd67-d1301f5ed03b" class="" dir="auto">展覽不只關注市場的外觀，也希望透過攤商、消費者與設計師等不同角色的觀點，呈現設計如何改善市場環境、提升商圈活力，以及連結人與地方。</p><h1 id="3fa21566-a720-80ca-ac5a-faa6927ac01c" class="" dir="auto"><strong>二、策展團隊與創作者</strong></h1><p id="3fa21566-a720-8005-9540-dbb4af3dad51" class="" dir="auto"><strong>1. 策展單位：平凡製作 studio ordinary</strong></p><p id="3fa21566-a720-8021-a024-e891fe0e49a5" class="" dir="auto">「好市有戲」的策展單位為平凡製作 studio ordinary。團隊擅長運用編輯與策展的方式，從看似平凡的日常生活中發掘值得被看見的故事，並將內容轉化為具有情感與體驗性的展覽。</p><p id="3fa21566-a720-8070-897d-dd7cac606c9b" class="" dir="auto">這次展覽以市場作為切入點，將大家熟悉的日常生活轉化為設計展覽的主題，讓觀眾重新認識傳統市場與商圈的價值。</p><p id="3fa21566-a720-8087-8e74-f067618b3612" class="" dir="auto"><strong>2. 策展人：黃銘彰</strong></p><p id="3fa21566-a720-8026-bb07-de7f86065fd5" class="" dir="auto">黃銘彰為平凡製作 studio ordinary 的創辦人與創意總監，具有文化展覽策劃與藝術媒體相關經驗。</p><p id="3fa21566-a720-80f7-8b29-f7475ff63cf4" class="" dir="auto">他的策展工作關注地方議題，並透過內容整理與敘事規劃，將不同的觀點整合成具有連貫性的展覽體驗。</p><p id="3fa21566-a720-80b8-badd-e4b778f817c7" class="" dir="auto"><strong>3. 空間設計：草原市務所 UMEADOW</strong></p><p id="3fa21566-a720-8092-bd70-f9d1ffdcbcbd" class="" dir="auto">草原市務所 UMEADOW 負責展覽空間設計。團隊結合建築專業與策展思考，透過空間配置與體驗設計，讓觀眾能以更直覺的方式理解展覽所要傳達的議題。</p><p id="3fa21566-a720-80da-b799-cf4954795b95" class="" dir="auto"><strong>4. 主視覺設計</strong></p><p id="3fa21566-a720-804a-be7f-c719fac9c5f9" class="" dir="auto">「好市有戲」的主視覺與展場視覺設計由童園婷負責。</p><p id="3fa21566-a720-8049-a5ca-ee8dbc7e3afb" class="" dir="auto">目前查到的官方資料並未完整公開設計師對主視覺的創作自述，因此，關於主視覺色彩與視覺語言的分析，應視為根據展覽主題與觀展感受所做的設計解讀，而非設計師已公開確認的原始創作理念。</p><h1 id="3fa21566-a720-806c-b108-d2c061661eec" class="" dir="auto"><strong>三、展覽的創作動機與核心理念</strong></h1><p id="3fa21566-a720-80d3-8b95-dfc9fca72f83" class="" dir="auto">根據官方展覽介紹，可以從以下三個方向理解「好市有戲」的策展理念。</p><p id="3fa21566-a720-809a-9723-f13867a7a38b" class="" dir="auto"><strong>1. 重新發現日常生活的價值</strong></p><p id="3fa21566-a720-80b8-b93a-f7c5de2f8cbf" class="" dir="auto">傳統市場不只是購買食物與生活用品的地方，也是人們交流、建立關係與累積地方記憶的空間。</p><p id="3fa21566-a720-8033-9925-d8b17e988be1" class="" dir="auto">策展團隊透過熟悉的市場場景，引導觀眾重新注意日常生活中容易被忽略的細節，發現平凡事物背後所蘊含的文化與情感。</p><p id="3fa21566-a720-80eb-9377-eeb5db15e32d" class="" dir="auto"><strong>2. 讓設計不只是美化，而是解決問題的方法</strong></p><p id="3fa21566-a720-8081-a03e-eeae388b03b0" class="" dir="auto">設計不只是讓空間變得漂亮，也能回應攤商的工作需求、消費者的使用習慣、空間動線與商圈發展等實際問題。</p><p id="3fa21566-a720-801b-912d-de0f1dceaa6e" class="" dir="auto">透過市場與商圈的改造案例，展覽讓觀眾了解設計如何參與地方發展，並為日常生活帶來改變。</p><p id="3fa21566-a720-807c-aef0-c696ecdc7e30" class="" dir="auto"><strong>3. 呈現不同角色的觀點</strong></p><p id="3fa21566-a720-800a-89df-f8c1f3ad0df2" class="" dir="auto">市場的發展涉及許多不同角色，包括攤商、消費者、居民與設計師。</p><p id="3fa21566-a720-8016-9e3e-d870fd82e877" class="" dir="auto">展覽透過不同角色的聲音與經驗，讓觀眾了解市場改造不只是外觀的改變，也涉及使用需求、生活習慣與實際執行上的挑戰。</p><p id="3fa21566-a720-8065-be11-ca72e8ff9881" class="" dir="auto">以上是根據官方策展方向整理出的理念分析，並非策展人或設計師逐字公開的創作動機。</p><h1 id="3fa21566-a720-80e9-a27e-f56bac672453" class="" dir="auto"><strong>四、展場設計與互動體驗</strong></h1><p id="3fa21566-a720-801e-aea0-fd28a6066182" class="" dir="auto"><strong>1. 以市場菜籃營造空間氛圍</strong></p><p id="3fa21566-a720-8093-9fdf-ec3d76d9457e" class="" dir="auto">展場運用了常見的市場菜籃作為空間與展示元素，讓觀眾一進入展區，就能聯想到傳統市場的日常景象。</p><p id="3fa21566-a720-8048-8a30-cb015f5acb6a" class="" dir="auto">我認為這樣的設計很有巧思。菜籃原本只是生活中常見的物品，卻被轉化為空間隔間與展示桌等設計元素。透過這種方式，展場營造出類似真實市場的氛圍，讓觀眾彷彿走進市場之中。</p><p id="3fa21566-a720-809b-8102-cbc8a904f3e0" class="" dir="auto">這種做法也讓我感受到，設計不一定需要使用昂貴或特殊的材料，有時候只要重新思考日常物件的用途，就能創造出具有特色的空間體驗。</p><p id="3fa21566-a720-8047-81d2-c9dbf2ae9d1a" class="" dir="auto"><strong>2. 聲音裝置：聆聽市場中的真實故事</strong></p><p id="3fa21566-a720-803a-97a6-f56b695cef56" class="" dir="auto">展場設置了耳機聆聽裝置，讓觀眾聽見不同人物對市場的回憶、想法與經驗。</p><p id="3fa21566-a720-8062-a52a-c564f7ef52c3" class="" dir="auto">我認為這種互動方式讓展覽不再只是單向地呈現文字與圖片，而是讓觀眾透過聲音接觸不同角色的觀點。相較於單純閱讀資料，聆聽真實的敘述更容易讓人感受到市場與人之間的情感連結。</p><p id="3fa21566-a720-8075-a3be-e8f35f4970f0" class="" dir="auto"><strong>3. 設計師的工作與實際挑戰</strong></p><p id="3fa21566-a720-80cc-86e3-cc5e42bd7450" class="" dir="auto">展場中有一張放置許多直立式牌卡的桌子，觀眾可以抽取牌卡，閱讀設計師在市場改造過程中遇到的實際問題。</p><p id="3fa21566-a720-8054-9665-d671f7bff484" class="" dir="auto">這個設計讓我印象深刻，因為它不只是展示改造後的成果，也讓觀眾了解設計師在執行過程中必須面對的困難。</p><p id="3fa21566-a720-80bc-8837-d159aed49d51" class="" dir="auto">平常我們看到一個完成的設計，可能只會注意它的外觀與美感，但透過這些牌卡，我們能進一步理解設計背後的思考、限制與協調過程，也更能體會設計並不是單純把東西做得漂亮而已。</p><p id="3fa21566-a720-80b2-9c27-fe1c3439c67a" class="" dir="auto"><strong>4. 觀眾票選：哪個是你的心頭好？</strong></p><p id="3fa21566-a720-80cb-bd90-d18deb212bf3" class="" dir="auto">展覽最後設置了觀眾票選區，標語為：</p><p id="3fa21566-a720-802a-b10c-db033930d7ba" class="" dir="auto">哪個是你的心頭好？</p><p id="3fa21566-a720-808a-a4a1-c1f7f9b09a35" class="" dir="auto">What’s Your Favorite?</p><p id="3fa21566-a720-80ec-ab9b-f917acddface" class="" dir="auto">觀眾票選，現在開演！</p><p id="3fa21566-a720-800c-b417-e0163f22c2b4" class="" dir="auto">觀眾可以將彩色球投入透明管中，選出最打動自己的市場或商圈改造案例。</p><p id="3fa21566-a720-8095-83a8-cf4c80466d0a" class="" dir="auto">我喜歡這個設計，因為它讓觀眾不只是展覽的接收者，也能參與其中，表達自己的喜好。此外，透明管讓票選結果能夠直接被看見，觀眾也可以觀察其他人的選擇，增加彼此之間的互動。</p><p id="3fa21566-a720-8003-9aff-f7c123ac4623" class="" dir="auto">不過，我在現場也注意到，有些觀眾似乎還不太理解票選的目的，就直接選擇自己喜歡的選項。這讓我思考，互動設計雖然能降低參與門檻，但不一定代表每位參與者都充分理解活動的意義。</p><p id="3fa21566-a720-80d0-8268-f3bae5e545f2" class="" dir="auto">如果能在票選區加入簡短的案例介紹，或提醒觀眾可以依照設計理念、實際改善效果等面向進行選擇，或許能幫助觀眾更深入地思考，也讓票選結果更能反映他們對設計的理解。</p><h1 id="3fa21566-a720-8003-8f23-cef83ea97d2f" class="" dir="auto"><strong>五、主視覺設計分析</strong></h1><p id="3fa21566-a720-8018-a9df-c7e80804493b" class="" dir="auto"><strong>1. 繽紛的色彩呈現市場的活力</strong></p><p id="3fa21566-a720-808f-930c-e9ac61c6713b" class="" dir="auto">我很喜歡「好市有戲」的主視覺設計，尤其是它繽紛且豐富的用色。</p><p id="3fa21566-a720-805d-ae41-f5e6ea99821b" class="" dir="auto">這些色彩讓我聯想到傳統市場中各式各樣的商品、不同風格的攤位，以及人來人往的熱鬧景象。我認為這樣的視覺風格很好地呼應了市場充滿活力與多元特色的形象。</p><p id="3fa21566-a720-8084-9a64-ccd08e88c7d8" class="" dir="auto">對我而言，主視覺最成功的地方，就是它能透過色彩與整體視覺語言，讓觀眾在還沒進入展場之前，就先感受到展覽的氛圍。</p><p id="3fa21566-a720-8012-b1c0-fb0f9996aeaf" class="" dir="auto"><strong>2. 主視覺是觀眾體驗的起點</strong></p><p id="3fa21566-a720-80f5-91c4-cf2eb3d70437" class="" dir="auto">我在看到海報時，就已經對展覽產生興趣，並因此想進一步走進展場了解內容。</p><p id="3fa21566-a720-80a2-8eb1-f0cefbaf095f" class="" dir="auto">這讓我體會到，主視覺不只是傳達展覽名稱、時間與地點的資訊工具，也是觀眾認識展覽的第一個入口。</p><p id="3fa21566-a720-80fa-a28e-e5a3c5da9dde" class="" dir="auto">透過具有吸引力的視覺設計，觀眾可以在尚未深入了解展覽主題之前，就先產生情感上的連結與探索的動機。</p><p id="3fa21566-a720-80e9-a11f-cd788191515a" class="" dir="auto"><strong>3. 從視覺吸引到實際體驗</strong></p><p id="3fa21566-a720-8041-8db9-ff1f4af40dfa" class="" dir="auto">我認為「好市有戲」的主視覺與展場設計之間具有連貫性。</p><p id="3fa21566-a720-8022-918c-f1d3b24563d9" class="" dir="auto">主視覺透過繽紛的色彩與活潑的風格吸引觀眾，而展場則進一步運用市場菜籃、聲音裝置、設計師牌卡與觀眾票選等方式，讓觀眾實際體驗市場的特色與展覽想傳達的理念。</p><p id="3fa21566-a720-80b7-873f-c65f16a57424" class="" dir="auto">這讓我感受到，好的展覽設計不只是讓單一張海報具有美感，而是需要思考視覺、空間、內容與互動之間的關係，讓觀眾從第一眼看到主視覺開始，就能逐步進入展覽所創造的體驗。</p><p id="3fa21566-a720-8075-bed0-e3433b6666c9" class="" dir="auto">需要注意的是，以上是我根據主視覺的表現與展覽主題所做的分析，並不等於設計師本人已公開說明的創作動機。</p><h1 id="3fa21566-a720-80fd-9c78-dd32a85f04ea" class="" dir="auto"><strong>六、觀展心得</strong></h1><p id="3fa21566-a720-80fc-959e-e81caeb43c65" class="" dir="auto">這次參觀桃園設計展時，相較於其他以桃園特色或未來發展為主題的展區，「好市有戲」是讓我最有共鳴的一個展區。</p><p id="3fa21566-a720-802f-af96-e7a2bddeae29" class="" dir="auto">因為我不是桃園人，對於部分以桃園在地特色為主的內容，沒有那麼強烈的生活連結。相較之下，傳統市場是大家都可能接觸過的生活場景，即使不是當地居民，也能透過自己的生活經驗理解展覽內容。</p><p id="3fa21566-a720-8056-ab6e-c79c66ec0660" class="" dir="auto">我很喜歡展場利用市場菜籃營造空間的方式。這些菜籃讓我感覺自己不是單純走進一個展示設計作品的展覽，而是真的進入了某個市場。繽紛的色彩與熟悉的物件也讓整個空間顯得更加活潑、有趣。</p><p id="3fa21566-a720-8053-b24f-f7a0385011c3" class="" dir="auto">此外，我也很喜歡展覽中的互動設計。無論是聆聽不同人物的聲音、抽取牌卡了解設計師面對的實際問題，還是最後的觀眾票選，都讓我有機會從不同角度認識市場改造。</p><p id="3fa21566-a720-801d-b7b6-f88107707d20" class="" dir="auto">其中，設計師牌卡讓我了解到，設計成果背後其實有許多需要考量的因素；而觀眾票選則讓我思考，如何讓參觀者不只是完成互動，而是真正理解互動背後的意義。</p><p id="3fa21566-a720-8068-903c-c49aee4def33" class="" dir="auto">另一方面，我也認為主視覺是吸引我走進展區的重要原因。繽紛的用色很好地呈現出市場的活力與多元特色，讓我在還沒進入展場前，就已經產生想要一探究竟的興趣。</p><p id="3fa21566-a720-80fd-afb3-fa39f8c47537" class="" dir="auto">整體而言，我認為「好市有戲」成功地將大家熟悉的日常生活轉化為具有設計感與互動性的展覽體驗。它讓我重新思考市場的價值，也讓我更深刻地理解，設計不只是外觀上的美化，而是能夠透過視覺、空間、資訊與互動，讓人重新認識一個地方，以及人與地方之間的關係。</p><h1 id="3fa21566-a720-8058-a6c4-df37d26a81ba" class="" dir="auto"><strong>七、現場照片</strong></h1><figure id="3fb21566-a720-802d-b4c5-ed560534e3b0" class="image" data-notion-image="IMG_9851.jpeg" dir="ltr"><a href="IMG_9851.jpeg"><img style="width:2268px" src="IMG_9851.jpeg"/></a></figure><figure id="3fb21566-a720-80ae-8a92-c0ec953a4462" class="image" data-notion-image="IMG_9875.jpeg" dir="ltr"><a href="IMG_9875.jpeg"><img style="width:4032px" src="IMG_9875.jpeg"/></a></figure><figure id="3fb21566-a720-80bf-9b43-e8f579cbd686" class="image" data-notion-image="IMG_9853.jpeg" dir="ltr"><a href="IMG_9853.jpeg"><img style="width:2268px" src="IMG_9853.jpeg"/></a></figure><figure id="3fb21566-a720-8049-a8ef-ca482502e4c7" class="image" data-notion-image="IMG_9885.jpeg" dir="ltr"><a href="IMG_9885.jpeg"><img style="width:2268px" src="IMG_9885.jpeg"/></a></figure><figure id="3fb21566-a720-8005-b7b8-f5e8c5090211" class="image" data-notion-image="IMG_9886.jpeg" dir="ltr"><a href="IMG_9886.jpeg"><img style="width:2268px" src="IMG_9886.jpeg"/></a></figure><figure id="3fb21566-a720-80fb-8550-df5285bec2e3" class="image" data-notion-image="IMG_9888.jpeg" dir="ltr"><a href="IMG_9888.jpeg"><img style="width:2268px" src="IMG_9888.jpeg"/></a></figure><figure id="3fb21566-a720-806c-a1a3-c64d8c9386b3" class="image" data-notion-image="IMG_9880.jpeg" dir="ltr"><a href="IMG_9880.jpeg"><img style="width:2268px" src="IMG_9880.jpeg"/></a></figure><p id="3fa21566-a720-8038-98e3-e055c18b0f14" class="" dir="auto">
+</p><h1 id="3fa21566-a720-8027-a8fc-c0ca3abbe43b" class="" dir="auto"><strong>八、生成圖卡</strong></h1><figure id="3fa21566-a720-809a-acc9-e8678cd482ce" class="image" data-notion-image="CE3D1902-2085-470B-8522-37C8CD81FE87.png" dir="ltr"><a href="CE3D1902-2085-470B-8522-37C8CD81FE87.png"><img style="width:692px" src="CE3D1902-2085-470B-8522-37C8CD81FE87.png"/></a></figure><p id="3fa21566-a720-809a-a750-ef72c058d4e3" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
