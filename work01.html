@@ -1,0 +1,815 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>與AI共學：《日本好LOGO研究室》案例探討_113507009林采璇</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="aba89db6-82a3-4b66-8429-e63a985963ba" class="page sans"><header><h1 class="page-title" dir="auto">與AI共學：《日本好LOGO研究室》案例探討_113507009林采璇</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h2 id="3d821566-a720-8050-a637-c80032aedd80" class="" dir="auto"><mark class="highlight-orange" data-notion-highlight="orange">案例介紹</mark></h2><figure id="3d821566-a720-80f1-8e59-e2e002115bd2" class="image" data-notion-image="956FABA7-95F8-4067-8A56-714160A2DCAB.jpeg" dir="ltr"><a href="956FABA7-95F8-4067-8A56-714160A2DCAB.jpeg"><img style="width:400px" src="956FABA7-95F8-4067-8A56-714160A2DCAB.jpeg"/></a></figure><p id="3d821566-a720-80af-8fc3-e3fedaa942cc" class="" dir="auto"><strong>ZAZAZA</strong> 是日本兵庫縣明石市大藏海岸的 BBQ 設施，整體品牌識別由京都的 <strong>MON Design</strong> 負責，從命名、Logo、平面、網站到招牌與空間識別都是整體規劃。</p><p id="3d821566-a720-80c3-b609-dee9fab0ba25" class="" dir="auto">它最有趣的地方其實是「<strong>ZAZAZA 這個名字本身就是設計的一部分</strong>」。</p><p id="3d821566-a720-8066-9353-e46249a6d13e" class="" dir="auto">設計方希望這個地方是一個充滿各種「愉快聲音」的空間，例如：</p><ul id="3d821566-a720-8043-b53f-d6c8ad40b9f0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">🌊 海浪的聲音</li></ul><ul id="3d821566-a720-805a-8d8e-d165cbe74542" class="bulleted-list" dir="auto"><li style="list-style-type:disc">😂 大家的笑聲</li></ul><ul id="3d821566-a720-805d-80e5-f94fa49a5efb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">🍳 烹調時的聲音</li></ul><ul id="3d821566-a720-80f8-a602-ee29982f6db8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">👣 腳踩在沙上的聲音</li></ul><p id="3d821566-a720-8072-ba06-d8f188329ee8" class="" dir="auto">所以 <strong>ZAZAZA 並不是一個有明確字面意思的單字，而是用聲音去讓人想像一個熱鬧、輕鬆、充滿活動的場所。</strong></p><p id="3d821566-a720-8018-8428-ecb2b7cca800" class="" dir="auto"><strong>那它的 Logo 到底厲害在哪？「故意讓文字不太乖」</strong>。</p><p id="3d821566-a720-80ea-9861-dc6f90200e9d" class="" dir="auto">Logo 基本上使用比較有 <strong>粗獷、休閒、老字體感</strong> 的字型作為基礎，而不是做成很精緻、很高級的餐廳 Logo。</p><p id="3d821566-a720-80e1-8efa-cdd1e648b705" class="" dir="auto">其中有幾個細節：</p><p id="3d821566-a720-8081-8f49-d69e3be9c7fe" class="" dir="auto"><mark class="highlight-orange_background" data-notion-highlight="orange_background"><strong>① 把「a」稍微傾斜</strong></mark></p><p id="3d821566-a720-8085-9429-fc6a44c18fe3" class="" dir="auto">正常的 a 應該乖乖站著，但 ZAZAZA 裡的 <strong>a 被做了角度變化</strong>。</p><p id="3d821566-a720-80fa-9e51-cdee448cca3c" class="" dir="auto">這個小小的歪斜會讓整個字產生：「動起來了！」的感覺。</p><p id="3d821566-a720-8000-8765-d078ad52b35b" class="" dir="auto">也因此比較符合 BBQ、海邊、戶外活動這種<strong>不拘謹、自由、熱鬧</strong>的氣氛。</p><p id="3d821566-a720-80f9-88d7-d045078edb98" class="" dir="auto"><mark class="highlight-orange_background" data-notion-highlight="orange_background"><strong>② 把中間的「za」變成「az」</strong></mark></p><p id="3d821566-a720-8089-95b5-f187956f8c3c" class="" dir="auto"><strong>ZA ZA ZA</strong></p><p id="3d821566-a720-80c8-8921-e1fb80b735da" class="" dir="auto">其中中間那組被重新調整成：</p><p id="3d821566-a720-807a-aa6b-f9de2498e1a3" class="" dir="auto"><strong>ZA AZ ZA</strong></p><p id="3d821566-a720-80dd-9077-e18caf8b22e5" class="" dir="auto">也就是故意把字母順序打亂。</p><p id="3d821566-a720-8076-b6d7-f4ee1ee88ce6" class="" dir="auto">這不是因為閱讀需要，而是<strong>故意破壞規則</strong>。</p><p id="3d821566-a720-80ec-b1cd-f645f9d0a8ac" class="" dir="auto">設計方自己也說，這個處理是為了增加 Logo 的<strong>節奏感、幽默感和辨識度</strong>。</p><p id="3d821566-a720-80fb-9ce1-f97bc00ffe9c" class="" dir="auto"><mark class="highlight-orange_background" data-notion-highlight="orange_background"><strong>③ 「ZAZAZA」本身就有節奏</strong></mark></p><p id="3d821566-a720-8095-bf12-cf76183364fb" class="" dir="auto">你可以把它想成：</p><p id="3d821566-a720-8040-82b1-d149c105392a" class="" dir="auto"><strong>ZA → ZA → ZA</strong></p><p id="3d821566-a720-8027-9899-f69436e04d10" class="" dir="auto">有點像聲音一直重複出現。</p><p id="3d821566-a720-8069-9ece-d5a4be124ab1" class="" dir="auto">而當其中一個變成：</p><p id="3d821566-a720-8040-9ece-c54966ead26c" class="" dir="auto"><strong>ZA → AZ → ZA</strong></p><p id="3d821566-a720-80e4-a6d6-d30944d9447a" class="" dir="auto">視覺上的節奏就被打破了。</p><p id="3d821566-a720-802d-b553-d28d4bff3437" class="" dir="auto">所以它不是單純「把字排漂亮」，而是讓：</p><p id="3d821566-a720-804c-9390-f429439659a2" class="" dir="auto"><strong>品牌名稱的聲音 → 變成文字的節奏 → 再變成視覺識別。</strong></p><p id="3d821566-a720-8045-880a-d6e83fde7686" class="" dir="auto">這就是這個 Logo 很漂亮的地方。</p><h2 id="3d821566-a720-8077-b134-ec3f600b2186" class="" dir="auto"><mark class="highlight-orange" data-notion-highlight="orange">AI對話重點節錄</mark></h2><h3 id="3d821566-a720-8009-9525-c43f737d0a3b" class="" dir="auto">第一個重點</h3><p id="3d821566-a720-801b-9561-d157de102ad4" class="" dir="auto">我：但其實我第一眼看到他的時候完全想不到他是烤肉店耶，可能和字型比較粗、亮橘色的關係</p><p id="3d821566-a720-80a6-b982-f5af4dd381a0" class="" dir="auto">AI：對！而且你這個感覺其實<strong>非常值得寫進 Logo 分析</strong>。因為「第一眼看不出來是烤肉店」不一定代表 Logo 做得不好，反而可以拿來討論 <strong>Logo 的功能到底是「傳達業態」還是「建立品牌個性」</strong>。</p><p id="3d821566-a720-8093-9275-e17334c8c9d2" class="" dir="auto">你看到 ZAZAZA 第一眼會想到的可能不是「BBQ」，而是：</p><p id="3d821566-a720-80bb-85b1-cbb673ea8511" class="" dir="auto"><strong>活潑、戶外、年輕、有點復古、熱鬧、具有活動感</strong></p><p id="3d821566-a720-8042-9ad4-ed6cc455fd78" class="" dir="auto">這其實跟它的視覺設計有很大關係。</p><p id="3d821566-a720-80b6-975b-d56c9d6e2ed2" class="" dir="auto"><strong>你提到的「粗字型＋亮橘色」很關鍵</strong></p><p id="3d821566-a720-804d-af39-d4ccbd85e662" class="" dir="auto"><strong>① 粗字型</strong></p><p id="3d821566-a720-8023-9be5-f1b2c2c363cf" class="" dir="auto">它不是纖細、優雅的字體，而是比較厚、比較有重量。</p><p id="3d821566-a720-800d-81e7-c21c9d100566" class="" dir="auto">所以視覺上會給人：</p><ul id="3d821566-a720-80d1-b3d9-cfcd7158f95f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">有力量</li></ul><ul id="3d821566-a720-8052-9dcf-d9018870927b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">活潑</li></ul><ul id="3d821566-a720-80a6-81e0-ff3bfbbbc439" class="bulleted-list" dir="auto"><li style="list-style-type:disc">大膽</li></ul><ul id="3d821566-a720-80ff-b374-fe36159c8419" class="bulleted-list" dir="auto"><li style="list-style-type:disc">親切</li></ul><ul id="3d821566-a720-80ff-a969-dd5bf67f0bca" class="bulleted-list" dir="auto"><li style="list-style-type:disc">有點美式戶外感</li></ul><p id="3d821566-a720-80a9-a950-ff1fd9d82e81" class="" dir="auto">如果換成細的襯線字體，可能反而會變成「高級餐廳」；換成很圓的字體，又可能變成「可愛甜點店」。</p><p id="3d821566-a720-800d-9979-cb2dffe7345c" class="" dir="auto">所以<mark class="highlight-orange_background" data-notion-highlight="orange_background"><strong>粗字型其實是在先決定品牌的性格，而不是直接告訴你「這是一間烤肉店」。</strong></mark></p><p id="3d821566-a720-804e-8a4e-dbc6b8701db0" class="" dir="auto"><strong>② 亮橘色</strong></p><p id="3d821566-a720-8018-8a26-fbefe9f321c8" class="" dir="auto">這個我也很同意你的觀察。</p><p id="3d821566-a720-801f-9bbf-f94d2bc327a9" class="" dir="auto">橘色本身很容易讓人聯想到：</p><p id="3d821566-a720-80df-86bc-ce8b0ab89168" class="" dir="auto">☀️ 太陽<br/>🔥 火<br/>🍊 活力<br/>🏕️ 戶外<br/>🎉 歡樂</p><p id="3d821566-a720-8009-b4a0-c8f6a40a9661" class="" dir="auto">但它沒有直接使用「烤肉架、肉、火焰」這些很直白的符號。</p><p id="3d821566-a720-80bf-b349-fb89bbcc0d7f" class="" dir="auto">所以你看到它可能會先產生：</p><p id="3d821566-a720-80a4-aaaa-c02d68590c8c" class="" dir="auto">「這是一個很有活力的戶外品牌。」</p><p id="3d821566-a720-8025-b67c-f2b51d893741" class="" dir="auto">而不是：</p><p id="3d821566-a720-8060-b1e7-f3d5924f54c8" class="" dir="auto">「喔，這是一間 BBQ 店。」</p><p id="3d821566-a720-80ee-b124-f6b862963616" class="" dir="auto">這其實是很有意思的<strong>品牌識別策略</strong>。</p><p id="3d821566-a720-80f8-ae08-c5b2b52d63e7" class="" dir="auto"><strong>而且我覺得你可以注意一個很有趣的「落差」</strong></p><p id="3d821566-a720-8003-aa29-ebfd85e58c1e" class="" dir="auto"><strong>Logo 本身沒有很明確地說「我是烤肉店」</strong></p><p id="3d821566-a720-80e4-b776-de9137e3198f" class="" dir="auto">但是：</p><p id="3d821566-a720-80a8-8714-cb3c1ff4c96c" class="" dir="auto"><strong>ZAZAZA 的品牌名稱＋粗體字＋橘色＋空間設計＋BBQ 的實際場景</strong></p><p id="3d821566-a720-80d0-85fb-fcf97977343c" class="" dir="auto">組合起來之後，才完整形成它的品牌印象。</p><p id="3d821566-a720-8008-a7f1-e34059410502" class="" dir="auto">也就是：</p><p id="3d821566-a720-80e5-9773-d3bf49bf8bd8" class="" dir="auto"><mark class="highlight-orange_background" data-notion-highlight="orange_background"><strong>Logo 不一定要負責解釋「我是什麼」。</strong></mark></p><p id="3d821566-a720-8004-832f-c647e7e13231" class="" dir="auto"><mark class="highlight-orange_background" data-notion-highlight="orange_background"><strong>它也可以負責告訴你「我是什麼個性」。</strong></mark></p><p id="3d821566-a720-80a1-bf5b-e067b655b3f9" class="" dir="auto">這是我覺得你研究這本書時可以特別記下來的一點。</p><h3 id="3d821566-a720-8053-b229-e98806ed29fd" class="" dir="auto">第二個重點</h3><p id="3d821566-a720-80ba-b434-c68b5d6955e8" class="" dir="auto">我：但是logo沒有一眼讓人知道他是什麼的話不會吃虧嗎，例如說在美食街或百貨公司裡不是都有那種品牌介紹的看板，如果沒有讓人一眼就了解他是什麼的話會不會錯失讓消費者選擇他的機會</p><p id="3d821566-a720-8045-b842-d26f033dcc59" class="" dir="auto">AI：會，而且你想到的是一個<strong>很實際的品牌設計問題</strong>。所以我會修正前面那句話：<strong>Logo 不一定要一眼說明「我是什麼」，但品牌整體一定要讓消費者很快知道「我是什麼、適不適合我」。</strong></p><p id="3d821566-a720-8088-94c0-fc1706e48c8a" class="" dir="auto">這兩件事其實不一樣。</p><p id="3d821566-a720-809a-962f-fa0bd06906bd" class="" dir="auto"><strong>ZAZAZA 如果只看 Logo，確實可能吃虧</strong></p><p id="3d821566-a720-8035-b3a0-c23168f2ebd9" class="" dir="auto">假設你在百貨美食街看到：</p><p id="3d821566-a720-80be-ae55-c385ee45812a" class="" dir="auto"><strong>ZAZAZA</strong><br/>橘色、粗字體</p><p id="3d821566-a720-80b2-b4b6-fe0bfd53a979" class="" dir="auto">但旁邊沒有任何照片、文字或情境。</p><p id="3d821566-a720-80b7-a246-c656959cf257" class="" dir="auto">你可能會想：</p><p id="3d821566-a720-8023-997e-f4103ec51ac2" class="" dir="auto">「這是服飾品牌嗎？」<br/>「是飲料店嗎？」<br/>「是餐廳嗎？」</p><p id="3d821566-a720-8089-ae85-ced7c8fd5a20" class="" dir="auto">這時候如果消費者只有 <strong>2～3 秒</strong>可以決定要不要注意它，確實有可能直接略過。</p><p id="3d821566-a720-80be-8227-d34f92063a6a" class="" dir="auto">所以從<strong>「辨識業態」</strong>的角度來看，它不是最有效率的 Logo。</p><p id="3d821566-a720-805d-ae94-d9096d6ef322" class="" dir="auto"><strong>但品牌設計不是只有 Logo</strong></p><p id="3d821566-a720-80b0-8abf-dec5abd0af49" class="" dir="auto">這就是我覺得 ZAZAZA 很值得研究的地方。</p><p id="3d821566-a720-80d8-9525-df831bfda3ac" class="" dir="auto">可以把它想成三個層次：</p><p id="3d821566-a720-80c6-b8b7-c6d01ccf7fad" class="" dir="auto"><strong>Logo → 品牌識別 → 消費情境</strong></p><p id="3d821566-a720-80d8-80f2-cbc5d412a6a4" class="" dir="auto">Logo 負責：</p><p id="3d821566-a720-809c-8ccc-d1e43e5c8f77" class="" dir="auto">「記住我。」</p><p id="3d821566-a720-8009-88d2-eb945adee58f" class="" dir="auto">其他視覺元素負責：</p><p id="3d821566-a720-8023-8a86-c41fe04b2f05" class="" dir="auto">「我是做什麼的。」</p><p id="3d821566-a720-80f4-b92c-ceda647928d8" class="" dir="auto">情境則負責：</p><p id="3d821566-a720-8081-93ef-c0504d3bb888" class="" dir="auto">「喔！原來你就是那個地方。」</p><p id="3d821566-a720-80f1-af6c-e5c5c63a8a1a" class="" dir="auto">例如 ZAZAZA 實際出現在空間、招牌、網站、BBQ 場景裡時，<strong>Logo 就不再是一個孤立的「ZAZAZA」</strong>。</p><p id="3d821566-a720-808f-8108-e4d7de49617f" class="" dir="auto">消費者看到的是：</p><p id="3d821566-a720-80ca-989a-e54e2c3aaf0f" class="" dir="auto">ZAZAZA<br/>＋ BBQ<br/>＋ 海邊<br/>＋ 戶外空間<br/>＋ 烤肉<br/>＋ 橘色識別</p><p id="3d821566-a720-804a-9a69-c8fa555d2ef5" class="" dir="auto">這時候「ZAZAZA」就慢慢跟這個體驗綁在一起。</p><p id="3d821566-a720-8048-bf9a-e7787c4d7a7a" class="" dir="auto"><mark class="highlight-orange_background" data-notion-highlight="orange_background"><strong>這其實是「短期辨識」和「長期品牌」的取捨</strong></mark></p><p id="3d821566-a720-8094-8526-ecba003a20f7" class="" dir="auto">你可以把兩種 Logo 想成：</p><p id="3d821566-a720-80d0-b4ee-e3beecdb593e" class="" dir="auto"><strong>A 類：一眼知道我是誰</strong></p><p id="3d821566-a720-80f7-b095-f114e52f7414" class="" dir="auto">例如看到圖案就知道：</p><p id="3d821566-a720-80b8-9c01-f1f8fb7bb665" class="" dir="auto"><strong>🍎 → Apple</strong></p><p id="3d821566-a720-8087-a84f-eaf141146e34" class="" dir="auto">它的優勢是<strong>辨識速度快</strong>。</p><p id="3d821566-a720-808d-be95-e1e0edaff541" class="" dir="auto">第一次看到就知道：</p><p id="3d821566-a720-8076-9ac6-c8063a64466c" class="" dir="auto">「喔，是這個品牌。」</p><p id="3d821566-a720-80ed-beba-cdf31021f7dd" class="" dir="auto"><strong>B 類：第一次不知道，但記住之後非常有辨識度</strong></p><p id="3d821566-a720-8022-9909-c90641e33429" class="" dir="auto">ZAZAZA 比較接近這種。</p><p id="3d821566-a720-8023-823d-fb55645a3244" class="" dir="auto">第一次：</p><p id="3d821566-a720-805d-b579-e255caa6eba0" class="" dir="auto">「ZAZAZA 是什麼？」</p><p id="3d821566-a720-80dd-bbb6-d59b81d95e18" class="" dir="auto">第二次：</p><p id="3d821566-a720-8042-a9db-e1315813ee7c" class="" dir="auto">「喔，是那個橘色的 ZAZAZA。」</p><p id="3d821566-a720-80d3-98e7-f1113f05ce52" class="" dir="auto">第三次：</p><p id="3d821566-a720-80bd-95e0-f8c425ff968b" class="" dir="auto">「看到 ZAZAZA 就想到那個 BBQ。」</p><p id="3d821566-a720-8006-afe9-fb81aab4cd8a" class="" dir="auto">這時候 Logo 的功能就從：</p><p id="3d821566-a720-8082-8db0-d5b164f5b29f" class="" dir="auto"><strong>「解釋品牌」</strong></p><p id="3d821566-a720-8020-aef4-f52a9a91c759" class="" dir="auto">變成：</p><p id="3d821566-a720-807f-8e96-c4e8e3d1b8dc" class="" dir="auto"><strong>「代表品牌」。</strong></p><p id="3d821566-a720-800e-a3c0-d3a21023fde1" class="" dir="auto">這個轉變很重要。</p><p id="3d821566-a720-80ac-9387-ee531ca89047" class="" dir="auto"><mark class="highlight-orange_background" data-notion-highlight="orange_background"><strong>一個 Logo 到底需要讓消費者「理解」，還是只需要讓消費者「記住」？</strong></mark></p><p id="3d821566-a720-80aa-8fb4-e436f2b994d2" class="" dir="auto">答案其實是：</p><p id="3d821566-a720-805f-93a7-f03c2515e607" class="" dir="auto"><mark class="highlight-orange_background" data-notion-highlight="orange_background"><strong>最理想的是兩個都有。</strong></mark></p><p id="3d821566-a720-80b3-a4f8-f9d7f113e48c" class="" dir="auto">但現實中常常需要取捨。</p><p id="3d821566-a720-8007-a917-d77bd53f29cf" class="" dir="auto">尤其如果是<strong>百貨美食街、商場、街邊店</strong>這種「第一次接觸」的場景，我會認為：</p><p id="3d821566-a720-80dd-a5e7-c81b24168b03" class="" dir="auto"><strong>業態辨識的重要性會提高。</strong></p><p id="3d821566-a720-8022-8378-ebaeb655e90c" class="" dir="auto">因為消費者不是來研究品牌的，他可能只是走過去。</p><p id="3d821566-a720-8026-9123-d932b1b77d07" class="" dir="auto">所以如果 ZAZAZA 只放：</p><p id="3d821566-a720-803e-9a3b-ce546c73db1b" class="" dir="auto"><strong>ZAZAZA</strong></p><p id="3d821566-a720-8067-b391-d66af1e11715" class="" dir="auto">確實有可能錯過一些人。</p><p id="3d821566-a720-8001-bcd8-dae7cc96f626" class="" dir="auto">但如果旁邊加上：</p><p id="3d821566-a720-803e-86ae-f7635448b9bd" class="" dir="auto"><strong>ZAZAZA</strong></p><p id="3d821566-a720-80e4-9a9f-cf212e5d1c3e" class="" dir="auto"><strong>BEACH BBQ</strong></p><p id="3d821566-a720-80e4-b858-df6d9cc5a692" class="" dir="auto">那就完全不同了。</p><p id="3d821566-a720-80cb-9a4f-ccc915817dce" class="" dir="auto">Logo 可以繼續保持它原本的個性，同時用副標把「我是什麼」補回來。</p><p id="3d821566-a720-80da-9769-c5cd21920d37" class="" dir="auto"><strong>這也是我覺得你可以從 ZAZAZA 學到的真正東西</strong></p><p id="3d821566-a720-8094-9c35-ffa6ff7583af" class="" dir="auto">不是：</p><p id="3d821566-a720-80e1-8da0-dee2b5f011de" class="" dir="auto">❌「Logo 不需要讓人知道品牌是做什麼的。」</p><p id="3d821566-a720-80df-950b-c49cf0e634db" class="" dir="auto">而是：</p><p id="3d821566-a720-806c-807d-d3ebc5ee53dd" class="" dir="auto">✅ <strong>「</strong><mark class="highlight-orange_background" data-notion-highlight="orange_background"><strong>Logo 不一定要一個人完成所有溝通任務。</strong></mark><strong>」</strong></p><p id="3d821566-a720-80f2-ad4e-d495a8f246a2" class="" dir="auto">這句其實非常適合你做設計時記下來。</p><p id="3d821566-a720-80fc-9003-fe15489d80b1" class="" dir="auto"><strong>Logo 負責品牌個性與記憶點。</strong></p><p id="3d821566-a720-80c7-8ce7-d01782356c2b" class="" dir="auto"><strong>副標、攝影、色彩、空間、文案負責補充品牌資訊。</strong></p><p id="3d821566-a720-806d-82f3-c5e94e03ff59" class="" dir="auto"><mark class="highlight-orange_background" data-notion-highlight="orange_background">所以一個好的品牌識別系統，不是要求 Logo：</mark></p><p id="3d821566-a720-8027-8e9f-d26dc737ad6a" class="" dir="auto"><mark class="highlight-orange_background" data-notion-highlight="orange_background">「你要把所有事情都講完。」</mark></p><p id="3d821566-a720-80dc-bf81-e9d584da6c56" class="" dir="auto"><mark class="highlight-orange_background" data-notion-highlight="orange_background">而是讓不同的設計元素</mark><mark class="highlight-orange_background" data-notion-highlight="orange_background"><strong>一起分工</strong></mark><mark class="highlight-orange_background" data-notion-highlight="orange_background">。</mark></p><h2 id="3d821566-a720-80dc-9774-c91d06eb9a8d" class="" dir="auto"><mark class="highlight-orange" data-notion-highlight="orange">AI對話連結</mark></h2><p id="3d821566-a720-8074-9290-e466161a1e6b" class="" dir="auto"><a href="https://chatgpt.com/share/6aa56e53-422c-83ee-9de7-72838c4dff0d">https://chatgpt.com/share/6aa56e53-422c-83ee-9de7-72838c4dff0d</a></p><h2 id="3d821566-a720-806a-8680-fea1bcfb51a2" class="" dir="auto"><mark class="highlight-orange" data-notion-highlight="orange">生成圖卡</mark></h2><figure id="3d821566-a720-80ff-8af2-d386c0009fa3" class="image" data-notion-image="935CC619-97EC-4F5F-B51A-323E6A569F30.png" dir="ltr"><a href="935CC619-97EC-4F5F-B51A-323E6A569F30.png"><img style="width:400px" src="935CC619-97EC-4F5F-B51A-323E6A569F30.png"/></a></figure><h2 id="3d821566-a720-80c6-b044-d9c57dfb9636" class="" dir="auto"><mark class="highlight-orange" data-notion-highlight="orange">心得</mark></h2><p id="3d921566-a720-8020-8428-f395011176ce" class="" dir="auto">我覺得這次跟AI討論zazaza logo設計還蠻有趣的、也看到了logo設計不同的一面。他說了一句話有打到我：「<mark class="highlight-default_background" data-notion-highlight="default_background"><strong>Logo 不一定要負責解釋『我是什麼』，它也可以負責告訴你『我是什麼個性』。」</strong></mark><mark class="highlight-default_background" data-notion-highlight="default_background">因為我一開始看到這個logo的時候完全不覺得他是烤肉店，甚至有點質疑這種無法讓消費者一眼看出他是做什麼的logo真的是好的logo嗎？當這個logo放在百貨公司美食街的品牌看板上，有那麽多選擇消費者為什麼要選他們呢？不會很吃虧嗎？因此後來也有跟AI討論這個。從zazaza身上學到的logo設計觀是，logo不用解釋全部，而是可以靠著不同的品牌情境來讓消費者拼湊出品牌方想傳達的東西，例如：zazaza的logo雖然第一眼看不出他是烤肉店，但藉由橘色、海邊、熱情、戶外等關鍵字，呈現完整的品牌形象，這也對應到了zazaza品牌方原本想營造給消費者的印象：活潑、自由、好玩、隨性、熱鬧。從這次與AI共學中學到了logo沒有好壞，而是想表達呈現的東西不同，也不能只看logo就對這個品牌下定論，還需要看看其他的品牌情境去感受它們帶給自己的感受。</mark></p><p id="3d821566-a720-80c1-9c1e-d9d797b88e72" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
