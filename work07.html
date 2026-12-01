@@ -1,0 +1,815 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>金星設計獎參賽構思_113507009林采璇</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="3db21566-a720-80ea-8d92-d254a52f7712" class="page sans"><header><h1 class="page-title" dir="auto">金星設計獎參賽構思_113507009林采璇</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h1 id="41a21566-a720-8049-a223-ce15c9770be0" class="" dir="auto"><strong>一、設計競賽與品牌識別設計紀錄</strong></h1><h1 id="41a21566-a720-804b-b6d3-f58e740758f2" class="" dir="auto"><strong>PART 1｜台灣設計競賽研究</strong></h1><p id="41a21566-a720-804a-812f-c5f0bcf35bfc" class="" dir="auto"><strong>1. 台灣有哪些設計競賽？</strong></p><p id="41a21566-a720-80f4-a454-d42d647b3808" class="" dir="auto">先前討論過的設計競賽：</p><table id="41a21566-a720-803e-8e7b-f84999dc2804" class="simple-table" dir="ltr"><tbody><tr id="41a21566-a720-80d7-a4a0-e3af6c43598b" dir="ltr"><td id="Hs&lt;V" class=""><strong>設計獎</strong></td><td id="~]VK" class=""><strong>主要特色</strong></td></tr><tr id="41a21566-a720-8010-9bbd-e3ca16ebafe2" dir="ltr"><td id="Hs&lt;V" class="">金點設計獎</td><td id="~]VK" class="">涵蓋多種設計領域，重視設計品質與創新</td></tr><tr id="41a21566-a720-8049-b38d-df3873c76631" dir="ltr"><td id="Hs&lt;V" class="">臺北設計獎</td><td id="~]VK" class="">鼓勵創新設計，包含視覺傳達等設計領域</td></tr><tr id="41a21566-a720-80fa-ba3e-f0c704b66cb4" dir="ltr"><td id="Hs&lt;V" class="">金點新秀設計獎</td><td id="~]VK" class="">以設計相關學生作品為主要參賽對象，傳達設計類偏向畢業專題</td></tr><tr id="41a21566-a720-804b-b121-f53a47ae3c07" dir="ltr"><td id="Hs&lt;V" class="">台灣國際平面設計獎 TiGDA</td><td id="~]VK" class="">著重平面設計與視覺傳達</td></tr><tr id="41a21566-a720-806d-8cac-e272cdd37f55" dir="ltr"><td id="Hs&lt;V" class="">台灣金星設計獎 T-STAR</td><td id="~]VK" class="">設有學生組，涵蓋平面、識別、海報等設計類別</td></tr></tbody></table><p id="41a21566-a720-80e0-bd6a-d245394e68e2" class="" dir="auto"><strong>優先研究：TAIWAN T-STAR 台灣金星設計獎</strong></p><p id="41a21566-a720-805c-a2f3-d726287cf817" class="" dir="auto">當時考量的條件：</p><ul id="41a21566-a720-8036-b7ec-f2ca82a3f830" class="bulleted-list" dir="auto"><li style="list-style-type:disc">適合學生參加。</li></ul><ul id="41a21566-a720-80f3-9a75-f22ba02f99bc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">與視覺傳達設計有關。</li></ul><ul id="41a21566-a720-80c7-aee4-eb96b1eeaefe" class="bulleted-list" dir="auto"><li style="list-style-type:disc">可以發揮平面設計、海報、品牌識別等能力。</li></ul><ul id="41a21566-a720-80ba-9fdd-c4011fcc944a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不一定要以畢業專題作為參賽作品。</li></ul><p id="41a21566-a720-80aa-852f-ebee623601e5" class="" dir="auto">因此，當時優先推薦台灣金星設計獎學生組。</p><p id="41a21566-a720-8080-ab17-e2a98f02283a" class="" dir="auto"><strong>2026 年競賽類別</strong></p><p id="41a21566-a720-8040-8ef7-eea50005a810" class="" dir="auto">依照當時查閱的 2026 年簡章，主要類別包括：</p><ul id="41a21566-a720-8010-89ea-c45ab3f22bfd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">大眾零售包裝設計</li></ul><ul id="41a21566-a720-803b-9c12-fc9f70f02439" class="bulleted-list" dir="auto"><li style="list-style-type:disc">禮品包裝設計</li></ul><ul id="41a21566-a720-80e8-abd8-edf9a76a8657" class="bulleted-list" dir="auto"><li style="list-style-type:disc">平面設計類</li></ul><ul id="41a21566-a720-8067-b025-f1c9749df06b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">識別設計類</li></ul><ul id="41a21566-a720-8069-bd48-e132187d6110" class="bulleted-list" dir="auto"><li style="list-style-type:disc">海報設計類</li></ul><ul id="41a21566-a720-8072-bf2a-cee154dfe3f1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">插畫 IP 設計類</li></ul><ul id="41a21566-a720-80cb-a283-de170a783920" class="bulleted-list" dir="auto"><li style="list-style-type:disc">攝影類</li></ul><ul id="41a21566-a720-8085-b1cc-eba891a9971b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">AI 生成類</li></ul><p id="41a21566-a720-808b-af22-ea61eea853a3" class="" dir="auto">其中與視覺傳達設計比較相關的是平面設計、識別設計和海報設計。</p><p id="41a21566-a720-8058-95d2-df304d7666f5" class="" dir="auto"><strong>注意：</strong> 2026 年競賽已於當年度截止，若準備參加下一屆，應重新確認 2027 年簡章，不能直接沿用 2026 年規格。</p><p id="41a21566-a720-8015-8021-ff7e9f79d593" class="" dir="auto"><strong>2. 海報設計競賽注意事項</strong></p><p id="41a21566-a720-80b6-9a68-e98b09c2105c" class="" dir="auto">當時討論的 2026 年投稿規格：</p><table id="41a21566-a720-80c6-8dfa-f73a63224e94" class="simple-table" dir="ltr"><tbody><tr id="41a21566-a720-8074-9fe7-c12ca6057824" dir="ltr"><td id="jLwS" class=""><strong>項目</strong></td><td id="s|z|" class=""><strong>當時簡章規格</strong></td></tr><tr id="41a21566-a720-800a-93e4-c767ed105922" dir="ltr"><td id="jLwS" class="">檔案格式</td><td id="s|z|" class="">JPG</td></tr><tr id="41a21566-a720-80cd-98ba-eefbfe5692bf" dir="ltr"><td id="jLwS" class="">解析度</td><td id="s|z|" class="">300 ppi</td></tr><tr id="41a21566-a720-8066-ba12-d4c23f334e6f" dir="ltr"><td id="jLwS" class="">尺寸</td><td id="s|z|" class="">A4，2480 × 3508 px</td></tr><tr id="41a21566-a720-80f9-9e1b-c3e7bceb0a1f" dir="ltr"><td id="jLwS" class="">色彩模式</td><td id="s|z|" class="">RGB</td></tr><tr id="41a21566-a720-8069-9ca4-cf65cf504342" dir="ltr"><td id="jLwS" class="">檔案大小</td><td id="s|z|" class="">單張不超過 10 MB</td></tr><tr id="41a21566-a720-8084-b73a-ea5a5a3be6c2" dir="ltr"><td id="jLwS" class="">投稿數量</td><td id="s|z|" class="">最多 3 張</td></tr><tr id="41a21566-a720-8023-9384-cc907c7f1435" dir="ltr"><td id="jLwS" class="">設計理念</td><td id="s|z|" class="">300 字元以內</td></tr></tbody></table><p id="41a21566-a720-8012-87be-f39ed3ab213c" class="" dir="auto">以上為當時討論的 2026 年規格，未來參賽仍須以新一屆官方簡章為準。</p><p id="41a21566-a720-8014-92ac-c254da67ade6" class="" dir="auto"><strong>海報評選時可以注意的方向</strong></p><ol type="1" id="41a21566-a720-8014-a050-f3fa24340e12" class="numbered-list" start="1" dir="auto"><li><strong>主題明確：</strong> 觀眾能否快速理解海報想傳達的議題？</li></ol><ol type="1" id="41a21566-a720-8005-8e86-d073c32d2127" class="numbered-list" start="2" dir="auto"><li><strong>創意表現：</strong> 是否有獨特的視覺觀點？</li></ol><ol type="1" id="41a21566-a720-80dc-b2c7-d6668a87f980" class="numbered-list" start="3" dir="auto"><li><strong>視覺美感：</strong> 色彩、字體、構圖是否協調？</li></ol><ol type="1" id="41a21566-a720-808b-9533-e9db2ec6f89e" class="numbered-list" start="4" dir="auto"><li><strong>資訊傳達：</strong> 文字和圖像是否有效傳遞訊息？</li></ol><ol type="1" id="41a21566-a720-80c1-ab64-d70c78865d2c" class="numbered-list" start="5" dir="auto"><li><strong>執行完整度：</strong> 設計是否成熟、細節是否完善？</li></ol><h1 id="41a21566-a720-80e7-9ea3-f70efc658001" class="" dir="auto"><strong>PART 2｜海報設計主題發想</strong></h1><p id="41a21566-a720-80f7-af65-e6b7bced873c" class="" dir="auto"><strong>1. 可以發展的主題關鍵字</strong></p><p id="41a21566-a720-80a2-bc1e-e55c496b6f42" class="" dir="auto"><strong>情緒與心理</strong></p><ul id="41a21566-a720-80b4-90de-efde90e2f52b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">焦慮</li></ul><ul id="41a21566-a720-801b-bc41-f82320f22bbd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">迷惘</li></ul><ul id="41a21566-a720-802d-9328-df6bf2063f30" class="bulleted-list" dir="auto"><li style="list-style-type:disc">孤獨</li></ul><ul id="41a21566-a720-800a-b022-f7aba5981968" class="bulleted-list" dir="auto"><li style="list-style-type:disc">壓抑</li></ul><ul id="41a21566-a720-8021-b1fa-ea9a621c6df4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">疲憊</li></ul><ul id="41a21566-a720-80d9-9643-c48afe10b586" class="bulleted-list" dir="auto"><li style="list-style-type:disc">比較</li></ul><ul id="41a21566-a720-80fb-bbfc-f196653906d1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">情緒勞動</li></ul><ul id="41a21566-a720-80e1-aae8-f84954128015" class="bulleted-list" dir="auto"><li style="list-style-type:disc">情緒勒索</li></ul><p id="41a21566-a720-8019-a7d6-ecde011edb0a" class="" dir="auto"><strong>時間與存在</strong></p><ul id="41a21566-a720-803e-b017-d7139c1c28f6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">記憶</li></ul><ul id="41a21566-a720-80b2-8b80-e6850c68c9f3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">遺忘</li></ul><ul id="41a21566-a720-80bd-80cc-ea07e299779e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">消失</li></ul><ul id="41a21566-a720-80e4-93e6-c6f493434109" class="bulleted-list" dir="auto"><li style="list-style-type:disc">時間</li></ul><ul id="41a21566-a720-809a-a0e3-db1b00a1890e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">循環</li></ul><ul id="41a21566-a720-8096-8fef-f12681d1d235" class="bulleted-list" dir="auto"><li style="list-style-type:disc">停滯</li></ul><ul id="41a21566-a720-80e1-bc2a-fd1aa657e063" class="bulleted-list" dir="auto"><li style="list-style-type:disc">瞬間</li></ul><ul id="41a21566-a720-80d8-8568-d6803c6fdfa8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">存在</li></ul><p id="41a21566-a720-8011-9480-eb4a26d340d8" class="" dir="auto"><strong>社會議題</strong></p><ul id="41a21566-a720-8031-8afc-fc6f98cf50d2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">資訊爆炸</li></ul><ul id="41a21566-a720-800a-8ed9-cfef2e63a64f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">注意力失竊</li></ul><ul id="41a21566-a720-8020-b1ae-e619c9a64451" class="bulleted-list" dir="auto"><li style="list-style-type:disc">演算法</li></ul><ul id="41a21566-a720-801d-b5b8-f92df2b4ceae" class="bulleted-list" dir="auto"><li style="list-style-type:disc">消費主義</li></ul><ul id="41a21566-a720-8032-b098-f21da8ee3dbc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">監控</li></ul><ul id="41a21566-a720-800f-bc59-c21c0c21a4a5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">房價與居住問題</li></ul><ul id="41a21566-a720-8039-8e10-fa264d60a9cc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">隱形勞動</li></ul><ul id="41a21566-a720-808c-8d21-cb337855b7d3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">社會標準化</li></ul><p id="41a21566-a720-807c-bc90-e65866d48ff3" class="" dir="auto"><strong>抽象概念</strong></p><ul id="41a21566-a720-803a-8e06-dddb81088308" class="bulleted-list" dir="auto"><li style="list-style-type:disc">秩序</li></ul><ul id="41a21566-a720-8034-832b-fd34c1c8bbda" class="bulleted-list" dir="auto"><li style="list-style-type:disc">混亂</li></ul><ul id="41a21566-a720-8071-b63b-f5213dd55ab8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">界線</li></ul><ul id="41a21566-a720-8034-84b9-e6b25c2d3f89" class="bulleted-list" dir="auto"><li style="list-style-type:disc">自由</li></ul><ul id="41a21566-a720-80d4-8e36-ef621da202d0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">矛盾</li></ul><ul id="41a21566-a720-8063-8548-d239d731ada0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">平衡</li></ul><ul id="41a21566-a720-809e-b762-dbb82c54a3a4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">失控</li></ul><ul id="41a21566-a720-8027-b053-f8155035783f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">選擇</li></ul><p id="41a21566-a720-807d-9f03-d9e616ca0ad4" class="" dir="auto"><strong>2. 比較值得深入發展的社會議題</strong></p><p id="41a21566-a720-8067-a3c7-d791f505881f" class="" dir="auto">當時希望海報主題不只是表面情緒，而是能探討更深層的社會問題。</p><p id="41a21566-a720-8088-abb8-eb8378b2c158" class="" dir="auto"><strong>① 標準化的人</strong></p><p id="41a21566-a720-80de-9dbf-c530129207b9" class="" dir="auto"><strong>核心概念：</strong> 社會是否正在把每個人塑造成相同的樣子？</p><p id="41a21566-a720-80cc-91e5-d06af7fe782a" class="" dir="auto">可以探討：</p><ul id="41a21566-a720-8014-ab5f-c51185a0ebf2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">社會對成功的既定標準。</li></ul><ul id="41a21566-a720-8037-9973-cf89e0b0d182" class="bulleted-list" dir="auto"><li style="list-style-type:disc">學歷、職業、收入等外在評價。</li></ul><ul id="41a21566-a720-804f-9c49-cdcc51c1d6f4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">人們為了符合期待而改變自己。</li></ul><ul id="41a21566-a720-8019-b046-fec9416eb93f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">個體差異是否逐漸消失。</li></ul><p id="41a21566-a720-80d5-8a7c-edad257ce2cf" class="" dir="auto"><strong>② 注意力的失竊</strong></p><p id="41a21566-a720-806a-ae6a-d93537ae4fd9" class="" dir="auto"><strong>核心概念：</strong> 我們是否還能自主決定自己的注意力？</p><p id="41a21566-a720-80ce-ae0b-c2e4f58a63d8" class="" dir="auto">可以探討：</p><ul id="41a21566-a720-80b0-ad56-f83f80c2a70b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">社群媒體的資訊轟炸。</li></ul><ul id="41a21566-a720-8068-9add-f0ccf52e5419" class="bulleted-list" dir="auto"><li style="list-style-type:disc">短影音與快速內容。</li></ul><ul id="41a21566-a720-8091-9c4c-e58de3d14cf9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">演算法推薦。</li></ul><ul id="41a21566-a720-80e0-8653-c6304bbc3283" class="bulleted-list" dir="auto"><li style="list-style-type:disc">注意力被不斷切割。</li></ul><p id="41a21566-a720-802b-8d9e-f3ac5dac1246" class="" dir="auto"><strong>③ 情緒的隱形勞動</strong></p><p id="41a21566-a720-8034-8b78-fee54d276036" class="" dir="auto"><strong>核心概念：</strong> 人們除了完成工作，是否還必須花費大量心力管理自己的情緒？</p><p id="41a21566-a720-8064-a772-e35282745838" class="" dir="auto">可以探討：</p><ul id="41a21566-a720-80c5-912b-c993514712f2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">必須保持微笑。</li></ul><ul id="41a21566-a720-801f-8fe5-cd0a24b5c458" class="bulleted-list" dir="auto"><li style="list-style-type:disc">隱藏負面情緒。</li></ul><ul id="41a21566-a720-80cb-a4f3-d03101ebb938" class="bulleted-list" dir="auto"><li style="list-style-type:disc">為了維持人際關係而壓抑自己。</li></ul><ul id="41a21566-a720-808a-9485-fd258bceb1c6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">看不見的情緒付出。</li></ul><p id="41a21566-a720-80f4-89e7-c98508d3fdc7" class="" dir="auto">其他曾討論的方向：</p><ul id="41a21566-a720-8031-965d-dea5295a3bf1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">努力的幻覺</li></ul><ul id="41a21566-a720-8087-b550-ccec53393ac2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">休息的罪惡感</li></ul><ul id="41a21566-a720-80cf-87cf-d7e81de766ad" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不完整的人生</li></ul><ul id="41a21566-a720-80c8-8b1c-fe012cbaaeb1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">無聊的消失</li></ul><ul id="41a21566-a720-803e-87a4-c448c106a799" class="bulleted-list" dir="auto"><li style="list-style-type:disc">生活比較</li></ul><ul id="41a21566-a720-8044-a598-f90f254639ba" class="bulleted-list" dir="auto"><li style="list-style-type:disc">與人連結卻感到孤獨</li></ul><h1 id="41a21566-a720-80e7-91b9-e177a5950cac" class="" dir="auto"><strong>PART 3｜平面設計類型研究</strong></h1><p id="41a21566-a720-80f9-89d9-feca73bc781a" class="" dir="auto">除了海報，視覺傳達設計還有很多不同的表現形式。</p><p id="41a21566-a720-80d2-add9-f49d3253c5f4" class="" dir="auto"><strong>1. 印刷廣告</strong></p><p id="41a21566-a720-8011-81b7-d8298c890c99" class="" dir="auto">可以設計：</p><ul id="41a21566-a720-80d7-b4f9-f0fba8e129ea" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品牌形象廣告</li></ul><ul id="41a21566-a720-809e-8ce6-c70a5271e59b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">商品廣告</li></ul><ul id="41a21566-a720-80c2-94e4-e37c7ac66672" class="bulleted-list" dir="auto"><li style="list-style-type:disc">公益廣告</li></ul><ul id="41a21566-a720-802c-9ec1-f2ca38858f9a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">社會議題廣告</li></ul><ul id="41a21566-a720-8040-9756-dea2d5d07fe0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">活動宣傳廣告</li></ul><ul id="41a21566-a720-80a6-91e5-d1d7733583f3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">觀光旅遊廣告</li></ul><ul id="41a21566-a720-80df-9783-f35492370335" class="bulleted-list" dir="auto"><li style="list-style-type:disc">招募廣告</li></ul><p id="41a21566-a720-8073-89b1-e128662c370c" class="" dir="auto"><strong>廣告作品一定要有真正的委託對象嗎？</strong></p><p id="41a21566-a720-80c5-988a-c4501c6d96a8" class="" dir="auto">不一定。</p><p id="41a21566-a720-800d-a96e-c70ce46a9611" class="" dir="auto">學生可以自行設定企劃與廣告主題，主要有三種方式：</p><ol type="1" id="41a21566-a720-8048-85a9-cca13adece69" class="numbered-list" start="1" dir="auto"><li><strong>公益／社會議題廣告：</strong> 例如減少浪費、環境保護、心理健康。</li></ol><ol type="1" id="41a21566-a720-80d2-bbe0-c3b75f554e0b" class="numbered-list" start="2" dir="auto"><li><strong>虛構品牌廣告：</strong> 自己創造品牌，再替品牌設計廣告。</li></ol><ol type="1" id="41a21566-a720-8063-8957-fd7ddc6d2671" class="numbered-list" start="3" dir="auto"><li><strong>既有品牌概念提案：</strong> 替真實品牌提出自己的創意構想，但要清楚註明是學生概念作品，並非官方委託。</li></ol><p id="41a21566-a720-807c-b20a-c5f09984fa04" class="" dir="auto"><strong>2. 書籍與編輯設計</strong></p><ul id="41a21566-a720-8078-bb9a-c97f8cb809b2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">書籍封面</li></ul><ul id="41a21566-a720-80ba-a266-f40bf0ae2460" class="bulleted-list" dir="auto"><li style="list-style-type:disc">整本書籍編排</li></ul><ul id="41a21566-a720-80ec-80c0-d90a36ea62e7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">雜誌設計</li></ul><ul id="41a21566-a720-809e-9621-c563af954c9e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">特刊</li></ul><ul id="41a21566-a720-8085-a4b7-f289a03d8e63" class="bulleted-list" dir="auto"><li style="list-style-type:disc">文化出版品</li></ul><ul id="41a21566-a720-8012-809f-ff835786245d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">數位出版品</li></ul><ul id="41a21566-a720-8036-84d1-d527803d20be" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圖文編輯設計</li></ul><p id="41a21566-a720-80da-af0a-c3ad5afb5109" class="" dir="auto"><strong>3. 型錄與手冊設計</strong></p><ul id="41a21566-a720-80f1-b433-d50bf864ffd1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">商品型錄</li></ul><ul id="41a21566-a720-80c1-9a5a-e586f8411b8c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品牌型錄</li></ul><ul id="41a21566-a720-8069-ac75-d7160fe3c065" class="bulleted-list" dir="auto"><li style="list-style-type:disc">展覽手冊</li></ul><ul id="41a21566-a720-806f-8c71-d42ff34fed54" class="bulleted-list" dir="auto"><li style="list-style-type:disc">活動手冊</li></ul><ul id="41a21566-a720-8018-9a1f-d231ebdbfb49" class="bulleted-list" dir="auto"><li style="list-style-type:disc">旅遊指南</li></ul><ul id="41a21566-a720-80b5-b134-cb930f1a6078" class="bulleted-list" dir="auto"><li style="list-style-type:disc">產品使用說明書</li></ul><ul id="41a21566-a720-80ea-a72d-fcdad6bbe18a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">年報</li></ul><ul id="41a21566-a720-80ed-b4b0-db344ecc5c77" class="bulleted-list" dir="auto"><li style="list-style-type:disc">資訊圖表</li></ul><p id="41a21566-a720-8096-bc79-fdfe92acc4ae" class="" dir="auto"><strong>4. 識別設計</strong></p><ul id="41a21566-a720-80f0-8b3c-d333d85822dc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Logo 設計</li></ul><ul id="41a21566-a720-8061-b264-d89c2796d35c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">企業識別系統 CI</li></ul><ul id="41a21566-a720-809b-a2b8-d5fb4e1d1b91" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品牌識別系統</li></ul><ul id="41a21566-a720-80cf-8323-d1cc5780f195" class="bulleted-list" dir="auto"><li style="list-style-type:disc">活動識別</li></ul><ul id="41a21566-a720-80ee-8cca-cd10c4bba180" class="bulleted-list" dir="auto"><li style="list-style-type:disc">數位識別</li></ul><ul id="41a21566-a720-8010-8948-f3f232fee2ca" class="bulleted-list" dir="auto"><li style="list-style-type:disc">環境指標設計</li></ul><p id="41a21566-a720-8022-be6c-cb33546e6280" class="" dir="auto"><strong>Logo 與識別設計的差別</strong></p><p id="41a21566-a720-80b6-a770-e0a7a6478970" class="" dir="auto"><strong>Logo：</strong> 品牌的標誌，是品牌識別的一部分。</p><p id="41a21566-a720-80f3-927e-dbf623ab27ed" class="" dir="auto"><strong>品牌識別系統：</strong> 不只有 Logo，還包含一整套能夠維持品牌一致性的視覺規範。</p><p id="41a21566-a720-8070-a25b-e55c88ee1aa6" class="" dir="auto">例如：</p><ul id="41a21566-a720-8040-89da-e2309888289d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品牌 Logo</li></ul><ul id="41a21566-a720-800e-af96-c52215f2da36" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中英文標準字</li></ul><ul id="41a21566-a720-80a9-9d4b-c7420904db35" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品牌色彩</li></ul><ul id="41a21566-a720-80ba-bedc-d4e7bfba4055" class="bulleted-list" dir="auto"><li style="list-style-type:disc">標準字體</li></ul><ul id="41a21566-a720-8088-81a1-cf5efa415b49" class="bulleted-list" dir="auto"><li style="list-style-type:disc">輔助圖形</li></ul><ul id="41a21566-a720-80e2-ade6-c2d6fca17914" class="bulleted-list" dir="auto"><li style="list-style-type:disc">名片</li></ul><ul id="41a21566-a720-8073-a606-cd3d203bca1c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">信封、信紙</li></ul><ul id="41a21566-a720-80b1-b102-dcd0e9531640" class="bulleted-list" dir="auto"><li style="list-style-type:disc">包裝</li></ul><ul id="41a21566-a720-80fa-aeeb-d7dd450335d6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">菜單</li></ul><ul id="41a21566-a720-80ec-aaee-e2edba17b8b4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">店面招牌</li></ul><ul id="41a21566-a720-80f6-adb6-c213b499859e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">社群版型</li></ul><p id="41a21566-a720-8068-9a0a-cf38bd54bd44" class="" dir="auto">因此，若以 Logo 為起點，進一步發展完整的品牌識別系統，就很適合朝識別設計類發展。</p><h1 id="41a21566-a720-802e-9713-dd591fe31906" class="" dir="auto"><strong>PART 4｜冰菓日常 ICE &amp; DAYS 品牌企劃</strong></h1><h1 id="41a21566-a720-80da-94ee-eb2ffd012765" class="" dir="auto"><strong>1. 品牌基本設定</strong></h1><table id="41a21566-a720-80f7-8fd4-cd28d3ed6fa5" class="simple-table" dir="ltr"><tbody><tr id="41a21566-a720-8042-ba64-ca20a738e196" dir="ltr"><td id="Pdge" class=""><strong>項目</strong></td><td id="U[C]" class=""><strong>品牌設定</strong></td></tr><tr id="41a21566-a720-8026-a603-f7ff30c336b4" dir="ltr"><td id="Pdge" class="">品牌名稱</td><td id="U[C]" class="">冰菓日常</td></tr><tr id="41a21566-a720-80ae-8734-f0062b888f0f" dir="ltr"><td id="Pdge" class="">英文名稱</td><td id="U[C]" class="">ICE &amp; DAYS</td></tr><tr id="41a21566-a720-80ec-ba4d-c8421e2ab341" dir="ltr"><td id="Pdge" class="">產業類型</td><td id="U[C]" class="">台灣傳統刨冰店</td></tr><tr id="41a21566-a720-80ce-a18f-fa65eb308f39" dir="ltr"><td id="Pdge" class="">品牌風格</td><td id="U[C]" class="">日系清新、舒服、可愛</td></tr><tr id="41a21566-a720-80cc-8831-c0058ce311ad" dir="ltr"><td id="Pdge" class="">品牌個性</td><td id="U[C]" class="">親切、自然、簡單、有生活感</td></tr><tr id="41a21566-a720-80c7-a659-e0e7d98b4864" dir="ltr"><td id="Pdge" class="">主要產品</td><td id="U[C]" class="">台灣傳統刨冰</td></tr><tr id="41a21566-a720-8053-9c89-de477f8df983" dir="ltr"><td id="Pdge" class="">視覺方向</td><td id="U[C]" class="">低彩度、留白、手繪感</td></tr></tbody></table><p id="41a21566-a720-80d0-9a44-ce6f75c931b0" class="" dir="auto"><strong>品牌定位</strong></p><p id="41a21566-a720-8016-85dd-d240e6defd43" class="" dir="auto">以台灣傳統刨冰為主角，結合日系清新的生活美學，重新呈現日常甜品的魅力。</p><p id="41a21566-a720-8078-a82a-fb093d3ecad3" class="" dir="auto"><strong>品牌核心概念</strong></p><p id="41a21566-a720-8071-afc2-daade28498a5" class="" dir="auto">「冰菓日常」希望讓刨冰不只是炎熱天氣中的消暑甜品，而是生活中隨時都能享受的小小幸福。</p><p id="41a21566-a720-8002-b767-fe982ebc56ec" class="" dir="auto">可以使用的品牌標語：</p><p id="41a21566-a720-804c-a5b9-ea6ae2f25a83" class="" dir="auto"><strong>一碗冰，剛剛好的日常。</strong></p><p id="41a21566-a720-806f-a4c5-d6da0f5a50b3" class="" dir="auto"><strong>視覺關鍵字</strong></p><ul id="41a21566-a720-801a-bc53-ce62091fc0cf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">日系</li></ul><ul id="41a21566-a720-80df-9d0d-d7ccffca4ee0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">清新</li></ul><ul id="41a21566-a720-80c4-8df3-d1e152d9fe44" class="bulleted-list" dir="auto"><li style="list-style-type:disc">可愛</li></ul><ul id="41a21566-a720-8005-8a78-e677c0482bfb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">留白</li></ul><ul id="41a21566-a720-806b-aa8f-fadaaf84830a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">低彩度</li></ul><ul id="41a21566-a720-8070-a7cb-ca24365bc433" class="bulleted-list" dir="auto"><li style="list-style-type:disc">生活感</li></ul><ul id="41a21566-a720-80e2-b5c4-c278ceaea7fc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">親切</li></ul><ul id="41a21566-a720-8022-888c-f153a928fe4a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">手繪感</li></ul><h1 id="41a21566-a720-8009-9778-eae378506946" class="" dir="auto"><strong>PART 5｜Logo 設計發展</strong></h1><p id="41a21566-a720-80a9-a787-d669da2f2f03" class="" dir="auto"><strong>1. Logo 的主要構成</strong></p><p id="41a21566-a720-804e-9eb9-f921d5e0c7cb" class="" dir="auto">Logo 由三個主要元素組成：</p><ol type="1" id="41a21566-a720-8096-8fca-c60fafda4dbd" class="numbered-list" start="1" dir="auto"><li>刨冰碗：代表品牌的主要產品。</li></ol><ol type="1" id="41a21566-a720-808d-8f05-d738f4788a65" class="numbered-list" start="2" dir="auto"><li>湯匙：增加刨冰的辨識度。</li></ol><ol type="1" id="41a21566-a720-809a-9a4b-e6a0bbb1f002" class="numbered-list" start="3" dir="auto"><li>中英文品牌名稱：ICE &amp; DAYS、冰菓日常。</li></ol><p id="41a21566-a720-80be-81f9-f5852fa4b2db" class="" dir="auto"><strong>設計特色</strong></p><ul id="41a21566-a720-80ec-bb34-f265e3475ee3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用簡單的黑色手繪線條。</li></ul><ul id="41a21566-a720-8079-8f76-c43e7ea89240" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不採用過度寫實的刨冰插畫。</li></ul><ul id="41a21566-a720-80f6-a5e0-c37855eef297" class="bulleted-list" dir="auto"><li style="list-style-type:disc">將英文 ICE &amp; DAYS 放進碗的內部。</li></ul><ul id="41a21566-a720-806c-8c68-ee65bdc0bbb3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中文「冰菓日常」放在圖像下方。</li></ul><ul id="41a21566-a720-8045-a031-eb019ba7df77" class="bulleted-list" dir="auto"><li style="list-style-type:disc">整體呈現簡單、可愛、親切的感覺。</li></ul><p id="41a21566-a720-8007-b9bd-f87a80cc7f85" class="" dir="auto"><strong>2. Logo 修改過程</strong></p><p id="41a21566-a720-80b0-8043-dfbf5a145c3d" class="" dir="auto"><strong>第一版</strong></p><p id="41a21566-a720-80a9-a163-ca7b75a8d617" class="" dir="auto">原本 Logo 下方有一條短橫線，中文名稱與圖像之間的距離較大。</p><p id="41a21566-a720-80dc-8e9b-cdb3f38d616e" class="" dir="auto">當時發現的問題：</p><ul id="41a21566-a720-8071-9c2e-de12fcd61285" class="bulleted-list" dir="auto"><li style="list-style-type:disc">上方圖像的視覺份量較重。</li></ul><ul id="41a21566-a720-802f-88f9-d5e310395ea0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中文與圖像有些分離。</li></ul><ul id="41a21566-a720-8032-88bf-ec297ed5695b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">兩者看起來像不同的設計元素。</li></ul><p id="41a21566-a720-80f3-bcff-d0ac147173ef" class="" dir="auto"><strong>第二版</strong></p><p id="41a21566-a720-80c8-8d0b-df14d2b1ee5d" class="" dir="auto">進行以下調整：</p><ul id="41a21566-a720-8056-8868-e8ab8b3433c1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">拿掉碗下方的短橫線。</li></ul><ul id="41a21566-a720-800a-9789-fb4758d8ca91" class="bulleted-list" dir="auto"><li style="list-style-type:disc">縮短圖像與中文之間的距離。</li></ul><ul id="41a21566-a720-8035-b722-c670646ebd66" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中文恢復較厚實的字重。</li></ul><ul id="41a21566-a720-8011-8e6d-f255db12bfa0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓中文名稱與手繪圖像更接近。</li></ul><p id="41a21566-a720-80b7-a4a0-c49d80c8c056" class="" dir="auto"><strong>修改後的結論</strong></p><p id="41a21566-a720-8069-b392-d48b55a3d1ba" class="" dir="auto">中文字變細不一定會讓整體更協調。</p><p id="41a21566-a720-8060-9966-c95236cb49d2" class="" dir="auto">因為：</p><ul id="41a21566-a720-805c-9c20-d2942e5880e8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圖像本身是粗細不完全一致的手繪線條。</li></ul><ul id="41a21566-a720-8014-a446-f41df026ba44" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中文字體是比較工整、規律的圓潤字體。</li></ul><ul id="41a21566-a720-807f-9be2-c06c8bc8043a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">如果中文字太細，兩者的視覺性格反而會產生更大的差異。</li></ul><p id="41a21566-a720-8035-a04a-dc2128e58a5f" class="" dir="auto">因此，最後決定保留比較厚實的中文字重。</p><p id="41a21566-a720-80ae-b4f8-e92c81c87aa5" class="" dir="auto"><strong>最後建議的 Logo 方向</strong></p><ul id="41a21566-a720-8078-9682-de0fca197901" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保留手繪刨冰碗。</li></ul><ul id="41a21566-a720-80b9-b257-fe8a8797d0d6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保留湯匙。</li></ul><ul id="41a21566-a720-8058-bbdc-d81ae2875b5d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保留中英文組合。</li></ul><ul id="41a21566-a720-8024-b6d4-cfff13e0c22e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不需要大幅重新設計。</li></ul><ul id="41a21566-a720-8022-b60b-f45b37500f41" class="bulleted-list" dir="auto"><li style="list-style-type:disc">後續將重點放在色彩與品牌輔助圖形。</li></ul><h1 id="41a21566-a720-80bb-890c-c100a622007f" class="" dir="auto"><strong>PART 6｜品牌色彩與輔助圖形</strong></h1><p id="41a21566-a720-80f9-accb-c2c5009b4f0b" class="" dir="auto"><strong>1. 品牌色彩</strong></p><p id="41a21566-a720-8063-9f10-f9c3c14b4d5c" class="" dir="auto">最後選擇三種低彩度顏色：</p><table id="41a21566-a720-805a-a3bb-ddeabd41c59b" class="simple-table" dir="ltr"><tbody><tr id="41a21566-a720-804d-b1d1-ca0cf7f3d38a" dir="ltr"><td id="KwsX" class=""><strong>顏色</strong></td><td id="whhN" class=""><strong>色彩印象</strong></td><td id="q~pg" class=""><strong>適合用途</strong></td></tr><tr id="41a21566-a720-8028-a76b-c4a1eb827eb9" dir="ltr"><td id="KwsX" class="">鼠尾草綠</td><td id="whhN" class="">自然、清新、舒服</td><td id="q~pg" class="">特色刨冰</td></tr><tr id="41a21566-a720-80ec-9791-d1a8fd3c4f01" dir="ltr"><td id="KwsX" class="">霧感淺藍</td><td id="whhN" class="">清爽、冰涼、乾淨</td><td id="q~pg" class="">水果刨冰</td></tr><tr id="41a21566-a720-80bf-ad2a-dee480c47fb5" dir="ltr"><td id="KwsX" class="">紅豆棕</td><td id="whhN" class="">溫暖、傳統、甜品感</td><td id="q~pg" class="">經典刨冰</td></tr></tbody></table><p id="41a21566-a720-80d6-ac8b-d59aaa31b01b" class="" dir="auto">整體搭配奶油白或偏暖白色背景。</p><p id="41a21566-a720-80eb-8ec8-c5a5e1505256" class="" dir="auto"><strong>色彩使用原則</strong></p><ul id="41a21566-a720-80c0-becc-e8173fc4455d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不需要把三種顏色全部塞進同一個 Logo。</li></ul><ul id="41a21566-a720-80be-b05d-fe65ddcd3cd2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">可以分別製作三種 Logo 配色版本。</li></ul><ul id="41a21566-a720-808f-9547-c116a6438b01" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓不同顏色應用在不同品牌項目。</li></ul><ul id="41a21566-a720-802c-a367-e889159f7f8c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保留低彩度，不要使用過度鮮豔的顏色。</li></ul><p id="41a21566-a720-8066-9363-c6027cc4ed8c" class="" dir="auto"><strong>2. 輔助圖形方向</strong></p><p id="41a21566-a720-80b6-b442-e96e999dcc87" class="" dir="auto">輔助圖形以刨冰與台灣傳統配料為發想。</p><p id="41a21566-a720-8022-83a7-f0fee637adf3" class="" dir="auto"><strong>從刨冰本身延伸</strong></p><table id="41a21566-a720-8090-9577-fdf33d81bee0" class="simple-table" dir="ltr"><tbody><tr id="41a21566-a720-8085-98bf-c3debbc56c98" dir="ltr"><td id="|dZ~" class=""><strong>圖形</strong></td><td id="f|^b" class=""><strong>設計方式</strong></td><td id="HPF:" class=""><strong>應用</strong></td></tr><tr id="41a21566-a720-8033-934c-e6fccb57e013" dir="ltr"><td id="|dZ~" class="">冰山線條</td><td id="f|^b" class="">簡化刨冰頂部的起伏輪廓</td><td id="HPF:" class="">分隔線、包裝</td></tr><tr id="41a21566-a720-80f4-adcc-f46b7cf518c9" dir="ltr"><td id="|dZ~" class="">小湯匙</td><td id="f|^b" class="">設計不同角度的湯匙</td><td id="HPF:" class="">貼紙、集點卡</td></tr><tr id="41a21566-a720-8012-bb07-d30b2884b6cc" dir="ltr"><td id="|dZ~" class="">冰碗輪廓</td><td id="f|^b" class="">抽出 Logo 中的碗型</td><td id="HPF:" class="">紙袋、菜單</td></tr></tbody></table><p id="41a21566-a720-8066-ad5a-f4c64babfe2f" class="" dir="auto"><strong>從台灣傳統配料延伸</strong></p><table id="41a21566-a720-801e-8547-f598303b6a6e" class="simple-table" dir="ltr"><tbody><tr id="41a21566-a720-80c6-adf0-d1c1f4c25667" dir="ltr"><td id="TcHk" class=""><strong>配料</strong></td><td id="HC\a" class=""><strong>圖形設計方向</strong></td></tr><tr id="41a21566-a720-806b-867d-ef6c34c6c61c" dir="ltr"><td id="TcHk" class="">紅豆</td><td id="HC\a" class="">圓形、小豆子</td></tr><tr id="41a21566-a720-80c1-8aff-c9007a5d8d60" dir="ltr"><td id="TcHk" class="">芋頭</td><td id="HC\a" class="">不規則方塊</td></tr><tr id="41a21566-a720-80b0-8f97-e333e0c95725" dir="ltr"><td id="TcHk" class="">仙草</td><td id="HC\a" class="">圓角方形</td></tr><tr id="41a21566-a720-8099-85b2-d26dceffd5ed" dir="ltr"><td id="TcHk" class="">花生</td><td id="HC\a" class="">橢圓形</td></tr><tr id="41a21566-a720-80e3-9e00-d46b62e73970" dir="ltr"><td id="TcHk" class="">粉粿</td><td id="HC\a" class="">半透明方塊</td></tr></tbody></table><p id="41a21566-a720-8009-b69b-f56b98fbd81c" class="" dir="auto"><strong>最推薦先發展的五種圖形</strong></p><ul id="41a21566-a720-80c3-9a04-c81fc5abb512" class="bulleted-list" dir="auto"><li style="list-style-type:disc">冰山</li></ul><ul id="41a21566-a720-8044-bf00-cc5c949cdc7b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">湯匙</li></ul><ul id="41a21566-a720-8084-b70e-cdb98a23f3e2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">紅豆</li></ul><ul id="41a21566-a720-8006-ae20-c3b55c07e684" class="bulleted-list" dir="auto"><li style="list-style-type:disc">芋頭</li></ul><ul id="41a21566-a720-8088-bd4c-d847f628b7e4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">仙草</li></ul><p id="41a21566-a720-801b-8cf5-c54dfa4258af" class="" dir="auto"><strong>輔助圖形設計原則</strong></p><ul id="41a21566-a720-80ba-aed0-d38c5c91e226" class="bulleted-list" dir="auto"><li style="list-style-type:disc">延續 Logo 的粗線條手繪感。</li></ul><ul id="41a21566-a720-8067-9e43-f2f3f2f36bab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保留一點不規則的自然感。</li></ul><ul id="41a21566-a720-8024-bd39-f871a395b4d6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不需要畫得太寫實。</li></ul><ul id="41a21566-a720-807c-87ec-f67afa319885" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用品牌三色作為輔助配色。</li></ul><ul id="41a21566-a720-80fd-b782-fbeb5cac0785" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圖形可以獨立使用，也可以重複排列成圖案。</li></ul><p id="41a21566-a720-8018-ab17-f4e50864f6eb" class="" dir="auto"><strong>輔助圖形應用</strong></p><ul id="41a21566-a720-80b1-9413-e540dc53e060" class="bulleted-list" dir="auto"><li style="list-style-type:disc">菜單配料小圖示</li></ul><ul id="41a21566-a720-80cd-874b-d9b1bc7310e2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">紙袋底紋</li></ul><ul id="41a21566-a720-8097-939c-e7a7c2af8ddf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">貼紙</li></ul><ul id="41a21566-a720-80b7-ab7a-ef231acdc377" class="bulleted-list" dir="auto"><li style="list-style-type:disc">社群貼文</li></ul><ul id="41a21566-a720-808f-83fb-cfe5947b4c6b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">季節限定海報</li></ul><h1 id="41a21566-a720-805e-b342-fbad916da4be" class="" dir="auto"><strong>PART 7｜名片設計</strong></h1><p id="41a21566-a720-806c-b877-d5112f947b77" class="" dir="auto"><strong>1. 名片設計概念</strong></p><p id="41a21566-a720-8000-8935-e09c918c5ffa" class="" dir="auto">名片採用雙面設計，並以品牌 Logo 為核心。</p><p id="41a21566-a720-80dd-b5ef-ed412d288679" class="" dir="auto"><strong>正面</strong></p><ul id="41a21566-a720-8014-8ed5-c7a7e5c05386" class="bulleted-list" dir="auto"><li style="list-style-type:disc">只放 Logo。</li></ul><ul id="41a21566-a720-8035-8314-efdac02d8e23" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Logo 置中。</li></ul><ul id="41a21566-a720-80bc-b2a1-cdbd418f1991" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不增加其他插畫或裝飾。</li></ul><ul id="41a21566-a720-808a-b088-d4885fd32d3b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保留大量留白。</li></ul><p id="41a21566-a720-80ec-acf1-f1524032c999" class="" dir="auto"><strong>背面</strong></p><ul id="41a21566-a720-80b4-b3fa-c592eac23583" class="bulleted-list" dir="auto"><li style="list-style-type:disc">只放 Logo 與店家資訊。</li></ul><ul id="41a21566-a720-80f3-8ea6-c364ba3a3b4d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不加入額外圖案。</li></ul><ul id="41a21566-a720-80e1-8da4-c708fad9aa68" class="bulleted-list" dir="auto"><li style="list-style-type:disc">店家資訊包含地址、電話、Instagram。</li></ul><p id="41a21566-a720-802c-8898-e207a58f08fc" class="" dir="auto"><strong>2. 名片造型</strong></p><p id="41a21566-a720-8029-936d-ef58cc089781" class="" dir="auto">最後自行設計了上方為圓弧形、下方為直線的特殊名片造型。</p><p id="41a21566-a720-8090-aa61-c9e88e916da5" class="" dir="auto"><strong>設計特色</strong></p><ul id="41a21566-a720-8015-ae22-f7796ba7d155" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不使用一般矩形名片。</li></ul><ul id="41a21566-a720-80a6-ab91-d38f2ed9194e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">上方圓弧造型讓名片更有特色。</li></ul><ul id="41a21566-a720-8083-8039-f556a75ebeb6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">造型帶有日系小店的感覺。</li></ul><ul id="41a21566-a720-808e-88db-f6cdbd3cd057" class="bulleted-list" dir="auto"><li style="list-style-type:disc">與甜品、冰碗的圓潤印象有所呼應。</li></ul><p id="41a21566-a720-80d6-a4d4-f59ffe6d07e2" class="" dir="auto"><strong>3. 名片設計建議</strong></p><ul id="41a21566-a720-802c-8064-c129a5908f0f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">正面 Logo 可以醒目呈現。</li></ul><ul id="41a21566-a720-80fa-85c4-c1eb7c7f617b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">背面 Logo 不宜過小。</li></ul><ul id="41a21566-a720-803e-9d94-e2db7811ad7a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">地址、電話、Instagram 的圖示與文字需要統一對齊。</li></ul><ul id="41a21566-a720-801d-af95-d548ac36d565" class="bulleted-list" dir="auto"><li style="list-style-type:disc">可以使用奶油米白作為紙張底色。</li></ul><ul id="41a21566-a720-80d7-ab86-ce724c6650ec" class="bulleted-list" dir="auto"><li style="list-style-type:disc">特殊裁切需要注意印刷成本與安全距離。</li></ul><p id="41a21566-a720-80aa-82f8-fcb5381172f1" class="" dir="auto"><strong>名片應用的設計方向</strong></p><p id="41a21566-a720-80fa-9ace-da707a3bc879" class="" dir="auto">正面負責品牌形象，背面負責資訊傳達。</p><h1 id="41a21566-a720-8026-913c-fc0a14e4fa19" class="" dir="auto"><strong>PART 8｜菜單設計</strong></h1><p id="41a21566-a720-80c2-aff3-dde059af559f" class="" dir="auto"><strong>1. 菜單基本資訊</strong></p><p id="41a21566-a720-802e-b494-e35ff60f549c" class="" dir="auto">因為菜單是在店內使用，所以不需要另外放地址、電話、營業時間等店家資訊。</p><p id="41a21566-a720-80e2-b02d-d5849f7279c0" class="" dir="auto">目前菜單包含：</p><ul id="41a21566-a720-803e-8271-de83b1a9c451" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品牌 Logo</li></ul><ul id="41a21566-a720-800b-a0a2-e722ba94dfa9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">MENU 標題</li></ul><ul id="41a21566-a720-8096-b84b-d90bf5d01a84" class="bulleted-list" dir="auto"><li style="list-style-type:disc">冰品分類</li></ul><ul id="41a21566-a720-80da-9f85-f5a4902f04e2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品項名稱</li></ul><ul id="41a21566-a720-8051-8a6d-da8abde755ab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">價格</li></ul><ul id="41a21566-a720-80cf-aa47-cadb70b076e4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">加料資訊</li></ul><ul id="41a21566-a720-8049-a281-f1a1a51ab39f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">配料售完備註</li></ul><p id="41a21566-a720-8016-8e31-d79e547b9c57" class="" dir="auto"><strong>2. 菜單品項規劃</strong></p><p id="41a21566-a720-808e-8fb0-c6900596d39f" class="" dir="auto"><strong>CLASSIC｜經典刨冰</strong></p><table id="41a21566-a720-80ef-87b6-d095bf3ed731" class="simple-table" dir="ltr"><tbody><tr id="41a21566-a720-80e1-8233-d6cc3ea86073" dir="ltr"><td id="Zz_&gt;" class=""><strong>品項</strong></td><td id="ikt?" class=""><strong>價格</strong></td></tr><tr id="41a21566-a720-807d-adc7-ed6ba5aaa0dd" dir="ltr"><td id="Zz_&gt;" class="">綜合刨冰（可自選 3 種料）</td><td id="ikt?" class="">$70</td></tr><tr id="41a21566-a720-8037-aedf-e78518b49db9" dir="ltr"><td id="Zz_&gt;" class="">紅豆牛奶冰</td><td id="ikt?" class="">$75</td></tr><tr id="41a21566-a720-8094-a860-df469347ec43" dir="ltr"><td id="Zz_&gt;" class="">花生牛奶冰</td><td id="ikt?" class="">$75</td></tr><tr id="41a21566-a720-80f9-b7cd-feafa07a648a" dir="ltr"><td id="Zz_&gt;" class="">芋頭牛奶冰</td><td id="ikt?" class="">$80</td></tr></tbody></table><p id="41a21566-a720-804c-b32c-ef2df407aa09" class="" dir="auto"><strong>FRUIT｜水果刨冰</strong></p><table id="41a21566-a720-806d-b820-e6ca06f1599f" class="simple-table" dir="ltr"><tbody><tr id="41a21566-a720-80d1-990f-fb6f8b48f6ee" dir="ltr"><td id="iTIz" class=""><strong>品項</strong></td><td id="fLUh" class=""><strong>價格</strong></td></tr><tr id="41a21566-a720-80be-a4e9-fb47d68484ec" dir="ltr"><td id="iTIz" class="">鳳梨刨冰</td><td id="fLUh" class="">$100</td></tr><tr id="41a21566-a720-804b-aee3-d21e925b25a7" dir="ltr"><td id="iTIz" class="">芒果牛奶冰</td><td id="fLUh" class="">$120</td></tr><tr id="41a21566-a720-80f0-b0f6-f9b07eb2ff39" dir="ltr"><td id="iTIz" class="">草莓牛奶冰</td><td id="fLUh" class="">$120</td></tr><tr id="41a21566-a720-80e4-980e-e93b8dd305a0" dir="ltr"><td id="iTIz" class="">綜合水果冰</td><td id="fLUh" class="">$130</td></tr></tbody></table><p id="41a21566-a720-802e-8e57-f5f4dcb95625" class="" dir="auto"><strong>SIGNATURE｜特色刨冰</strong></p><table id="41a21566-a720-80fa-aa13-ce65d0b878da" class="simple-table" dir="ltr"><tbody><tr id="41a21566-a720-8042-be55-c0ff1873fc5b" dir="ltr"><td id="@skW" class=""><strong>品項</strong></td><td id="\@qn" class=""><strong>價格</strong></td></tr><tr id="41a21566-a720-8002-a243-e0a8567c3e9f" dir="ltr"><td id="@skW" class="">芋泥奶蓋冰</td><td id="\@qn" class="">$130</td></tr><tr id="41a21566-a720-80ff-92ac-e2ddcd189918" dir="ltr"><td id="@skW" class="">黑糖珍珠牛奶冰</td><td id="\@qn" class="">$140</td></tr><tr id="41a21566-a720-804f-9031-cfe2033401c1" dir="ltr"><td id="@skW" class="">抹茶紅豆冰</td><td id="\@qn" class="">$140</td></tr></tbody></table><p id="41a21566-a720-8074-bf7b-c6e2aa2bd10e" class="" dir="auto"><strong>ADD-ONS｜加料專區</strong></p><table id="41a21566-a720-80e3-aa29-f6d87e82b3e8" class="simple-table" dir="ltr"><tbody><tr id="41a21566-a720-8046-bf96-ed5a2c2974b7" dir="ltr"><td id="uAND" class=""><strong>配料</strong></td><td id="lkxf" class=""><strong>加價</strong></td></tr><tr id="41a21566-a720-8052-a009-e70ec74228ca" dir="ltr"><td id="uAND" class="">紅豆</td><td id="lkxf" class="">+10</td></tr><tr id="41a21566-a720-8034-9468-ee8ec9bc21ab" dir="ltr"><td id="uAND" class="">綠豆</td><td id="lkxf" class="">+10</td></tr><tr id="41a21566-a720-80d5-8d5e-d9243f807a2a" dir="ltr"><td id="uAND" class="">花生</td><td id="lkxf" class="">+10</td></tr><tr id="41a21566-a720-80d8-936a-ec6ede2ab0e3" dir="ltr"><td id="uAND" class="">芋圓</td><td id="lkxf" class="">+15</td></tr><tr id="41a21566-a720-8015-a7bd-dc4fee696c5e" dir="ltr"><td id="uAND" class="">粉粿</td><td id="lkxf" class="">+15</td></tr><tr id="41a21566-a720-807b-9454-d7dcea9e31f4" dir="ltr"><td id="uAND" class="">仙草</td><td id="lkxf" class="">+15</td></tr></tbody></table><p id="41a21566-a720-806c-b7c5-da23ed19c888" class="" dir="auto">以上價格是品牌企劃中的示意價格，並非實際店家售價。</p><p id="41a21566-a720-8018-8175-f28a09b32774" class="" dir="auto"><strong>3. 菜單版面規劃</strong></p><p id="41a21566-a720-8030-b82b-e946c81ed7fe" class="" dir="auto">採用 A4 直式版面。</p><p id="41a21566-a720-8007-985e-e695e0b35eeb" class="" dir="auto">由上至下：</p><ol type="1" id="41a21566-a720-80dc-b18e-da657dd47b62" class="numbered-list" start="1" dir="auto"><li>Logo</li></ol><ol type="1" id="41a21566-a720-8065-bd44-c1e1180ca44a" class="numbered-list" start="2" dir="auto"><li>MENU 標題</li></ol><ol type="1" id="41a21566-a720-80d6-87b7-de5692b3cfb9" class="numbered-list" start="3" dir="auto"><li>分隔線</li></ol><ol type="1" id="41a21566-a720-806c-b93b-cbbc77b91ab8" class="numbered-list" start="4" dir="auto"><li>經典刨冰</li></ol><ol type="1" id="41a21566-a720-802d-ace0-d6fd3b6251ac" class="numbered-list" start="5" dir="auto"><li>水果刨冰</li></ol><ol type="1" id="41a21566-a720-8044-bb31-f1d6cb9db48b" class="numbered-list" start="6" dir="auto"><li>特色刨冰</li></ol><ol type="1" id="41a21566-a720-802b-98fb-d60b58e17c6a" class="numbered-list" start="7" dir="auto"><li>加料專區</li></ol><p id="41a21566-a720-809e-99c0-c57c0a253164" class="" dir="auto"><strong>色彩分類</strong></p><table id="41a21566-a720-8022-a65c-cb131aef5408" class="simple-table" dir="ltr"><tbody><tr id="41a21566-a720-80a0-879c-d30b3796802d" dir="ltr"><td id="`BBY" class=""><strong>分類</strong></td><td id="yRrL" class=""><strong>使用顏色</strong></td></tr><tr id="41a21566-a720-80ad-bb61-c2795742217f" dir="ltr"><td id="`BBY" class="">經典刨冰</td><td id="yRrL" class="">紅豆棕</td></tr><tr id="41a21566-a720-80c5-b1cc-da744ed45f09" dir="ltr"><td id="`BBY" class="">水果刨冰</td><td id="yRrL" class="">霧感淺藍</td></tr><tr id="41a21566-a720-80d1-94f8-d45f00c6fcd8" dir="ltr"><td id="`BBY" class="">特色刨冰</td><td id="yRrL" class="">鼠尾草綠</td></tr><tr id="41a21566-a720-8033-b6d8-ef967b215f76" dir="ltr"><td id="`BBY" class="">加料專區</td><td id="yRrL" class="">低彩度灰紫棕</td></tr></tbody></table><p id="41a21566-a720-809d-b6b6-e865115148ee" class="" dir="auto"><strong>4. 菜單排版建議</strong></p><p id="41a21566-a720-8037-b50e-f4d552da91c8" class="" dir="auto"><strong>已經做得好的地方</strong></p><ul id="41a21566-a720-80a0-922c-cc225dc8b19b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">三種品牌色分別應用在不同分類。</li></ul><ul id="41a21566-a720-80a1-b089-e0704d04a7a2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">分類色塊讓資訊層級更清楚。</li></ul><ul id="41a21566-a720-8004-ae1c-e3ea2a80860d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用點線連接品項和價格，方便閱讀。</li></ul><ul id="41a21566-a720-800f-96b3-edb832910eb9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">A4 直式版面保留足夠留白。</li></ul><ul id="41a21566-a720-8085-a200-edfebad378ae" class="bulleted-list" dir="auto"><li style="list-style-type:disc">整體沒有過度使用裝飾圖案。</li></ul><ul id="41a21566-a720-8024-8390-f4f32f2fa9d8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Logo 與 Menu 標題放在上方，品牌辨識清楚。</li></ul><p id="41a21566-a720-8060-82b9-df5504849148" class="" dir="auto"><strong>後續微調方向</strong></p><ol type="1" id="41a21566-a720-80c0-954e-c586cb8ffa3d" class="numbered-list" start="1" dir="auto"><li>Logo 可以稍微放大約 15～20%，讓品牌更容易被注意。</li></ol><ol type="1" id="41a21566-a720-8080-9a8a-e505c148f11b" class="numbered-list" start="2" dir="auto"><li>Menu 標題下方的虛線可以改細，或調整虛線長度。</li></ol><ol type="1" id="41a21566-a720-8094-bc13-eabf72f4351c" class="numbered-list" start="3" dir="auto"><li>品項之間可以增加少量行距。</li></ol><ol type="1" id="41a21566-a720-80e6-a8c3-d6edef4cb9f9" class="numbered-list" start="4" dir="auto"><li>加料專區可以改成 3 欄 × 2 列，避免全部擠在同一行。</li></ol><ol type="1" id="41a21566-a720-8060-985c-da26ae8b20a0" class="numbered-list" start="5" dir="auto"><li>最下方可以繼續保留留白，不需要為了填滿版面而加入資訊。</li></ol><p id="41a21566-a720-80b3-87a6-cdf39d68b7e1" class="" dir="auto"><strong>菜單設計原則</strong></p><ul id="41a21566-a720-808d-8e22-d7c4888edfa4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中文品名為主，英文分類為輔。</li></ul><ul id="41a21566-a720-8091-92ec-d43a28f81d9f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">價格統一靠右對齊。</li></ul><ul id="41a21566-a720-800d-bb9d-f07c9dda6fec" class="bulleted-list" dir="auto"><li style="list-style-type:disc">三種品牌色作為分類識別。</li></ul><ul id="41a21566-a720-80ea-ac0c-f37a03b790b1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保持清爽，不需要大量商品照片。</li></ul><ul id="41a21566-a720-80c4-8925-cd527ef138b8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">可以使用手繪輔助圖形，但不必每個區域都加入圖案。</li></ul><h1 id="41a21566-a720-80a6-8274-fed3926dbef2" class="" dir="auto"><strong>PART 9｜目前品牌識別的整體成果</strong></h1><p id="41a21566-a720-8028-ab8f-c9f7a94cf30a" class="" dir="auto"><strong>1. 已經完成的項目</strong></p><table id="41a21566-a720-8019-9199-ea3bee206544" class="simple-table" dir="ltr"><tbody><tr id="41a21566-a720-807e-a438-e095fcf469fa" dir="ltr"><td id="Mlr~" class=""><strong>品牌項目</strong></td><td id="hjaA" class=""><strong>目前進度</strong></td></tr><tr id="41a21566-a720-806f-9daf-c383479979b0" dir="ltr"><td id="Mlr~" class="">品牌定位</td><td id="hjaA" class="">已完成初步設定</td></tr><tr id="41a21566-a720-809c-85db-c1c9ddaa438b" dir="ltr"><td id="Mlr~" class="">品牌命名</td><td id="hjaA" class="">冰菓日常 ICE &amp; DAYS</td></tr><tr id="41a21566-a720-8050-a0d3-d64e9deccf82" dir="ltr"><td id="Mlr~" class="">Logo</td><td id="hjaA" class="">已完成初步設計與修改</td></tr><tr id="41a21566-a720-80d3-b6bc-dc5f0809da6d" dir="ltr"><td id="Mlr~" class="">品牌色彩</td><td id="hjaA" class="">已選定三種主色</td></tr><tr id="41a21566-a720-8021-b993-e2e3756bcc4a" dir="ltr"><td id="Mlr~" class="">輔助圖形</td><td id="hjaA" class="">已有發展方向</td></tr><tr id="41a21566-a720-806b-b104-dc45a359e330" dir="ltr"><td id="Mlr~" class="">名片</td><td id="hjaA" class="">已完成設計</td></tr><tr id="41a21566-a720-8096-858f-f0e631dd2ba7" dir="ltr"><td id="Mlr~" class="">菜單</td><td id="hjaA" class="">已完成初步設計與修改</td></tr></tbody></table><p id="41a21566-a720-8082-80f5-e131d4cca7b3" class="" dir="auto"><strong>2. 品牌整體視覺方向</strong></p><p id="41a21566-a720-8002-b255-fc0feed29211" class="" dir="auto"><strong>品牌核心：</strong> 台灣傳統刨冰 × 日系清新生活美學</p><p id="41a21566-a720-80fb-8fcc-ea648d09830f" class="" dir="auto"><strong>視覺特色：</strong></p><ul id="41a21566-a720-8027-ae50-f62fc8d6507c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">手繪線條</li></ul><ul id="41a21566-a720-80ff-8cb0-e95786b14508" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圓潤字體</li></ul><ul id="41a21566-a720-8021-bd50-e3fad95dce85" class="bulleted-list" dir="auto"><li style="list-style-type:disc">低彩度色彩</li></ul><ul id="41a21566-a720-8012-9fba-db14173d16a8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">大量留白</li></ul><ul id="41a21566-a720-808f-adf7-f669e0712017" class="bulleted-list" dir="auto"><li style="list-style-type:disc">簡單圖形</li></ul><ul id="41a21566-a720-8015-aeb1-caff53546e5f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">生活感與親切感</li></ul><p id="41a21566-a720-80a0-9083-fbdc92fa1d3a" class="" dir="auto"><strong>品牌色彩：</strong></p><ul id="41a21566-a720-80d4-95cd-dfd100a9b080" class="bulleted-list" dir="auto"><li style="list-style-type:disc">鼠尾草綠</li></ul><ul id="41a21566-a720-80a6-a9bf-dc8d7c8e48ac" class="bulleted-list" dir="auto"><li style="list-style-type:disc">霧感淺藍</li></ul><ul id="41a21566-a720-80ff-9033-e6466614a9c9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">紅豆棕</li></ul><ul id="41a21566-a720-8044-9492-e4c79f29cc55" class="bulleted-list" dir="auto"><li style="list-style-type:disc">奶油白</li></ul><p id="41a21566-a720-8034-9a5d-fe0fa6c5a060" class="" dir="auto"><strong>品牌個性：</strong></p><ul id="41a21566-a720-8012-977d-cdd7c76be39d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">自然</li></ul><ul id="41a21566-a720-806f-b176-d235448aa7d1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">清新</li></ul><ul id="41a21566-a720-8033-8825-fa245e9e90ed" class="bulleted-list" dir="auto"><li style="list-style-type:disc">可愛</li></ul><ul id="41a21566-a720-8028-904f-e608f6e93c14" class="bulleted-list" dir="auto"><li style="list-style-type:disc">親切</li></ul><ul id="41a21566-a720-80b6-bbbe-e48ea0cbe2f4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">舒服</li></ul><ul id="41a21566-a720-8064-8d33-f649302eeca3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">日常</li></ul><p id="41a21566-a720-8029-8d45-d58e35da50f4" class="" dir="auto"><strong>3. 後續可以繼續發展的項目</strong></p><p id="41a21566-a720-8052-93bd-f02cbc257b9c" class="" dir="auto">如果要把這個品牌整理成完整的識別設計競賽或作品集案例，可以繼續製作：</p><ul id="41a21566-a720-8059-865c-e6ef1665f8c3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品牌標準字與色彩規範</li></ul><ul id="41a21566-a720-8012-a7c3-e0e7608c452a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">輔助圖形完整系統</li></ul><ul id="41a21566-a720-8029-b335-cf871f611354" class="bulleted-list" dir="auto"><li style="list-style-type:disc">店面招牌</li></ul><ul id="41a21566-a720-80be-aac7-e8aa71a4a68c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">外帶紙杯</li></ul><ul id="41a21566-a720-80f3-a323-c17f75a48a27" class="bulleted-list" dir="auto"><li style="list-style-type:disc">外帶紙袋</li></ul><ul id="41a21566-a720-80f6-93be-fd2a146671d2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">包裝貼紙</li></ul><ul id="41a21566-a720-8008-b560-f2057574e598" class="bulleted-list" dir="auto"><li style="list-style-type:disc">集點卡</li></ul><ul id="41a21566-a720-80e8-90e4-cb7dd892f321" class="bulleted-list" dir="auto"><li style="list-style-type:disc">店內海報</li></ul><ul id="41a21566-a720-8070-819b-e3e787b54607" class="bulleted-list" dir="auto"><li style="list-style-type:disc">社群貼文模板</li></ul><ul id="41a21566-a720-8028-bc5e-cf44e7736c8a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品牌識別規範手冊</li></ul><h1 id="41a21566-a720-8090-a887-ef4ff6f6dd4e" class="" dir="auto"><strong>PART 10｜設計過程的核心想法</strong></h1><p id="41a21566-a720-8091-a171-e54feea214b6" class="" dir="auto">這次從設計競賽研究開始，逐漸發展出「冰菓日常 ICE &amp; DAYS」的品牌識別企劃。</p><p id="41a21566-a720-8045-a7d5-ef7d7f0aa581" class="" dir="auto">一開始是想了解學生可以參加什麼設計獎，以及平面設計除了海報之外還有哪些可能性。</p><p id="41a21566-a720-80e0-8f21-f1a7d810d902" class="" dir="auto">後來選擇以台灣傳統刨冰店作為品牌設計題目，並設定「日系清新、舒服」的品牌氣質。</p><p id="41a21566-a720-803a-99d8-fedf26aff218" class="" dir="auto">設計過程中，逐步建立：</p><ol type="1" id="41a21566-a720-80e8-93c1-ee2ec2c5209c" class="numbered-list" start="1" dir="auto"><li>品牌定位與命名。</li></ol><ol type="1" id="41a21566-a720-80c3-b062-d36d4c0bfa48" class="numbered-list" start="2" dir="auto"><li>Logo 圖像與中英文組合。</li></ol><ol type="1" id="41a21566-a720-80f2-abff-e8dcf802a996" class="numbered-list" start="3" dir="auto"><li>品牌色彩。</li></ol><ol type="1" id="41a21566-a720-8010-b201-cb049a183570" class="numbered-list" start="4" dir="auto"><li>輔助圖形。</li></ol><ol type="1" id="41a21566-a720-800c-a6e8-c8a02c7e5417" class="numbered-list" start="5" dir="auto"><li>名片應用。</li></ol><ol type="1" id="41a21566-a720-80b5-8768-e7e490f9db2b" class="numbered-list" start="6" dir="auto"><li>菜單應用。</li></ol><p id="41a21566-a720-80f9-b724-d39c01b1428b" class="" dir="auto">最重要的設計概念是：</p><p id="41a21566-a720-8088-9db4-fce66ac135b4" class="" dir="auto"><strong>以台灣傳統刨冰為核心，透過日系清新的視覺語言，讓傳統甜品呈現出簡單、舒服又具有生活感的品牌形象。</strong></p><p id="41a21566-a720-80ab-89e1-fb0027ed6b9f" class="" dir="auto">這不只是一個 Logo 設計，而是一套逐漸完整品牌識別系統。</p><h1 id="41a21566-a720-80ba-b584-da281bc1f6d3" class="" dir="auto">二、對話連結</h1><p id="41a21566-a720-80df-8889-d5d3dd1d90da" class="" dir="auto"><a href="https://chatgpt.com/share/6afad204-d4a8-83ec-aca4-f6517b4871c7?ogimg=plain">https://chatgpt.com/share/6afad204-d4a8-83ec-aca4-f6517b4871c7?ogimg=plain</a></p><p id="41a21566-a720-80a7-82e1-e053810dc4f8" class="" dir="auto"><a href="https://chatgpt.com/share/6afad360-7be8-83ee-b947-92fcba17fbb8?ogimg=plain">https://chatgpt.com/share/6afad360-7be8-83ee-b947-92fcba17fbb8?ogimg=plain</a></p><h1 id="41a21566-a720-80c8-b41a-d31345bb1b69" class="" dir="auto">三、生成圖卡</h1><figure id="41a21566-a720-80b8-ae8d-d2b078bfbcba" class="image" data-notion-image="EF9A6578-500B-4851-99BF-9A642B420F9B.png" dir="ltr"><a href="EF9A6578-500B-4851-99BF-9A642B420F9B.png"><img style="width:308px" src="EF9A6578-500B-4851-99BF-9A642B420F9B.png"/></a></figure><h1 id="41a21566-a720-80de-a54b-ff75da3e7f87" class="" dir="auto">四、心得</h1><p id="41a21566-a720-80a5-b8e6-c7e09569c46b" class="" dir="auto">AI共學心得與作品製作心得</p><p id="41a21566-a720-80b1-ac61-e5d254aef64e" class="" dir="auto">這次與AI共學一開始請它整理台灣的設計獎的時候，我覺得用AI整理資料真的很快，而且還會整理成表格比較容易看，除了速度很棒之外，也很清楚。此外，它也有幫我分析學生參賽的話不同獎之間的優缺點等，蠻客製化的。後來我也有跟他分享我想做海報設計，它也有提供我很多主題上的建議，還有之前的得獎作品是在做什麼，但我覺得海報設計對我現在來說有點困難，也沒有什麼太多的想法，因此最後決定選品牌識別設計類的。我接著請它幫我做一家冰店的品牌定位，它也整理的很好理解。開始進行設計之後，我先用canva ai請它生成了一個logo，我以為生成完之後每個元素都還可以修改，但發現他仍然是生成一張圖片，我覺得蠻可惜的。後來我就自己設計了一個新的logo，也丟到chat gpt 請它給我一點建議，它針對了英文字母的間距、圖像與中文字之間整體性太低，提供我很多修改方式。再來我開始做名片前，因為我毫無頭緒因此請它先排一個讓我參考，只是它生成的名片不是我想要的風格、有點太多圖案，因為後來我也自己設計了一款名片，設計完之後也有請它給我一點建議。最後是菜單的部分，它也先生成了一張給我，後來我再加以修改，再請它給我可再修改、更接近真實情況會怎麼呈現，也成功產出了設計。最後這次的金星設計獎參賽構思，我為一家冰店設計了一個logo、一個名片和一個菜單，我覺得這個先請AI設計，我再修改，在丟給它讓它提供我建議這個過程，很快速，而且我對設計實際使用的情況還不太了解，但是透過AI我就可以修改我的設計成更實用的層面了，收穫很多。</p><p id="41a21566-a720-80c8-a83f-d5613081bd5f" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
