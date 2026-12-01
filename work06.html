@@ -1,0 +1,815 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>2026台北設計獎作品分析_113507009林采璇</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="41021566-a720-80cc-9091-dc022201eb1e" class="page sans"><header><h1 class="page-title" dir="auto">2026台北設計獎作品分析_113507009林采璇</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h3 id="41021566-a720-8007-9b8b-c0971acb5a0e" class="" dir="auto"><mark class="highlight-orange" data-notion-highlight="orange"><strong>作品分析—媽閣藝術節主視覺</strong></mark></h3><figure id="41321566-a720-8004-b839-c4a3dc59e29d" class="image" data-notion-image="IMG_0374.jpeg" dir="ltr"><a href="IMG_0374.jpeg"><img style="width:354px" src="IMG_0374.jpeg"/></a></figure><p id="41321566-a720-802b-aa1d-f47bb59d47a7" class="" dir="auto"><strong>一、作品基本資料</strong></p><ul id="41321566-a720-80b1-a05b-d03072569a93" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>作品名稱：</strong> 澳門媽閣藝術節主視覺（Barra Slow Festival）</li></ul><ul id="41321566-a720-80d7-87ea-e2f6c92b8e4b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>設計主題：</strong> 結合澳門媽閣地區的傳統文化、歷史與現代城市生活，呈現自在、悠閒的生活步調。</li></ul><ul id="41321566-a720-8011-adcf-deadc0e5624a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>核心概念：</strong> 透過傳統民俗文化的現代轉譯，讓歷史文化與當代生活產生連結。</li></ul><p id="41321566-a720-8026-9bbb-ca65e61ba7ae" class="" dir="auto"><strong>二、作品特色</strong></p><p id="41321566-a720-8069-9d6e-d186ba46fb34" class="" dir="auto"><strong>1. 圖像形式｜幾何化、符號化的插畫</strong></p><ul id="41321566-a720-8083-9e9f-ec069c886b27" class="bulleted-list" dir="auto"><li style="list-style-type:disc">將媽閣廟、船隻等具有地方特色的物件簡化，以幾何圖形重新呈現。</li></ul><ul id="41321566-a720-8083-a90a-e63dcdf20ded" class="bulleted-list" dir="auto"><li style="list-style-type:disc">利用圓形、方形、線條與重複的裝飾細節組成圖像。</li></ul><ul id="41321566-a720-8088-917f-de6e2a65351c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保留物件的辨識度，同時讓整體造型更活潑、具有裝飾性。</li></ul><ul id="41321566-a720-8054-9297-de9908e45b94" class="bulleted-list" dir="auto"><li style="list-style-type:disc">搭配遛狗的人、DJ 等現代生活場景，形成傳統文化與當代生活的對比。</li></ul><p id="41321566-a720-8086-9d66-f300ec681755" class="" dir="auto"><strong>2. 色彩風格｜民間信仰的節慶色系</strong></p><ul id="41321566-a720-80a0-936a-ea2a8a4e9390" class="bulleted-list" dir="auto"><li style="list-style-type:disc">主要使用紅色、橘色、黃色及灰色。</li></ul><ul id="41321566-a720-80b8-bc62-e5c1e2834f83" class="bulleted-list" dir="auto"><li style="list-style-type:disc">紅、橘、黃等暖色容易聯想到台灣及華人社會的民間信仰、廟宇與節慶文化。</li></ul><ul id="41321566-a720-80b7-88cc-f7b10d091590" class="bulleted-list" dir="auto"><li style="list-style-type:disc">鮮明的暖色系營造熱鬧、溫暖、活潑的氛圍。</li></ul><ul id="41321566-a720-8025-8a35-e98ad33baec8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">灰色與米白色適度平衡畫面，避免色彩過於強烈。</li></ul><ul id="41321566-a720-80d8-bbaf-f6cc33132134" class="bulleted-list" dir="auto"><li style="list-style-type:disc">跳脫慢活通常與藍色、綠色等自然色系連結的印象，呈現熱鬧城市中的自在生活。</li></ul><p id="41321566-a720-80a0-afc4-eda6a19ed721" class="" dir="auto"><strong>3. 圓點元素｜城市中的人們</strong></p><ul id="41321566-a720-807e-b435-c092fab5eb5c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">密集散落於畫面各個角落的圓點，象徵城市裡自在生活、悠然行走的人們。</li></ul><ul id="41321566-a720-8056-b5be-fc3d020931e9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圓點的自由分布呼應人們隨處行走的生活狀態。</li></ul><ul id="41321566-a720-80a5-8b90-d8c2d1faac03" class="bulleted-list" dir="auto"><li style="list-style-type:disc">增加畫面的節奏感、層次感與流動性。</li></ul><ul id="41321566-a720-8065-8865-f702c2dc8d03" class="bulleted-list" dir="auto"><li style="list-style-type:disc">將抽象的慢活理念轉化為具體的視覺符號。</li></ul><p id="41321566-a720-8098-b925-e1548de1a1ef" class="" dir="auto"><strong>4. 構圖｜非對稱構圖與自由分布</strong></p><ul id="41321566-a720-809e-b15a-e7f871636d66" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以大型插畫作為視覺重心，第一張以媽閣廟為主，第二張以船隻為主。</li></ul><ul id="41321566-a720-80c4-a583-c8fa81ed5980" class="bulleted-list" dir="auto"><li style="list-style-type:disc">標題分布於畫面上方及周圍，與主圖像交錯排列。</li></ul><ul id="41321566-a720-8073-a143-cf9b3ad558bc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圖像、文字與裝飾元素自由分布，形成不對稱的視覺平衡。</li></ul><ul id="41321566-a720-80a2-8bbe-ed17801d1b9f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">利用點線串連畫面元素，增加視覺的延伸感與流動性。</li></ul><p id="41321566-a720-8035-ac8c-c0da8195c6a2" class="" dir="auto"><strong>5. 排版｜大字標題與模組化資訊編排</strong></p><ul id="41321566-a720-8076-b263-c38c65e80e2e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">將英文標題「Barra Slow Festival」放大，作為主要視覺元素。</li></ul><ul id="41321566-a720-8027-a680-f8335632bffe" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用圓潤、幾何感的無襯線字體，讓文字本身也成為圖像的一部分。</li></ul><ul id="41321566-a720-80ab-ab57-f788f4cf5e49" class="bulleted-list" dir="auto"><li style="list-style-type:disc">混合中英文編排，並穿插直排與橫排，增加版面的變化。</li></ul><ul id="41321566-a720-8094-9ce9-c292b171ff81" class="bulleted-list" dir="auto"><li style="list-style-type:disc">活動日期使用醒目的大字呈現，其他資訊則縮小排列，建立清楚的資訊層級。</li></ul><ul id="41321566-a720-80c1-b9ec-cfcf446be7db" class="bulleted-list" dir="auto"><li style="list-style-type:disc">文字與插畫彼此交錯，讓整張海報更具整體性。</li></ul><p id="41321566-a720-80b0-9337-ce92fc65f833" class="" dir="auto"><strong>6. 情緒氛圍｜活潑、自在、親切、悠閒</strong></p><ul id="41321566-a720-80fa-b753-d54b52530f56" class="bulleted-list" dir="auto"><li style="list-style-type:disc">鮮明的暖色、圓潤字體、幾何插畫與自由的版面配置，打破傳統廟宇文化較為莊嚴、正式的印象。</li></ul><ul id="41321566-a720-80e9-ba4c-def3767016ad" class="bulleted-list" dir="auto"><li style="list-style-type:disc">呈現輕鬆、有趣且充滿生活感的城市氛圍。</li></ul><ul id="41321566-a720-807b-95b4-c55bb5f5498e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓傳統文化不再顯得遙遠，而是親切、容易接近的生活體驗。</li></ul><p id="41321566-a720-8097-8cdc-ecd3998dcaa5" class="" dir="auto"><strong>三、整體設計風格</strong></p><p id="41321566-a720-80fe-801a-f291d458d721" class="" dir="auto"><strong>當代幾何插畫 × 民俗文化意象</strong></p><p id="41321566-a720-807a-b044-cedf43612928" class="" dir="auto">作品融合以下視覺風格：</p><ul id="41321566-a720-8098-9c71-cbc360322241" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>當代幾何插畫：</strong> 使用幾何圖形、簡化角色與鮮明色彩。</li></ul><ul id="41321566-a720-80b3-80f0-faa7587192ee" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>新普普藝術特徵：</strong> 透過鮮豔色彩、日常生活場景與趣味圖像增加視覺吸引力。</li></ul><ul id="41321566-a720-80dc-ba94-de7834e3167e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>當代民俗藝術：</strong> 將傳統文化與地方特色重新詮釋為現代視覺形式。</li></ul><p id="41321566-a720-802b-9b7e-f1b6c63f643b" class="" dir="auto">整體而言，作品以現代幾何插畫與平面設計語言，重新詮釋傳統民俗文化，呈現城市中自在、悠閒又充滿活力的生活樣貌。</p><p id="41321566-a720-8097-adc0-d42cf40c8098" class="" dir="auto"><strong>四、整體設計理念</strong></p><p id="41321566-a720-80f9-b479-ed9754e08bd7" class="" dir="auto"><strong>傳統文化 × 現代城市生活</strong></p><p id="41321566-a720-80b7-8244-e5e6f2897c5e" class="" dir="auto">作品舉辦於具有豐富歷史文化的澳門媽閣地區，因此將當地傳統信仰、歷史與文化特色融入主視覺。</p><ul id="41321566-a720-80b4-917a-e0aba3c05d52" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>傳統文化：</strong> 以媽閣廟、船隻等地方文化符號，以及民間信仰的節慶色彩建立文化辨識度。</li></ul><ul id="41321566-a720-8092-a954-f5400b77e9a8" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>現代生活：</strong> 以DJ、遛狗的人、城市人物等日常場景呈現當代生活。</li></ul><ul id="41321566-a720-80f3-8a51-d3c3e31f480b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>視覺融合：</strong> 使用傳統的紅、橘、黃等色彩，搭配活潑的幾何圖案、圓潤字體與現代排版，形成傳統與現代的對比。</li></ul><ul id="41321566-a720-80e5-a0cf-edbb0963a74c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>理念傳達：</strong> 透過傳統文化與當代城市生活的結合，呈現人們在歷史文化氛圍中自在生活、享受慢活的樣貌。</li></ul><ul id="41321566-a720-803a-bc13-ffaadd7ae11a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>活動吸引力：</strong> 以親切、活潑且具有辨識度的視覺風格，降低傳統文化的距離感，吸引觀眾認識媽閣文化並參與市集活動。</li></ul><p id="41321566-a720-80a5-938b-f3edeb18ac77" class="" dir="auto">作品並非單純將傳統元素與現代元素放在一起，而是讓兩者互相影響：傳統節慶色彩賦予現代插畫文化辨識度，而活潑的插畫與排版則讓傳統文化變得親切、有趣。</p><p id="41321566-a720-802a-901a-fe4a85137f58" class="" dir="auto"><strong>五、我認為它獲獎的原因</strong></p><p id="41321566-a720-809a-8e77-ebc2860e97c1" class="" dir="auto"><strong>1. 地方文化轉譯得很成功</strong></p><ul id="41321566-a720-8022-ac05-e6384c067ad8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">沒有直接使用傳統廟宇照片或寫實圖像，而是將媽閣廟、船隻等地方文化符號轉化為幾何插畫。</li></ul><ul id="41321566-a720-8011-8a1f-f80c3716bd01" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保留媽閣地區的文化辨識度，同時賦予現代設計感。</li></ul><ul id="41321566-a720-80b0-a536-c1b5dbfbf17a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓地方文化不只是歷史介紹，而是具有吸引力的當代視覺符號。</li></ul><p id="41321566-a720-805f-bca0-cc6d5a38823b" class="" dir="auto"><strong>2. 視覺風格與理念高度一致</strong></p><ul id="41321566-a720-806a-9468-da5abe216814" class="bulleted-list" dir="auto"><li style="list-style-type:disc">節慶色彩呈現地方文化與活動的熱鬧感。</li></ul><ul id="41321566-a720-807b-ba8a-ecc1f5fd6760" class="bulleted-list" dir="auto"><li style="list-style-type:disc">幾何插畫讓傳統文化轉化為親切、活潑的視覺符號。</li></ul><ul id="41321566-a720-8061-b4e8-d48bb3485f32" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圓點象徵城市中的人們，讓抽象的慢活理念具象化。</li></ul><ul id="41321566-a720-8052-8383-d8962b11fa99" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圓潤字體與自由排版減少傳統文化的莊嚴距離感。</li></ul><p id="41321566-a720-8045-9867-c29966dcccf3" class="" dir="auto">色彩、圖形、字體與構圖彼此呼應，使作品具有完整且一致的視覺個性。</p><p id="41321566-a720-8042-85c6-d8dce196b9fa" class="" dir="auto"><strong>3. 不只是海報，而是完整的品牌識別系統</strong></p><ul id="41321566-a720-80c6-a092-d140194707fc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透過一致的色彩、字體、圖形與插畫建立藝術節的品牌辨識度。</li></ul><ul id="41321566-a720-8079-af18-e1db385ff7e1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不同主圖像可以變化，但仍維持相同的視覺語言。</li></ul><ul id="41321566-a720-8054-9f81-fd6c9ec72348" class="bulleted-list" dir="auto"><li style="list-style-type:disc">能夠延伸至咖啡市集、藝術設計市集等不同活動。</li></ul><ul id="41321566-a720-8016-b621-d414fd993020" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓不同宣傳媒介共享一致的品牌形象。</li></ul><p id="41321566-a720-80f2-afa8-dd3932f214fe" class="" dir="auto">這種有一致性又能延伸變化的設計能力，使作品不只具有單張海報的美感，也具有完整的品牌應用價值。</p><p id="41321566-a720-8046-aaf1-d50c13b9f8e1" class="" dir="auto"><strong>4. 讓地方文化轉化為生活體驗</strong></p><ul id="41321566-a720-802a-9a46-c642526da288" class="bulleted-list" dir="auto"><li style="list-style-type:disc">將歷史、宗教與海洋文化背景，與遛狗、DJ、城市人物等現代生活場景結合。</li></ul><ul id="41321566-a720-80e2-9c04-fa2ccf7c25c5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓傳統文化不只是歷史，而是仍然存在於日常生活中的文化。</li></ul><ul id="41321566-a720-80df-bda7-c1ae114aab25" class="bulleted-list" dir="auto"><li style="list-style-type:disc">將慢活呈現為在城市中自在生活，而非單純遠離城市、追求安靜。</li></ul><p id="41321566-a720-80be-a1d3-c040ea378af5" class="" dir="auto"><strong>5. 具有吸引觀眾參與的親和力</strong></p><ul id="41321566-a720-8086-a821-edffc6ee816d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">活潑、鮮明且具有辨識度的視覺風格容易吸引目光。</li></ul><ul id="41321566-a720-8073-baf9-cd8557a9a1d9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">幾何插畫與圓潤字體降低傳統文化的距離感。</li></ul><ul id="41321566-a720-8083-95fa-f998608bee2f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓藝術節不只是文化展示，也成為具有趣味性與生活感的活動。</li></ul><ul id="41321566-a720-80ed-8047-e16f6498fc69" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透過視覺設計建立觀眾對活動的好感，進一步吸引觀眾參與市集。</li></ul><p id="41321566-a720-8059-817c-f2a82d950559" class="" dir="auto"><strong>六、獲獎原因總結</strong></p><p id="41321566-a720-80e5-884d-dbbcec5c84f7" class="" dir="auto">我認為這件作品值得獲獎的地方，不只是視覺美感，而是它成功將地方文化轉化為具有辨識度的當代視覺語言，並透過完整的品牌識別系統，讓抽象的慢活理念成為具有吸引力、親和力與參與感的城市文化活動。</p><p id="41321566-a720-80b2-a355-c1abf202b63e" class="" dir="auto"><strong>核心關鍵詞</strong></p><ul id="41321566-a720-80e5-ae48-d0e6f387e75e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>文化轉譯：</strong> 傳統文化的現代化呈現。</li></ul><ul id="41321566-a720-80ef-89ef-cf09bfbded10" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>視覺辨識：</strong> 色彩、字體與圖像形成獨特風格。</li></ul><ul id="41321566-a720-80d8-bf4d-c996b77c6ee0" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>系統整合：</strong> 主視覺延伸至整體品牌識別。</li></ul><ul id="41321566-a720-80e7-9d2a-ec68a4a5839d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>生活體驗：</strong> 讓文化從視覺展示走向實際參與。</li></ul><p id="41321566-a720-80ed-8f90-e7fa4b4b6f41" class="" dir="auto"><strong>核心觀點</strong></p><p id="41321566-a720-80f9-afd9-fd4a983d5b39" class="" dir="auto">我認為這件作品最成功的地方，是它沒有讓傳統文化停留在傳統的視覺形式，而是透過現代設計語言，讓歷史文化與當代生活產生連結，使藝術節既保有地方特色，也具有吸引大眾參與的親和力。</p><p id="41321566-a720-803e-9a97-f29aa01507ef" class="" dir="auto"><strong>七、整體設計分析結論</strong></p><p id="41321566-a720-804d-a9fa-ddeda5f5e26b" class="" dir="auto"><strong>以傳統民俗文化的節慶色彩與地方意象為基礎，搭配現代幾何插畫、圓潤字體與自由排版，重新詮釋澳門媽閣地區的歷史文化與當代城市生活，呈現自在、悠閒且充滿活力的慢活理念。作品透過完整且具有辨識度的視覺系統，使地方文化轉化為親切、有趣並具有參與吸引力的城市文化活動。</strong></p><h3 id="41321566-a720-80ff-881b-e6a385be90b1" class="" dir="auto"><mark class="highlight-orange" data-notion-highlight="orange">AI生成圖卡</mark></h3><figure id="41321566-a720-8062-9e41-e4d0f1e75887" class="image" data-notion-image="A42C72DD-7A14-4E19-B730-30D387C8C25C.png" dir="ltr"><a href="A42C72DD-7A14-4E19-B730-30D387C8C25C.png"><img style="width:444px" src="A42C72DD-7A14-4E19-B730-30D387C8C25C.png"/></a></figure><h3 id="41321566-a720-80ce-b055-dcef7c407504" class="" dir="auto"><mark class="highlight-orange" data-notion-highlight="orange">AI對話連結</mark></h3><p id="41321566-a720-80a3-b30e-c336602c635a" class="" dir="auto"><a href="https://chatgpt.com/share/6af1849a-284c-83ee-b67d-482eed6af0e2?ogimg=plain">https://chatgpt.com/share/6af1849a-284c-83ee-b67d-482eed6af0e2?ogimg=plain</a></p><p id="41321566-a720-8071-8e42-f98bef1a2ab2" class="" dir="auto"><a href="https://chatgpt.com/share/6af18a33-f750-83ec-8d2a-15a8a7c40972?ogimg=plain">https://chatgpt.com/share/6af18a33-f750-83ec-8d2a-15a8a7c40972?ogimg=plain</a></p><h3 id="41321566-a720-8042-b9b2-fedd1779a1f9" class="" dir="auto"><mark class="highlight-orange" data-notion-highlight="orange">AI設計作品</mark></h3><p id="41021566-a720-8098-90dc-dcbda8e689bb" class="" dir="auto"><strong>作品製作</strong></p><figure id="41321566-a720-8011-a281-e747b09a3c40" class="image" data-notion-image="F24C28F0-A0B4-4190-B666-766D101056AF.png" dir="ltr"><a href="F24C28F0-A0B4-4190-B666-766D101056AF.png"><img style="width:288px" src="F24C28F0-A0B4-4190-B666-766D101056AF.png"/></a></figure><p id="41021566-a720-80de-98a1-d1b426d681e3" class="" dir="auto"><strong>項目化的需求（也是給AI的指令）</strong></p><p id="41321566-a720-8070-ab08-e81d65af3fb9" class="" dir="auto"><strong>台灣媽祖藝術節｜主視覺設計</strong></p><ul id="41321566-a720-80dc-8896-fcaa107b9d9b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">主題： 以台灣媽祖的歷史文化、民間信仰與當代生活為視覺發想</li></ul><ul id="41321566-a720-807c-9746-d9acc7a86e38" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圖像形式： 幾何化、符號化的插畫，將媽祖廟、船隻等地方特色簡化呈現</li></ul><ul id="41321566-a720-8004-91f6-d6bc7457eae9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">色彩風格： 運用紅、橘、黃、灰等民間信仰的節慶色系，營造熱鬧、溫暖的氛圍，背景全白</li></ul><ul id="41321566-a720-8045-a47b-f24fc31f3127" class="bulleted-list" dir="auto"><li style="list-style-type:disc">構圖： 採用非對稱構圖，以大型插畫作為視覺重心，搭配文字與點線自由分布，但要留空白的地方營造呼吸感，整個版面不要塞滿東西</li></ul><ul id="41321566-a720-8007-a583-d22a9f5a1640" class="bulleted-list" dir="auto"><li style="list-style-type:disc">排版： 使用放大的幾何字體（邊緣不要太過圓潤），結合中英文、直排與橫排，形成活潑且具有層次的版面</li></ul><ul id="41321566-a720-80f7-8595-ee18e32abd54" class="bulleted-list" dir="auto"><li style="list-style-type:disc">情緒氛圍： 活潑、自在、親切、悠閒，呈現充滿生活感的城市氛圍</li></ul><h3 id="41021566-a720-80c9-9c48-de95a1b58c48" class="" dir="auto"><mark class="highlight-orange" data-notion-highlight="orange">心得</mark></h3><p id="41321566-a720-8054-9565-c349197d6910" class="" dir="auto"><strong>與AI討論心得</strong></p><p id="41321566-a720-8045-a78f-e1500b1d4528" class="" dir="auto">這次和AI討論我覺得在時間與空間上不受限制，以及便利性也很高，以往在分析主視覺海報時，可能會先上網查資料，就會花掉不少時間，再來具備背景知識之後，開始自己分析原因，也會想跟老師或同學討論，看看別人的看法是不是跟我一樣，或者有什麼不同的視角，而通常這些過程很花時間與空間上的限制，但是現在有AI可以一起討論學習之後，就可以一個人完成上述的事情，變得很方便省時。</p><p id="41321566-a720-8071-a192-da5003e0ee26" class="" dir="auto"><strong>作品製作心得</strong></p><p id="41321566-a720-80e7-b5aa-fd0c25dc07c9" class="" dir="auto">這次作品製作我是給AI指令請它生成的，我一開始用了Canva AI，給它上述我打的項目化需求，它跑了一下之後顯示失敗，第二次的時候它寫道：「可以用較精簡的描述提出」，但是我覺得再精簡的話就太簡單了沒辦法完整描述我的需求，因此我改用Chat GPT生成，就有成功產生海報了。第一次的指令是：「</p><ul id="41321566-a720-809e-93e1-de7ca5d8c8bd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">主題： 以台灣媽祖的歷史文化、民間信仰與當代生活為視覺發想</li></ul><ul id="41321566-a720-8023-80f1-cbdcef8fb3dd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圖像形式： 幾何化、符號化的插畫，將媽祖廟、船隻等地方特色簡化呈現</li></ul><ul id="41321566-a720-8034-947f-fb34337d41a1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">色彩風格： 運用紅、橘、黃、灰等民間信仰的節慶色系，營造熱鬧、溫暖的氛圍</li></ul><ul id="41321566-a720-806e-8914-e4fc000eaeb0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">構圖： 採用非對稱構圖，以大型插畫作為視覺重心，搭配文字與點線自由分布</li></ul><ul id="41321566-a720-8015-b12c-d6b0f3ea1b3e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">排版： 使用放大的圓潤幾何字體，結合中英文、直排與橫排，形成活潑且具有層次的版面</li></ul><ul id="41321566-a720-80b0-a1f5-ead26a38a13b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">情緒氛圍： 活潑、自在、親切、悠閒，呈現充滿生活感的城市氛圍</li></ul><p id="41321566-a720-80a4-9803-f147fead7148" class="" dir="auto">用以上的要求產出一張海報</p><p id="41321566-a720-804d-8dba-dcd0eb361c18" class="" dir="auto">」，成品如下：</p><figure id="41321566-a720-80a9-83d7-cf4b9109fd7a" class="image" data-notion-image="B6816BF9-ACA9-4C9D-A212-9E134BEDA9B8.png" dir="ltr"><a href="B6816BF9-ACA9-4C9D-A212-9E134BEDA9B8.png"><img style="width:288px" src="B6816BF9-ACA9-4C9D-A212-9E134BEDA9B8.png"/></a></figure><p id="41321566-a720-80c8-9aaf-e9d03858c3b4" class="" dir="auto">我覺得插圖很可愛，而且資訊階級也不錯，但是就沒有媽閣藝術節的主視覺的風格，只有顏色和部分排版比較相近而已。此外，構圖和元素擺的太滿，缺少讓人呼吸的空間，背景顏色也希望是白色，因此我又輸入了第二次指令：「</p><ul id="41321566-a720-806e-b6af-e1fdbbb3563f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">主題： 以台灣媽祖的歷史文化、民間信仰與當代生活為視覺發想</li></ul><ul id="41321566-a720-80ee-9d2c-f49e70da1858" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圖像形式： 幾何化、符號化的插畫，將媽祖廟、船隻等地方特色簡化呈現</li></ul><ul id="41321566-a720-800c-961d-c0c457388c76" class="bulleted-list" dir="auto"><li style="list-style-type:disc">色彩風格： 運用紅、橘、黃、灰等民間信仰的節慶顏色，營造熱鬧、溫暖的氛圍，<mark class="highlight-red" data-notion-highlight="red">背景全白</mark></li></ul><ul id="41321566-a720-808a-9455-dac3af5a1b0c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">構圖： 採用非對稱構圖，以大型插畫作為視覺重心，搭配文字與點線自由分布，<mark class="highlight-red" data-notion-highlight="red">但要留空白的地方營造呼吸感，整個版面不要塞滿東西</mark></li></ul><ul id="41321566-a720-8009-acdd-c00036564f31" class="bulleted-list" dir="auto"><li style="list-style-type:disc">排版： 使用放大的幾何字體<mark class="highlight-red" data-notion-highlight="red">（邊緣不要太過圓潤）</mark>，結合中英文、直排與橫排，形成活潑且具有層次的版面</li></ul><ul id="41321566-a720-808c-abd2-fbcdb7afa436" class="bulleted-list" dir="auto"><li style="list-style-type:disc">情緒氛圍： 活潑、自在、親<mark class="highlight-default" data-notion-highlight="default">切、悠閒，呈現充滿生</mark>活感的城市氛圍</li></ul><p id="41321566-a720-80f9-8421-cd46f8813491" class="" dir="auto">用以上的要求產出一張海報</p><p id="41321566-a720-80ff-a088-ec0ead4c5b23" class="" dir="auto">」，我加入了上述紅色的部分，成品如下：</p><figure id="41321566-a720-80a9-b4d4-cd892c413e66" class="image" data-notion-image="68283E99-14DE-42C6-AEE3-B01F0B8E5AE9.png" dir="ltr"><a href="68283E99-14DE-42C6-AEE3-B01F0B8E5AE9.png"><img style="width:288px" src="68283E99-14DE-42C6-AEE3-B01F0B8E5AE9.png"/></a></figure><p id="41321566-a720-8049-a378-ec38c549fd36" class="" dir="auto">我覺得這次的作品就有接近媽閣藝術節的主視覺了，而且台灣媽祖信仰中也有廟宇、船隻的元素，因此我覺得這個海報我還蠻滿意的。這次請AI生成海報，我覺得還不錯的一點是，速度很快，尤其是有插圖的這種活動海報，因為插圖如果用電繪或軟體製作的話蠻耗時間的，但用AI生成就很快，再來是我覺得這張海報其實沒有很有大家口中的「AI感」，至少我自己來看是這樣覺得，我認為是因為前面有跟它討論過媽閣藝術節的主視覺，一起分析特色也向他提出了我的看法，我也問了他的看法，因此他獲得了比較多的資料庫與範例可以參考，生成的海報才比較接近真實設計師所設計出來的海報，因此偶爾跟AI討論一下，並看看它如何設計也不錯。</p><p id="41021566-a720-80c6-9aa8-c029931e9e68" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
