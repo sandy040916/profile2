@@ -1,0 +1,498 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>林采璇｜Portfolio</title>
+
+<style>
+:root {
+    --brown: #49352e;
+    --pink: #e8b9c5;
+    --cream: #fbf5ed;
+    --dark-pink: #a45d70;
+    --white: #fffaf4;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, "Noto Sans TC", sans-serif;
+    background: var(--cream);
+    color: var(--brown);
+    line-height: 1.7;
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: var(--cream);
+    border-bottom: 1px solid #dfcec2;
+}
+
+.logo {
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: var(--brown);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: var(--dark-pink);
+}
+
+section {
+    padding: 100px 10%;
+}
+
+.eyebrow {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: var(--dark-pink);
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: clamp(42px, 8vw, 90px);
+    line-height: 1.1;
+    letter-spacing: -2px;
+}
+
+h2 {
+    font-size: clamp(30px, 5vw, 48px);
+    margin-bottom: 20px;
+}
+
+h3 {
+    font-size: 20px;
+}
+
+p {
+    line-height: 1.9;
+}
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--pink);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero h1 {
+    max-width: 800px;
+}
+
+.hero-description {
+    margin-top: 25px;
+    font-size: 16px;
+}
+
+.hero-label {
+    margin-top: 45px;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.about {
+    background: var(--cream);
+}
+
+.about-content {
+    max-width: 850px;
+}
+
+.about-content p {
+    margin-bottom: 18px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.info-card {
+    padding: 25px;
+    background: var(--white);
+    border: 1px solid #e4d5ca;
+    border-radius: 10px;
+}
+
+.info-card h3 {
+    margin-bottom: 12px;
+    color: var(--dark-pink);
+}
+
+.works {
+    background: #f1e3d8;
+}
+
+.work-intro {
+    margin-bottom: 35px;
+}
+
+.work-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.work-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 30px;
+    min-height: 210px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid #e5d5c9;
+    transition: transform .25s;
+}
+
+.work-card:hover {
+    transform: translateY(-5px);
+}
+
+.work-number {
+    color: var(--dark-pink);
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.work-card h3 {
+    margin: 18px 0 10px;
+}
+
+.work-card a {
+    color: var(--dark-pink);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.category {
+    padding: 100px 10%;
+}
+
+.ai-category {
+    background: var(--cream);
+}
+
+.calendar-category {
+    background: var(--pink);
+}
+
+.category-description {
+    max-width: 650px;
+    margin-bottom: 35px;
+}
+
+.contact {
+    background: var(--brown);
+    color: var(--cream);
+}
+
+.contact a {
+    color: var(--pink);
+    text-decoration: none;
+}
+
+.contact h2 {
+    margin-bottom: 25px;
+}
+
+footer {
+    padding: 25px;
+    text-align: center;
+    background: var(--brown);
+    color: #d9c4b9;
+    font-size: 12px;
+    border-top: 1px solid #735c52;
+}
+
+@media (max-width: 700px) {
+    nav {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    section, .category {
+        padding: 70px 7%;
+    }
+
+    .info-grid,
+    .work-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 導覽列 -->
+<nav>
+    <div class="logo">LIN CAIXUAN.</div>
+    <div class="nav-links">
+        <a href="#home">HOME</a>
+        <a href="#about">ABOUT</a>
+        <a href="#works">WORKS</a>
+        <a href="#ai-journey">與 AI 共學</a>
+        <a href="#calendar-design">桌曆設計</a>
+        <a href="#contact">CONTACT</a>
+    </div>
+</nav>
+
+<!-- 首頁 -->
+<section class="hero" id="home">
+    <p class="eyebrow">GRAPHIC DESIGN PORTFOLIO</p>
+    <h1>DESIGN<br>WITH<br>MY OWN VOICE.</h1>
+    <p class="hero-description">
+        將想法轉化為視覺，讓設計成為表達的語言。
+    </p>
+    <p class="hero-label">林采璇 LIN CAIXUAN ｜ 2026 PORTFOLIO</p>
+</section>
+
+<!-- 關於我 -->
+<section class="about" id="about">
+    <p class="eyebrow">01 / ABOUT ME</p>
+    <h2>About Me.</h2>
+
+    <div class="about-content">
+        <p>
+            我是林采璇，目前就讀政治大學韓文系，
+            雙主修廣告系。對平面設計與視覺創作充滿熱情，
+            喜歡將想法與文字轉化為具有情感及概念的視覺語言。
+        </p>
+
+        <p>
+            作品涵蓋活動海報、營隊主視覺及音樂偶像相關創作。
+            希望透過持續嘗試與實際專案累積經驗，
+            成為一位能夠用視覺說話的設計師。
+        </p>
+    </div>
+
+    <div class="info-grid">
+        <div class="info-card">
+            <h3>EDUCATION</h3>
+            <p>國立政治大學</p>
+            <p>韓國語文學系／廣告學系雙主修</p>
+        </div>
+
+        <div class="info-card">
+            <h3>EXPERIENCE</h3>
+            <p>114 政大韓文系學會美宣</p>
+            <p>2026 政大韓文營美宣組長</p>
+        </div>
+
+        <div class="info-card">
+            <h3>SKILLS</h3>
+            <p>Adobe Illustrator</p>
+            <p>Adobe Photoshop</p>
+            <p>Canva / Procreate</p>
+        </div>
+
+        <div class="info-card">
+            <h3>ACHIEVEMENT</h3>
+            <p>經營偶像設計帳號</p>
+            <p>30 天累積 4.4 萬次觀看</p>
+        </div>
+    </div>
+</section>
+
+<!-- 原有作品 -->
+<section class="works" id="works">
+    <p class="eyebrow">02 / SELECTED WORKS</p>
+    <h2>Selected Works.</h2>
+    <p class="work-intro">
+        精選活動視覺、營隊主視覺與個人創作。
+    </p>
+
+    <div class="work-grid">
+        <article class="work-card">
+            <div>
+                <span class="work-number">WORK 01</span>
+                <h3>萬國食堂活動海報</h3>
+                <p>世宗大王的小御膳房｜活動視覺設計</p>
+            </div>
+        </article>
+
+        <article class="work-card">
+            <div>
+                <span class="work-number">WORK 02</span>
+                <h3>STAR PLANET K</h3>
+                <p>2026 政大韓文營主視覺設計</p>
+            </div>
+        </article>
+
+        <article class="work-card">
+            <div>
+                <span class="work-number">WORK 03</span>
+                <h3>K-POP Creative Works</h3>
+                <p>個人偶像主題平面與字體創作</p>
+            </div>
+        </article>
+    </div>
+</section>
+
+<!-- 與 AI 共學 -->
+<section class="category ai-category" id="ai-journey">
+    <p class="eyebrow">03 / LEARNING JOURNEY</p>
+    <h2>與 AI 共學</h2>
+
+    <p class="category-description">
+        從品牌觀察、視覺研究到設計實作，
+        記錄每一次提問、嘗試與修改，
+        也整理自己在設計過程中的思考與成長。
+    </p>
+
+    <div class="work-grid">
+
+        <article class="work-card">
+            <div>
+                <span class="work-number">WORK 1</span>
+                <h3>手搖飲品牌觀察｜發發牧場</h3>
+                <p>品牌吉祥物、品牌記憶與視覺策略。</p>
+            </div>
+            <a href="sessions/work1/index.html">READ MORE →</a>
+        </article>
+
+        <article class="work-card">
+            <div>
+                <span class="work-number">WORK 2</span>
+                <h3>個人作品集網站與名片設計</h3>
+                <p>UI／UX、個人形象與網站設計。</p>
+            </div>
+            <a href="sessions/work2/index.html">READ MORE →</a>
+        </article>
+
+        <article class="work-card">
+            <div>
+                <span class="work-number">WORK 3</span>
+                <h3>Canva 設計演練</h3>
+                <p>海報、菜單與資訊編排練習。</p>
+            </div>
+            <a href="sessions/work3/index.html">READ MORE →</a>
+        </article>
+
+        <article class="work-card">
+            <div>
+                <span class="work-number">WORK 4</span>
+                <h3>《日本好LOGO研究室》案例探討</h3>
+                <p>品牌識別、字體與 LOGO 設計觀察。</p>
+            </div>
+            <a href="sessions/work4/index.html">READ MORE →</a>
+        </article>
+
+        <article class="work-card">
+            <div>
+                <span class="work-number">WORK 5</span>
+                <h3>金星設計獎參賽構思</h3>
+                <p>冰菓日常｜品牌定位與視覺識別。</p>
+            </div>
+            <a href="sessions/work5/index.html">READ MORE →</a>
+        </article>
+
+        <article class="work-card">
+            <div>
+                <span class="work-number">WORK 6</span>
+                <h3>色彩搭配與字體探索</h3>
+                <p>Y2K 色彩、字體風格與視覺語彙。</p>
+            </div>
+            <a href="sessions/work6/index.html">READ MORE →</a>
+        </article>
+
+        <article class="work-card">
+            <div>
+                <span class="work-number">WORK 7</span>
+                <h3>2026 台北設計獎作品分析</h3>
+                <p>媽閣藝術節主視覺與台灣媽祖視覺發想。</p>
+            </div>
+            <a href="sessions/work7/index.html">READ MORE →</a>
+        </article>
+
+        <article class="work-card">
+            <div>
+                <span class="work-number">WORK 8</span>
+                <h3>桃園設計展觀展心得</h3>
+                <p>A7「好市有戲」｜展覽與空間體驗觀察。</p>
+            </div>
+            <a href="sessions/work8/index.html">READ MORE →</a>
+        </article>
+
+    </div>
+</section>
+
+<!-- 桌曆設計 -->
+<section class="category calendar-category" id="calendar-design">
+    <p class="eyebrow">04 / EDITORIAL DESIGN</p>
+    <h2>桌曆設計</h2>
+
+    <p class="category-description">
+        以文具探索為起點，走訪不同文具店，
+        將店家特色、照片與參訪紀錄整理成
+        具有生活感的編輯設計作品。
+    </p>
+
+    <div class="work-grid">
+        <article class="work-card">
+            <div>
+                <span class="work-number">WORK 9</span>
+                <h3>2027 紙間拾光</h3>
+                <p>Stationery Calendar｜桌曆設計</p>
+            </div>
+            <a href="sessions/work9/index.html">READ MORE →</a>
+        </article>
+    </div>
+</section>
+
+<!-- 聯絡資訊 -->
+<section class="contact" id="contact">
+    <p class="eyebrow">05 / CONTACT</p>
+    <h2>Let's Create<br>Something Together.</h2>
+    <p>如果你對我的作品有興趣，歡迎與我聯繫。</p>
+    <p style="margin-top:20px;">
+        EMAIL：
+        <a href="mailto:rabb2626@gmail.com">
+            rabb2626@gmail.com
+        </a>
+    </p>
+</section>
+
+<footer>
+    © 2026 LIN CAIXUAN. ALL RIGHTS RESERVED.
+</footer>
+
+</body>
+</html>
