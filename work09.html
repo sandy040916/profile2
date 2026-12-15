@@ -1,0 +1,819 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>2027 紙間拾光｜Stationery Calendar
+
+12間文具店探店心得</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="46c70802-b091-4acd-84ba-240796c48306" class="page sans"><header><h1 class="page-title" dir="auto">2027 紙間拾光｜Stationery Calendar<br/><br/>12間文具店探店心得</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p id="43621566-a720-80be-9ec1-ec24bac7b839" class="" dir="auto"><br/><mark class="highlight-brown_background" data-notion-highlight="brown_background">一、專案基本資訊</mark><br/><br/>* 作品名稱： 紙間拾光<br/>* 英文名稱： 2027 Stationery Calendar<br/>* 副標題： 12間文具店探店心得<br/>* 製作者： 林采璇<br/>* 作品形式： 2027年月曆<br/>* 設計規格： 一個月份一個版面，共12個月份<br/>* 作品主題： 以12間文具店的探訪紀錄為核心，結合店面照片、個人心得與月曆資訊，記錄自己因為手帳與文具而產生的生活變化。<br/><br/>創作初衷<br/><br/>因為自己喜歡文具，也喜歡透過手帳記錄生活，因此希望將這份興趣轉化成一本具有個人特色的2027年月曆。<br/><br/>這本月曆以探訪12間不同文具店為主軸，透過實際拍攝的店面照片與探店心得，記錄每間店的特色與自己的感受。<br/><br/>對我而言，文具與手帳不只是日常使用的工具，也為原本平凡的生活帶來了新的興趣與色彩。因此，希望藉由這本月曆，收藏這些因為喜歡文具而產生的生活回憶。<br/><br/>⸻<br/><br/><mark class="highlight-brown_background" data-notion-highlight="brown_background">二、12間文具店探訪清單</mark><br/><br/>本次月曆以12間實際探訪過的文具店為主題，將每間店的特色與個人心得整理成每月的內容。<br/><br/>編號	文具店	探訪狀態<br/>01	能藝文具	✓ 已探訪<br/>02	明進文房具	✓ 已探訪<br/>03	object	✓ 已探訪<br/>04	roseland	✓ 已探訪<br/>05	日日文創舖	✓ 已探訪<br/>06	松菸誠品	✓ 已探訪<br/>07	立夏手帳生活	✓ 已探訪<br/>08	理想的部屋	✓ 已探訪<br/>09	灣家喜文具店	✓ 已探訪<br/>10	文明鋼筆	✓ 已探訪<br/>11	茉莉生活風格	✓ 已探訪<br/>12	高雄森町文具房	✓ 已探訪<br/><br/>探店紀錄內容<br/><br/>每間文具店的紀錄包含：<br/><br/>* 店面實際拍攝照片。<br/>* 店家名稱。<br/>* 店鋪特色與環境介紹。<br/>* 個人探店心得。<br/>* 推薦原因或值得注意的特色。<br/><br/>透過12間不同店家的探訪，呈現各種文具店的空間特色與不同的購物體驗。<br/><br/>⸻<br/><br/><mark class="highlight-brown_background" data-notion-highlight="brown_background">三、核心概念：月曆 × 文具店探訪</mark><br/><br/>本作品將原本不同性質的「月曆」與「文具店探訪紀錄」結合，讓月曆除了具有日期查詢的功能，也能成為收藏生活經驗的媒介。<br/><br/>1. 月曆功能<br/><br/>保留基本的日期與星期資訊，讓使用者可以查看日期、安排生活及記錄重要事項。<br/><br/>2. 文具店探訪紀錄<br/><br/>每個月份以一家文具店作為主題，透過照片與文字介紹，呈現實際探訪的經驗。<br/><br/>3. 生活紀錄<br/><br/>將探店心得與個人感受融入月曆，使每個月份不只是時間的呈現，也是一段生活回憶的收藏。<br/><br/>核心概念：讓月曆不只是記錄時間，也記錄自己在生活中找到興趣、探索喜好的過程。<br/><br/>⸻<br/><br/><mark class="highlight-brown_background" data-notion-highlight="brown_background">四、視覺定位與設計風格</mark><br/><br/>1. 整體視覺定位<br/><br/>本作品以簡潔、活潑且具有個人特色的平面設計作為主要視覺方向。<br/><br/>透過大面積純色背景、鮮明的色彩對比、大型文字編排及照片與文字的組合，建立整本月曆一致的視覺風格。<br/><br/>視覺關鍵字<br/><br/>* 簡潔<br/>* 鮮明<br/>* 活潑<br/>* 幾何感<br/>* 大字體編排<br/>* 色彩對比<br/>* 個人風格<br/><br/>2. 封面設計<br/><br/>封面以咖啡色作為大面積背景，中央放置大型中文字體「紙間拾光」，上方搭配五個不同顏色的圓點。<br/><br/>主要文字包含：<br/><br/>* 2027 stationery calendar<br/>* 紙間拾光<br/>* 12間文具店探店心得<br/>* 製作者：林采璇<br/><br/>透過大型字體與簡潔的構圖，讓作品名稱成為主要視覺焦點。<br/><br/>3. 內頁設計<br/><br/>內頁以店面照片作為主要視覺，搭配店家名稱、探店心得與月曆資訊。<br/><br/>主要設計特色：<br/><br/>* 使用實際拍攝的店面照片。<br/>* 將照片降低透明度，作為店名的背景。<br/>* 以大型文字呈現店家名稱。<br/>* 使用簡潔的文字區塊介紹店家特色與個人心得。<br/>* 以英文呈現月份名稱，搭配簡單的星星圖案。<br/>* 月曆區域採取清楚、整齊的日期排列。<br/>* 以淺綠色區塊標示星期與特殊節日。<br/><br/>整體維持簡潔的版面結構，讓照片、文字與日期資訊各自具有清楚的視覺層次。<br/><br/>⸻<br/><br/><mark class="highlight-brown_background" data-notion-highlight="brown_background">五、色彩策略</mark><br/><br/>1. 主要色彩<br/><br/>封面以咖啡色作為背景，搭配五個明亮的主色圓點。<br/><br/>五個主色分別為：<br/><br/>* 淺紫色<br/>* 淺奶油色<br/>* 淺黃色<br/>* 淺綠色<br/>* 淺藍色<br/><br/>整體以明亮、帶有螢光感的色彩作為視覺亮點，與深咖啡色背景形成對比。<br/><br/>2. 色彩背後的意義<br/><br/>咖啡色：開始寫手帳以前的生活<br/><br/>咖啡色代表開始接觸手帳以前的自己。<br/><br/>當時的生活比較平凡、單調，還沒有找到一個能夠寄託興趣與熱情的事物。<br/><br/>因此選擇咖啡色作為封面的大面積背景，象徵原本平淡無奇的生活狀態。<br/><br/>五個亮色圓點：手帳為生活帶來的色彩<br/><br/>五個明亮的顏色代表開始寫手帳之後，文具與手帳為生活帶來的改變。<br/><br/>手帳就像這些顏色一樣，照亮原本平凡的生活，讓日常變得更加豐富、有趣，也讓自己找到一個可以投入熱情的興趣。<br/><br/>色彩策略核心<br/><br/>透過咖啡色與五個亮色的對比，呈現從原本單調的生活，到因為手帳與文具而逐漸變得繽紛的過程。<br/><br/>⸻<br/><br/><mark class="highlight-brown_background" data-notion-highlight="brown_background">六、內頁內容與排版規劃</mark><br/><br/>每個月份以一家文具店作為當月主題，結合探店介紹與月曆資訊。<br/><br/>1. 店面照片與店家名稱<br/><br/>* 使用自己實際拍攝的店面照片。<br/>* 將照片降低透明度。<br/>* 在照片上方疊加大型店家名稱。<br/>* 讓店面照片與文字形成主要視覺焦點。<br/><br/>2. 探店心得<br/><br/>照片下方安排文字區塊，分享：<br/><br/>* 店家的地理位置與環境。<br/>* 店內空間與商品種類。<br/>* 店鋪具有特色的地方。<br/>* 個人的探店感受。<br/>* 推薦原因。<br/><br/>透過個人化的文字紀錄，讓月曆具有探店紀念與分享的價值。<br/><br/>3. 月份標題<br/><br/>* 使用英文月份名稱。<br/>* 以咖啡色作為主要文字顏色。<br/>* 搭配星星等簡單圖案。<br/>* 維持每個月份一致的編排方式。<br/><br/>4. 月曆日期<br/><br/>* 保留星期與完整日期排列。<br/>* 以清楚、易讀的字體呈現日期。<br/>* 使用淺綠色作為星期列的背景。<br/>* 保留日期區域的整齊與留白。<br/><br/>5. 特殊節日<br/><br/>在月曆日期中加入與文具、書寫、閱讀及創作相關的紀念日。<br/><br/>使用淺綠色區塊標記特殊日期，並在日期下方標示英文節日名稱。<br/><br/>⸻<br/><br/><mark class="highlight-brown_background" data-notion-highlight="brown_background">七、文具相關節日與紀念日</mark><br/><br/>除了基本的日期資訊，也希望加入與文具、書寫、閱讀、紙張及創作有關的節日，讓月曆具有更多內容與趣味性。<br/><br/>以下為曾經整理的候選節日，正式印製前應再次核對日期及紀念日來源。<br/><br/>1. 文具相關<br/><br/>日期	英文名稱	中文名稱<br/>1/13	National Sticker Day	貼紙日<br/>1/23	National Handwriting Day	手寫日<br/>3/30	National Pencil Day	鉛筆日<br/>4/28	World Stationery Day	世界文具日<br/>5/18	Notebook Day	筆記本日<br/>6/10	National Ballpoint Pen Day	原子筆日<br/>11/5	Fountain Pen Day	鋼筆日<br/><br/>2. 閱讀與書寫相關<br/><br/>日期	英文名稱	中文名稱<br/>2/1–2/28	InCoWriMo	國際寫信挑戰月<br/>2/14	International Book Giving Day	國際贈書日<br/>4/23	World Book and Copyright Day	世界圖書與版權日<br/>8/9	National Book Lovers Day	愛書日<br/>9/1	World Letter Writing Day	世界寫信日<br/>9/8	International Literacy Day	國際識字日<br/>10/9	World Post Day	世界郵政日<br/>12/7	Letter Writing Day	寫信日<br/><br/>3. 藝術與創作相關<br/><br/>日期	英文名稱	中文名稱<br/>4/15	World Art Day	世界藝術日<br/>4/24（2027）	Independent Bookstore Day	獨立書店日<br/>9/15	International Dot Day	國際點點日<br/>10/2（2027）	World Card Making Day	世界卡片製作日<br/>10月	Inktober	墨水繪畫挑戰<br/>10/16	Dictionary Day	字典日<br/><br/>⸻<br/><br/><mark class="highlight-brown_background" data-notion-highlight="brown_background">八、作品名稱與命名概念</mark><br/><br/>紙間拾光<br/><br/>2027 STATIONERY CALENDAR<br/><br/>12間文具店探店心得<br/><br/>「紙間拾光」代表在紙張與文具之間，收藏生活中的時光與回憶。<br/><br/>透過探訪不同的文具店，記錄每間店的特色與自己的感受，也將因為喜歡文具而產生的生活點滴保留下來。<br/><br/>「拾光」不只是收集探店的回憶，也象徵自己在生活中找到興趣後，逐漸發現日常中值得珍惜的小事。<br/><br/>⸻<br/><br/><mark class="highlight-brown_background" data-notion-highlight="brown_background">九、最終設計理念</mark><br/><br/>這本2027年文具月曆以「12間文具店探店紀錄」為主題，結合月曆、生活紀錄與個人興趣，記錄一年之中探索不同文具店的過程與感受。<br/><br/>封面以咖啡色作為主要背景，象徵開始寫手帳以前平凡、單調的生活；上方五個明亮的色彩圓點則代表手帳與文具為生活帶來的色彩與活力。透過兩者的對比，呈現自己因為找到喜愛的興趣，而讓日常生活逐漸變得豐富的過程。<br/><br/>內頁以實際探訪的文具店照片作為視覺主體，透過降低照片透明度並疊加大型店名，搭配店家介紹、個人心得與月曆資訊，將探店紀錄與日常時間管理結合，讓每個月份都成為一段值得收藏的生活記憶。<br/><br/>整本月曆希望傳達的不只是12間文具店的介紹，更是自己如何透過手帳與文具找到生活中的興趣，並讓原本平凡的日常逐漸變得繽紛的過程。<br/><br/>⸻<br/><br/><mark class="highlight-brown_background" data-notion-highlight="brown_background">最終作品核心精神</mark><br/><br/>「生活原本沒有特別的顏色，直到我開始用手帳記錄生活，才發現原來平凡的日子也可以如此繽紛。」<br/><br/>紙間拾光，不只是收藏12間文具店，也是收藏因為喜歡文具而逐漸變得不一樣的生活。</p><p id="43621566-a720-8054-b78a-f7115a1ce6ed" class="" dir="auto">
+</p><p id="43621566-a720-802d-b722-f2638644a75f" class="" dir="auto"><mark class="highlight-brown_background" data-notion-highlight="brown_background">對話紀錄</mark></p><p id="43621566-a720-805a-ac24-d138fc77c35b" class="" dir="auto"><a href="https://chatgpt.com/share/6b1fab5b-84fc-83e8-874b-49c42f743c8c?ogimg=plain">https://chatgpt.com/share/6b1fab5b-84fc-83e8-874b-49c42f743c8c?ogimg=plain</a></p><p id="43621566-a720-805d-a081-e29731ed263e" class="" dir="auto">
+</p><p id="43621566-a720-803f-b5a8-c711f7479fc9" class="" dir="auto"><mark class="highlight-brown_background" data-notion-highlight="brown_background">生成圖卡</mark></p><figure id="43621566-a720-80ef-802a-dc2ce77899f3" class="image" data-notion-image="39F1BEC4-09C5-4459-A38A-A689F1530542.png" dir="ltr"><a href="39F1BEC4-09C5-4459-A38A-A689F1530542.png"><img style="width:652px" src="39F1BEC4-09C5-4459-A38A-A689F1530542.png"/></a></figure><p id="43621566-a720-8029-8f6a-d03d4b09dbee" class="" dir="auto">
+</p><p id="43621566-a720-80fc-9ce4-cf0cbfd8c778" class="" dir="auto"><mark class="highlight-brown_background" data-notion-highlight="brown_background">心得</mark></p><p id="43621566-a720-80fe-b606-f87e85d1ae0f" class="" dir="auto">當時選這個主題完全是因為私心想去沒去過的文具店探店，加上最近也去了很多獨立文具店，也發現和體驗了很多新的東西，因此想藉由這次機會來整理一下探店的心得！分享給喜歡寫手帳、文具控的同學！能在去這些店之前有前人的經驗可以參考。</p><p id="43621566-a720-809f-87ff-caf2a582b35b" class="" dir="auto">一開始完全不知道要從哪裡下手因此問了AI的建議，幫我條列了我可以做的事和順序等等，讓我比較好開頭。後來它也給了我很多視覺風格建議、排版建議等等，都還不錯。我實際去現場拍照探店之後，有遇到一個小問題，就是我不太會拍照，單純用手機對著店面外拍而已，毫無技術成分，因此一開始在排版時覺得效果不大好，接著我請AI試著幫我用我拍的照片圖像化，看能不能突破這個問題，但我覺得效果也不好，所以後來我就把照片透明度降低並把店名排在上面，降低觀者對拍照技術的關注。總結來說，在這次的作業中，除了去到我想去的文具店，還能分享心得給大家，並學到排版如何解決理想與實際間的差距這件事，收穫滿滿。</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
